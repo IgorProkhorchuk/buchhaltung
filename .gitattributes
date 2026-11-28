@@ -1,0 +1,4 @@
+# Initialize git-crypt before adding these documents to Git.
+/SPEC.md filter=git-crypt diff=git-crypt
+/ARCHITECTURE.md filter=git-crypt diff=git-crypt
+/TODO.md filter=git-crypt diff=git-crypt
