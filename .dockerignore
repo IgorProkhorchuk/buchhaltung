@@ -1,0 +1,9 @@
+*
+!backend/
+!backend/build/
+!backend/build/*-runner
+!backend/build/*-runner.jar
+!backend/build/lib/
+!backend/build/lib/**
+!backend/build/quarkus-app/
+!backend/build/quarkus-app/**
