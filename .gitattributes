@@ -2,3 +2,7 @@
 /SPEC.md filter=git-crypt diff=git-crypt
 /ARCHITECTURE.md filter=git-crypt diff=git-crypt
 /TODO.md filter=git-crypt diff=git-crypt
+
+# Keep draft learning content and its contract encrypted until publication is agreed.
+/content/** filter=git-crypt diff=git-crypt
+/docs/content-contract.md filter=git-crypt diff=git-crypt
