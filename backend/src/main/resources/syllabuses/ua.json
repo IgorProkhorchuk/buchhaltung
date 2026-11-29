@@ -1,0 +1,270 @@
+{
+  "track": "ua",
+  "languages": [
+    "uk",
+    "de",
+    "en"
+  ],
+  "title": {
+    "uk": "Бухгалтерський облік України",
+    "de": "Ukrainische Buchhaltung",
+    "en": "Ukrainian accounting"
+  },
+  "description": {
+    "uk": "Від основ обліку й балансу до власних проведень, Т-рахунків та ПДВ. Послідовна програма з урахуванням законодавства України.",
+    "de": "Von den Grundlagen und der Bilanz zu eigenen Buchungssätzen, T-Konten und Mehrwertsteuer. Schritt für Schritt nach dem ukrainischen Rechnungswesen.",
+    "en": "From accounting fundamentals and the balance sheet to journal entries, T-accounts and VAT, following Ukrainian accounting rules."
+  },
+  "modules": [
+    {
+      "id": "UA-M1",
+      "level": 1,
+      "prerequisites": [],
+      "translations": {
+        "uk": {
+          "title": "Основи та нормативна база",
+          "summary": "Зрозумієте призначення бухгалтерського обліку та роль нормативних документів.",
+          "topics": [
+            "Завдання обліку та користувачі фінансової інформації",
+            "Закон про бухгалтерський облік і НП(С)БО",
+            "Категорії підприємств і вимоги до первинних документів"
+          ]
+        },
+        "de": {
+          "title": "Grundlagen und rechtlicher Rahmen",
+          "summary": "Sie verstehen den Zweck der Buchhaltung und die Rolle der ukrainischen Vorschriften.",
+          "topics": [
+            "Aufgaben der Buchhaltung und Nutzer der Finanzinformationen",
+            "Ukrainisches Buchhaltungsgesetz und nationale Standards NPSBO",
+            "Unternehmenskategorien und Anforderungen an Primärbelege"
+          ]
+        },
+        "en": {
+          "title": "Fundamentals and legal framework",
+          "summary": "Understand the purpose of accounting and the role of Ukrainian accounting rules.",
+          "topics": [
+            "Accounting objectives and users of financial information",
+            "The Ukrainian Accounting Law and national accounting standards",
+            "Business categories and source document requirements"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M2",
+      "level": 1,
+      "prerequisites": [
+        "UA-M1"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Баланс",
+          "summary": "Навчитеся читати структуру балансу та перевіряти його рівність.",
+          "topics": [
+            "Активи: необоротні й оборотні",
+            "Власний капітал і зобов’язання",
+            "Балансове рівняння та звіт про фінансовий стан за НП(С)БО 1"
+          ]
+        },
+        "de": {
+          "title": "Bilanz",
+          "summary": "Sie lesen die Bilanzstruktur und prüfen die Bilanzgleichung.",
+          "topics": [
+            "Anlage- und Umlaufvermögen",
+            "Eigenkapital und Verbindlichkeiten",
+            "Bilanzgleichung und Bilanz nach dem ukrainischen Standard NPSBO 1"
+          ]
+        },
+        "en": {
+          "title": "Balance sheet",
+          "summary": "Read the balance sheet and check the accounting equation.",
+          "topics": [
+            "Non-current and current assets",
+            "Equity and liabilities",
+            "The accounting equation and the balance sheet under Ukrainian standard NPSBO 1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M3",
+      "level": 1,
+      "prerequisites": [
+        "UA-M2"
+      ],
+      "translations": {
+        "uk": {
+          "title": "План рахунків, подвійний запис і зміни балансу",
+          "summary": "Навчитеся обирати рахунки й відображати операції подвійним записом.",
+          "topics": [
+            "Класи рахунків за Планом рахунків, наказ № 291",
+            "Дебет, кредит і чотири типи змін балансу",
+            "Прості та складні проведення; кошти в дорозі"
+          ]
+        },
+        "de": {
+          "title": "Kontenplan, doppelte Buchführung und Bilanzveränderungen",
+          "summary": "Sie wählen passende Konten und erfassen Geschäftsvorfälle doppelt.",
+          "topics": [
+            "Kontenklassen des ukrainischen Kontenplans nach Erlass Nr. 291",
+            "Soll, Haben und die vier Arten der Bilanzveränderung",
+            "Einfache und zusammengesetzte Buchungssätze; Geldtransit"
+          ]
+        },
+        "en": {
+          "title": "Chart of accounts, double-entry bookkeeping and balance sheet changes",
+          "summary": "Choose appropriate accounts and record transactions using double-entry bookkeeping.",
+          "topics": [
+            "Account classes under the Ukrainian chart of accounts, Order No. 291",
+            "Debit, credit and the four types of balance sheet changes",
+            "Simple and compound journal entries; cash in transit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M4",
+      "level": 1,
+      "prerequisites": [
+        "UA-M3"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Повний обліковий цикл",
+          "summary": "Складете заключний баланс на основі операцій на рахунках.",
+          "topics": [
+            "Початкові сальдо та відкриття Т-рахунків",
+            "Рознесення операцій, дебетові й кредитові обороти",
+            "Оборотно-сальдова відомість, кінцеві сальдо й баланс"
+          ]
+        },
+        "de": {
+          "title": "Vollständiger Buchungskreislauf",
+          "summary": "Sie erstellen aus den Kontenbewegungen eine Schlussbilanz.",
+          "topics": [
+            "Anfangssalden und Eröffnung der T-Konten",
+            "Buchungen sowie Soll- und Habenumsätze",
+            "Summen- und Saldenliste, Schlusssalden und Bilanz"
+          ]
+        },
+        "en": {
+          "title": "Complete accounting cycle",
+          "summary": "Prepare a closing balance sheet from transactions recorded in accounts.",
+          "topics": [
+            "Opening balances and T-accounts",
+            "Posting transactions and calculating debit and credit turnovers",
+            "Trial balance, closing balances and the balance sheet"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M5",
+      "level": 2,
+      "prerequisites": [
+        "UA-M4"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Доходи, витрати й фінансові результати",
+          "summary": "Зрозумієте, як доходи й витрати формують фінансовий результат.",
+          "topics": [
+            "Рахунки класів 7, 8 і 9",
+            "Собівартість та відображення доходів і витрат",
+            "Закриття рахунків на фінансовий результат і нерозподілений прибуток"
+          ]
+        },
+        "de": {
+          "title": "Erträge, Aufwendungen und Finanzergebnis",
+          "summary": "Sie verstehen die Entstehung des Ergebnisses aus Erträgen und Aufwendungen.",
+          "topics": [
+            "Ukrainische Kontenklassen 7, 8 und 9",
+            "Kosten und Erfassung von Erträgen und Aufwendungen",
+            "Abschluss auf Ergebnis- und Gewinnvortragskonten"
+          ]
+        },
+        "en": {
+          "title": "Income, expenses and financial results",
+          "summary": "Understand how income and expenses determine the financial result.",
+          "topics": [
+            "Ukrainian account classes 7, 8 and 9",
+            "Costs and the recognition of income and expenses",
+            "Closing accounts to financial results and retained earnings"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M6",
+      "level": 2,
+      "prerequisites": [
+        "UA-M3"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Грошові кошти та первинні документи",
+          "summary": "Навчитеся відображати рух грошей і читати первинні документи.",
+          "topics": [
+            "Каса, банківські рахунки та кошти в дорозі",
+            "Прибуткові й видаткові касові ордери",
+            "Банківська виписка та проведення за документами"
+          ]
+        },
+        "de": {
+          "title": "Zahlungsmittel und Primärbelege",
+          "summary": "Sie erfassen Geldbewegungen und lesen die zugehörigen Belege.",
+          "topics": [
+            "Kasse, Bankkonten und Geldtransit",
+            "Kasseneinnahme- und Kassenausgabebelege",
+            "Kontoauszug und Buchungssätze anhand von Belegen"
+          ]
+        },
+        "en": {
+          "title": "Cash, bank accounts and source documents",
+          "summary": "Record movements of money and read the supporting documents.",
+          "topics": [
+            "Cash, bank accounts and cash in transit",
+            "Cash receipt and payment vouchers",
+            "Bank statements and journal entries based on source documents"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M7",
+      "level": 2,
+      "prerequisites": [
+        "UA-M5"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Податок на додану вартість",
+          "summary": "Навчитеся розраховувати ПДВ та відображати податкові зобов’язання й кредит.",
+          "topics": [
+            "Прямий розрахунок ПДВ та виділення податку із загальної суми",
+            "Податкові зобов’язання, податковий кредит і проведення",
+            "Реєстрація платником ПДВ та навчальна податкова накладна"
+          ]
+        },
+        "de": {
+          "title": "Mehrwertsteuer",
+          "summary": "Sie berechnen die ukrainische Mehrwertsteuer und buchen Steuerverbindlichkeiten und Vorsteuer.",
+          "topics": [
+            "Mehrwertsteuer aufschlagen und aus dem Bruttobetrag herausrechnen",
+            "Steuerverbindlichkeiten, Vorsteuer und Buchungssätze",
+            "Registrierung als Mehrwertsteuerpflichtiger und Übungssteuerrechnung"
+          ]
+        },
+        "en": {
+          "title": "Value added tax",
+          "summary": "Calculate Ukrainian VAT and record VAT liabilities and input VAT.",
+          "topics": [
+            "Adding VAT and extracting it from a VAT-inclusive amount",
+            "VAT liabilities, input VAT and journal entries",
+            "VAT registration and a fictional tax invoice"
+          ]
+        }
+      }
+    }
+  ]
+}

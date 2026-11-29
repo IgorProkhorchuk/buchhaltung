@@ -1,0 +1,207 @@
+{
+  "track": "de",
+  "languages": [
+    "de",
+    "uk"
+  ],
+  "title": {
+    "uk": "Бухгалтерський облік Німеччини",
+    "de": "Deutsche Buchhaltung",
+    "en": "German accounting"
+  },
+  "description": {
+    "uk": "Від основ обліку й балансу до власних проведень, Т-рахунків та ПДВ. Послідовна програма з урахуванням законодавства Німеччини.",
+    "de": "Von den Grundlagen und der Bilanz zu eigenen Buchungssätzen, T-Konten und Umsatzsteuer. Schritt für Schritt nach dem deutschen Rechnungswesen.",
+    "en": "From accounting fundamentals and the balance sheet to journal entries, T-accounts and VAT, following German accounting rules."
+  },
+  "modules": [
+    {
+      "id": "DE-M1",
+      "level": 1,
+      "prerequisites": [],
+      "translations": {
+        "uk": {
+          "title": "Основи та обов’язок ведення обліку",
+          "summary": "Зрозумієте, для чого потрібна бухгалтерія та як обрати спосіб ведення обліку.",
+          "topics": [
+            "Завдання бухгалтерського обліку та користувачі інформації",
+            "Обов’язок ведення обліку: HGB та AO",
+            "EÜR і подвійний запис; принципи GoB та GoBD"
+          ]
+        },
+        "de": {
+          "title": "Grundlagen und Buchführungspflicht",
+          "summary": "Sie verstehen den Zweck der Buchhaltung und die Wahl des Buchführungsverfahrens.",
+          "topics": [
+            "Aufgaben der Buchhaltung und Informationsbedarf",
+            "Buchführungspflicht nach HGB und AO",
+            "EÜR und doppelte Buchführung; GoB und GoBD"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M2",
+      "level": 1,
+      "prerequisites": [
+        "DE-M1"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Інвентаризація та баланс",
+          "summary": "Навчитеся розрізняти майно, зобов’язання та власний капітал.",
+          "topics": [
+            "Інвентаризація, інвентарний опис і баланс",
+            "Активи та пасиви: структура балансу",
+            "Балансове рівняння й розрахунок власного капіталу"
+          ]
+        },
+        "de": {
+          "title": "Inventur und Bilanz",
+          "summary": "Sie unterscheiden Vermögen, Schulden und Eigenkapital.",
+          "topics": [
+            "Inventur, Inventar und Bilanz",
+            "Aktiva und Passiva: Aufbau der Bilanz",
+            "Bilanzgleichung und Berechnung des Eigenkapitals"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M3",
+      "level": 1,
+      "prerequisites": [
+        "DE-M2"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Балансові рахунки та проведення",
+          "summary": "Побачите, як господарська операція змінює баланс і відображається на рахунках.",
+          "topics": [
+            "Чотири типи змін балансу",
+            "Активні й пасивні рахунки: дебет і кредит (Soll / Haben)",
+            "Прості та складні проведення; перехідний рахунок Geldtransit"
+          ]
+        },
+        "de": {
+          "title": "Bestandskonten und Buchungssätze",
+          "summary": "Sie erkennen Bilanzveränderungen und bilden passende Buchungssätze.",
+          "topics": [
+            "Die vier Arten der Bilanzveränderung",
+            "Aktiv- und Passivkonten: Soll und Haben",
+            "Einfache und zusammengesetzte Buchungssätze; Geldtransit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M4",
+      "level": 1,
+      "prerequisites": [
+        "DE-M3"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Повний обліковий цикл",
+          "summary": "Пройдете шлях від початкового балансу до закриття рахунків і нового балансу.",
+          "topics": [
+            "Відкриття рахунків через EBK",
+            "Господарські операції на Т-рахунках, обороти й сальдо",
+            "Закриття рахунків через SBK і складання балансу"
+          ]
+        },
+        "de": {
+          "title": "Vollständiger Buchungskreislauf",
+          "summary": "Sie verfolgen einen Geschäftsvorfall von der Eröffnungsbilanz bis zum Kontenabschluss.",
+          "topics": [
+            "Konteneröffnung über das EBK",
+            "Geschäftsvorfälle in T-Konten, Umsätze und Salden",
+            "Kontenabschluss über das SBK und Aufstellung der Bilanz"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M5",
+      "level": 2,
+      "prerequisites": [
+        "DE-M4"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Рахунки доходів і витрат",
+          "summary": "Навчитеся визначати фінансовий результат і розрізняти операції підприємства та власника.",
+          "topics": [
+            "Доходи й витрати: Erfolgskonten",
+            "Закриття рахунків на GuV і власний капітал",
+            "Приватні вилучення та внески: Privatentnahmen / Privateinlagen"
+          ]
+        },
+        "de": {
+          "title": "Erfolgskonten",
+          "summary": "Sie ermitteln das Ergebnis und unterscheiden betriebliche und private Vorgänge.",
+          "topics": [
+            "Aufwendungen und Erträge auf Erfolgskonten",
+            "Abschluss über GuV und Eigenkapital",
+            "Privatentnahmen und Privateinlagen"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M6",
+      "level": 2,
+      "prerequisites": [
+        "DE-M4"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Плани рахунків SKR03 / SKR04",
+          "summary": "Зрозумієте організацію обліку та навчитеся знаходити потрібні рахунки.",
+          "topics": [
+            "Первинні документи та облікові книги",
+            "Grundbuch, Hauptbuch і допоміжні книги",
+            "Kontenrahmen і Kontenplan; пошук рахунків у SKR03 та SKR04"
+          ]
+        },
+        "de": {
+          "title": "Kontenrahmen SKR03 / SKR04",
+          "summary": "Sie verstehen die Organisation der Buchführung und finden passende Konten.",
+          "topics": [
+            "Belege und Bücher der Buchführung",
+            "Grundbuch, Hauptbuch und Nebenbücher",
+            "Kontenrahmen und Kontenplan; Kontensuche in SKR03 und SKR04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M7",
+      "level": 2,
+      "prerequisites": [
+        "DE-M5",
+        "DE-M6"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Податок на додану вартість",
+          "summary": "Навчитеся пов’язувати розрахунок ПДВ із проведеннями та документами.",
+          "topics": [
+            "Umsatzsteuer та Vorsteuer: база й сума податку",
+            "Zahllast і Vorsteuerüberhang; проведення з ПДВ",
+            "Навчальний рахунок-фактура та режим Kleinunternehmer"
+          ]
+        },
+        "de": {
+          "title": "Umsatzsteuer",
+          "summary": "Sie verbinden die Steuerberechnung mit Buchungssätzen und Belegen.",
+          "topics": [
+            "Umsatzsteuer und Vorsteuer: Bemessungsgrundlage und Steuerbetrag",
+            "Zahllast und Vorsteuerüberhang; Buchungen mit Umsatzsteuer",
+            "Übungsrechnung und Kleinunternehmerregelung"
+          ]
+        }
+      }
+    }
+  ]
+}

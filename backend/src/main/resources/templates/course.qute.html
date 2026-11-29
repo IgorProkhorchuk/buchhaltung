@@ -1,0 +1,86 @@
+{@org.ichderbuchhalter.course.CoursePage page}
+<!doctype html>
+<html lang="{page.language}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183f36">
+  <meta name="description" content="{page.description}">
+  <title>{page.title} — {course:contents} · Ich, der Buchhalter</title>
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/course.css">
+  <script src="/js/course.js" type="module"></script>
+</head>
+<body data-track="{page.track}" data-language="{page.language}" data-supported="{page.supported}">
+  <a class="skip-link" href="#main">{course:skip}</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/?lang={page.language}" aria-label="{course:home}"><span class="brand-mark" aria-hidden="true">ib<span>.</span></span><span lang="de">Ich, der<br><strong>Buchhalter</strong></span></a>
+    <nav aria-label="{course:navigation}">
+      <a href="/?lang={page.language}#courses">{course:courses}</a>
+      <a href="/?lang={page.language}#method">{course:method}</a>
+      <a href="/?lang={page.language}#about">{course:about}</a>
+    </nav>
+    <nav class="course-site-languages" aria-label="{course:language}">
+      {#for item in page.siteLanguages}
+      <a href="{item.url}" lang="{item.code}" hreflang="{item.code}"{#if item.current} aria-current="true"{/if}>{item.code.toUpperCase}</a>
+      {/for}
+    </nav>
+  </header>
+  <main id="main">
+    <section class="syllabus-hero wrap" aria-labelledby="course-title">
+      <a class="syllabus-back" href="/?lang={page.language}#courses">← {course:back}</a>
+      <p class="eyebrow">{course:syllabus} <span aria-hidden="true">/</span> {page.track.toUpperCase}</p>
+      <h1 id="course-title">{page.title}</h1>
+      <p class="syllabus-description">{page.description}</p>
+      {#if page.supported}
+      <div class="syllabus-meta"><span>{course:modules}</span><span>{course:level(1)} → {course:level(2)}</span></div>
+      {#else}
+      <section class="language-choice" aria-labelledby="language-title">
+        <h2 id="language-title">{course:chooseLanguage}</h2>
+        <p>{course:unsupported}</p>
+        <div class="language-choice-links">
+          {#for item in page.courseLanguages}<a class="button button-primary" href="{item.url}" lang="{item.code}" hreflang="{item.code}">{item.name} <span aria-hidden="true">→</span></a>{/for}
+        </div>
+      </section>
+      {/if}
+    </section>
+    {#if page.supported}
+    <div class="syllabus-layout wrap">
+      <aside class="syllabus-sidebar">
+        <nav aria-label="{course:contents}">
+          <h2>{course:contents}</h2>
+          <ol>
+            {#for module in page.modules}<li><a href="#{module.id}"><span>{module.number}</span>{module.title}</a></li>{/for}
+          </ol>
+        </nav>
+        <div class="syllabus-language-note"><p>{course:learningLanguage}</p><div>{#for item in page.courseLanguages}<a href="{item.url}" lang="{item.code}" hreflang="{item.code}"{#if item.current} aria-current="true"{/if}>{item.name}</a>{/for}</div></div>
+      </aside>
+      <div class="syllabus-modules">
+        <div class="syllabus-notice"><span class="status-dot" aria-hidden="true"></span><div><strong>{course:preparation}</strong><p>{course:preparationNote}</p></div></div>
+        {#for module in page.modules}
+        <section class="syllabus-module" id="{module.id}" aria-labelledby="title-{module.id}">
+          <div class="module-number" aria-hidden="true">{module.number}</div>
+          <div class="module-body">
+            <p class="eyebrow">{course:module} {module.number} <span aria-hidden="true">/</span> {course:level(module.level)}</p>
+            <h2 id="title-{module.id}">{module.title}</h2>
+            <p class="module-summary">{module.summary}</p>
+            <h3>{course:topics}</h3>
+            <ul class="module-topics">{#for topic in module.topics}<li>{topic}</li>{/for}</ul>
+            <div class="module-prerequisites">
+              <span>{course:prerequisites}:</span>
+              {#for prerequisite in module.prerequisites}<a href="#{prerequisite.id}">{prerequisite.title}</a>{#else}<span>{course:noPrerequisites}</span>{/for}
+            </div>
+            <p class="module-status">{course:preparation}</p>
+          </div>
+        </section>
+        {/for}
+      </div>
+    </div>
+    {/if}
+  </main>
+  <footer class="footer"><div class="wrap">
+    <div class="footer-top"><a class="brand" href="/?lang={page.language}"><span class="brand-mark" aria-hidden="true">ib<span>.</span></span><span lang="de">Ich, der<br><strong>Buchhalter</strong></span></a><p>{course:footer}</p><a href="#main">{course:up}</a></div>
+    <div class="footer-bottom"><span>Ich, der Buchhalter</span><p>{course:disclaimer}</p></div>
+  </div></footer>
+</body>
+</html>

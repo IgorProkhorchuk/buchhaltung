@@ -62,14 +62,7 @@ export const messages = {
     "footerText": "Навчальні матеріали та практика",
     "up": "Нагору ↑",
     "footerCountries": "Навчальний проєкт · Німеччина та Україна",
-    "disclaimer": "Матеріали для навчання. Не є індивідуальною бухгалтерською, податковою чи юридичною консультацією.",
-    "programLabel": "ПРОГРАМА НАВЧАННЯ",
-    "close": "Закрити програму",
-    "programDescription": "Заплановані базові модулі:",
-    "programNote": "Курс готується. Навчальні сторінки та вправи з’являться на наступних етапах розробки.",
-    "courseLanguage": "Мова навчання",
-    "languagePrompt": "Оберіть мову",
-    "unsupported": "Цей напрям доступний українською та німецькою. Оберіть мову, щоб переглянути програму та продовжити навчання."
+    "disclaimer": "Матеріали для навчання. Не є індивідуальною бухгалтерською, податковою чи юридичною консультацією."
   },
   "de": {
     "title": "Ich, der Buchhalter — Buchhaltung lernen",
@@ -134,14 +127,7 @@ export const messages = {
     "footerText": "Lernmaterialien und Übungen",
     "up": "Nach oben ↑",
     "footerCountries": "Lernprojekt · Deutschland und Ukraine",
-    "disclaimer": "Die Materialien dienen Lernzwecken und stellen keine individuelle Buchhaltungs-, Steuer- oder Rechtsberatung dar.",
-    "programLabel": "LEHRPLAN",
-    "close": "Lehrplan schließen",
-    "programDescription": "Geplante Grundlagenmodule:",
-    "programNote": "Der Kurs wird vorbereitet. Lernseiten und Übungen folgen in späteren Entwicklungsphasen.",
-    "courseLanguage": "Lernsprache",
-    "languagePrompt": "Sprache wählen",
-    "unsupported": "Dieser Lernbereich ist auf Ukrainisch und Deutsch verfügbar. Wählen Sie eine Sprache, um den Lehrplan anzusehen und später weiterzulernen."
+    "disclaimer": "Die Materialien dienen Lernzwecken und stellen keine individuelle Buchhaltungs-, Steuer- oder Rechtsberatung dar."
   },
   "en": {
     "title": "Ich, der Buchhalter — learn accounting",
@@ -206,65 +192,6 @@ export const messages = {
     "footerText": "Learning materials and exercises",
     "up": "Back to top ↑",
     "footerCountries": "Educational project · Germany and Ukraine",
-    "disclaimer": "These materials are for learning purposes and do not constitute individual accounting, tax or legal advice.",
-    "programLabel": "COURSE SYLLABUS",
-    "close": "Close syllabus",
-    "programDescription": "Planned core modules:",
-    "programNote": "The course is being prepared. Lesson pages and exercises will be added in later development stages.",
-    "courseLanguage": "Learning language",
-    "languagePrompt": "Choose a language",
-    "unsupported": "This course is available in Ukrainian and German. Choose a language to view the syllabus and continue learning when lessons become available."
-  }
-};
-
-export const courseModules = {
-  "de": {
-    "uk": [
-      "Основи та обов’язок ведення обліку",
-      "Баланс",
-      "Балансові рахунки та проведення",
-      "Повний обліковий цикл",
-      "Рахунки доходів і витрат",
-      "Плани рахунків SKR03 / SKR04",
-      "Податок на додану вартість"
-    ],
-    "de": [
-      "Grundlagen und Buchführungspflicht",
-      "Bilanz",
-      "Bestandskonten und Buchungssätze",
-      "Vollständiger Buchungskreislauf",
-      "Erfolgskonten",
-      "Kontenrahmen SKR03 / SKR04",
-      "Umsatzsteuer"
-    ]
-  },
-  "ua": {
-    "uk": [
-      "Основи та нормативна база",
-      "Баланс",
-      "План рахунків, подвійний запис і зміни балансу",
-      "Повний обліковий цикл",
-      "Доходи, витрати й фінансові результати",
-      "Грошові кошти та первинні документи",
-      "Податок на додану вартість"
-    ],
-    "de": [
-      "Grundlagen und rechtlicher Rahmen",
-      "Bilanz",
-      "Kontenplan, doppelte Buchführung und Bilanzveränderungen",
-      "Vollständiger Buchungskreislauf",
-      "Erträge, Aufwendungen und Finanzergebnis",
-      "Zahlungsmittel und Primärbelege",
-      "Mehrwertsteuer"
-    ],
-    "en": [
-      "Fundamentals and legal framework",
-      "Balance sheet",
-      "Chart of accounts, double-entry bookkeeping and balance sheet changes",
-      "Complete accounting cycle",
-      "Income, expenses and financial results",
-      "Cash, bank accounts and source documents",
-      "Value added tax"
-    ]
+    "disclaimer": "These materials are for learning purposes and do not constitute individual accounting, tax or legal advice."
   }
 };
