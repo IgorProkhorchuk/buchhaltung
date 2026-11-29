@@ -1,0 +1,633 @@
+{
+  "track": "de",
+  "languages": [
+    "de",
+    "uk"
+  ],
+  "title": {
+    "uk": "Бухгалтерський облік Німеччини",
+    "de": "Deutsche Buchhaltung",
+    "en": "German accounting"
+  },
+  "description": {
+    "uk": "Від майна підприємства й балансу до проведень, ПДВ, зарплати та річної звітності. Спільна навчальна основа з урахуванням законодавства Німеччини.",
+    "de": "Von Vermögen und Bilanz über Buchungssätze, Mehrwertsteuer und Entgeltabrechnung bis zum Jahresabschluss. Gemeinsame Lerngrundlagen mit den Vorschriften Deutschlands.",
+    "en": "From business assets and the balance sheet to journal entries, VAT, payroll and year-end reporting. Shared learning foundations with German accounting rules."
+  },
+  "modules": [
+    {
+      "id": "DE-M1",
+      "level": 1,
+      "prerequisites": [],
+      "translations": {
+        "de": {
+          "title": "Wozu Unternehmen Buchhaltung brauchen",
+          "summary": "Sie verstehen, welche Informationen die Buchhaltung liefert und wer sie benötigt.",
+          "topics": [
+            "Unternehmen, Geschäftsvorfälle und Informationsnutzer",
+            "Informationen über Vermögen, Schulden und Geschäftsergebnis",
+            "Pflichten des Unternehmens und rechtlicher Rahmen",
+            "HGB und AO; GoB und GoBD; EÜR und Bilanzierung"
+          ]
+        },
+        "uk": {
+          "title": "Навіщо потрібен бухгалтерський облік",
+          "summary": "Зрозумієте, яку інформацію дає облік і кому вона потрібна.",
+          "topics": [
+            "Підприємство, господарські операції та користувачі інформації",
+            "Що облік показує про майно, борги та результат діяльності",
+            "Обов’язки підприємства та нормативна база",
+            "HGB та AO; GoB і GoBD; EÜR та облік із балансом"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M2",
+      "level": 1,
+      "prerequisites": [
+        "DE-M1"
+      ],
+      "translations": {
+        "de": {
+          "title": "Vermögen und Finanzierung in der Bilanz",
+          "summary": "Sie erklären, welches Vermögen ein Unternehmen besitzt und wie es finanziert wird.",
+          "topics": [
+            "Aktiva: Zusammensetzung und Verwendung des Vermögens",
+            "Passiva: Eigenkapital, Schulden und Finanzierungsquellen",
+            "Bilanzgleichung und Wirkung von Einlagen und Krediten"
+          ]
+        },
+        "uk": {
+          "title": "Майно підприємства та баланс",
+          "summary": "Навчитеся пояснювати, що має підприємство та за рахунок чого це майно сформоване.",
+          "topics": [
+            "Активи: склад майна та його використання",
+            "Пасиви: власний капітал, зобов’язання та джерела фінансування",
+            "Балансове рівняння й вплив внесків власника та позик"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M8",
+      "level": 1,
+      "prerequisites": [
+        "DE-M2"
+      ],
+      "translations": {
+        "de": {
+          "title": "Bestände feststellen und mit der Buchhaltung abgleichen",
+          "summary": "Sie verbinden die tatsächlichen Bestände mit den Buchführungsdaten und der Bilanz.",
+          "topics": [
+            "Zweck, Vorbereitung und Verfahren der Inventur",
+            "Prüfung von Vermögen, Forderungen und Schulden",
+            "Dokumentation und Erfassung von Bestandsdifferenzen"
+          ]
+        },
+        "uk": {
+          "title": "Інвентаризація майна та зобов’язань",
+          "summary": "Пов’яжете фактичні залишки з обліковими даними та балансом.",
+          "topics": [
+            "Мета, підготовка та способи проведення інвентаризації",
+            "Перевірка майна, дебіторської заборгованості та зобов’язань",
+            "Документування результатів і відображення розбіжностей"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M9",
+      "level": 1,
+      "prerequisites": [
+        "DE-M8"
+      ],
+      "translations": {
+        "de": {
+          "title": "Von der Bilanz zum T-Konto",
+          "summary": "Sie stellen Veränderungen einzelner Bilanzposten auf T-Konten dar.",
+          "topics": [
+            "Aufbau des T-Kontos: Soll links und Haben rechts",
+            "Aktiv- und Passivkonten: Anfangsbestand, Zu- und Abgänge",
+            "Umsätze, Schlussbestand und Verbindung zur Bilanz"
+          ]
+        },
+        "uk": {
+          "title": "Від балансу до рахунків",
+          "summary": "Навчитеся показувати зміни окремої статті балансу на Т-рахунку.",
+          "topics": [
+            "Будова Т-рахунку: дебет ліворуч, кредит праворуч",
+            "Активні й пасивні рахунки: початкове сальдо, збільшення та зменшення",
+            "Обороти, кінцеве сальдо й зв’язок рахунків із балансом"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M3",
+      "level": 1,
+      "prerequisites": [
+        "DE-M9"
+      ],
+      "translations": {
+        "de": {
+          "title": "Doppelte Buchführung und Buchungssätze",
+          "summary": "Sie bestimmen Konten, Buchungsseiten und Beträge selbstständig.",
+          "topics": [
+            "Die vier Arten der Bilanzveränderung",
+            "Einfache und zusammengesetzte Buchungssätze: Soll und Haben",
+            "Kontonummer eingeben, im Kontenverzeichnis suchen und Beträge abstimmen"
+          ]
+        },
+        "uk": {
+          "title": "Подвійний запис і проведення",
+          "summary": "Навчитеся самостійно визначати рахунки, сторони та суми проведення.",
+          "topics": [
+            "Чотири типи змін балансу",
+            "Прості та складні проведення: дебет і кредит",
+            "Введення номера рахунку, пошук у довіднику та перевірка рівності сум"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M6",
+      "level": 1,
+      "prerequisites": [
+        "DE-M3"
+      ],
+      "translations": {
+        "de": {
+          "title": "Belege und Organisation der Buchhaltung",
+          "summary": "Sie finden passende Konten und verfolgen einen Vorgang vom Beleg bis zur Buchung.",
+          "topics": [
+            "Belege, Buchführungsregister und Aufbewahrung",
+            "Kontenplan und Suche nach Nummer oder Bezeichnung",
+            "Kasse, Bank, Kontoauszüge und Geldübertragungen",
+            "SKR03 / SKR04, Grundbuch, Hauptbuch und Einsatz von Geldtransit"
+          ]
+        },
+        "uk": {
+          "title": "Документи й організація обліку",
+          "summary": "Навчитеся знаходити рахунки та простежувати операцію від документа до запису.",
+          "topics": [
+            "Первинні документи, облікові регістри та зберігання даних",
+            "План рахунків і пошук за номером або назвою",
+            "Каса, банк, виписки та перекази коштів між рахунками",
+            "SKR03 / SKR04, Grundbuch, Hauptbuch; використання Geldtransit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M5",
+      "level": 1,
+      "prerequisites": [
+        "DE-M6"
+      ],
+      "translations": {
+        "de": {
+          "title": "Erträge, Aufwendungen und Geschäftsergebnis",
+          "summary": "Sie erkennen, wie Geschäftsvorfälle das Ergebnis und das Eigenkapital verändern.",
+          "topics": [
+            "Erträge und Aufwendungen im Unterschied zu Ein- und Auszahlungen",
+            "Erfassung von Geschäftsvorfällen und Erfolgskonten",
+            "Gewinn, Verlust und ihre Verbindung zum Eigenkapital"
+          ]
+        },
+        "uk": {
+          "title": "Доходи, витрати та фінансовий результат",
+          "summary": "Побачите, як діяльність підприємства змінює результат і власний капітал.",
+          "topics": [
+            "Доходи й витрати та їх відмінність від руху грошей",
+            "Визнання операцій і рахунки фінансового результату",
+            "Прибуток, збиток та їх зв’язок із власним капіталом"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M4",
+      "level": 1,
+      "prerequisites": [
+        "DE-M5"
+      ],
+      "translations": {
+        "de": {
+          "title": "Ein vollständiger grundlegender Buchungszyklus",
+          "summary": "Sie verbinden Bilanz, Konten und Buchungssätze in einem zusammenhängenden Beispiel.",
+          "topics": [
+            "Eröffnungsbilanz und Konteneröffnung",
+            "Geschäftsvorfälle, Kontenumsätze und Saldenprüfung",
+            "Ergebnisermittlung, Kontenabschluss und Schlussbilanz",
+            "Eröffnung über EBK, Abschluss über GuV und SBK"
+          ]
+        },
+        "uk": {
+          "title": "Повний базовий обліковий цикл",
+          "summary": "Об’єднаєте баланс, рахунки та проведення в один послідовний приклад.",
+          "topics": [
+            "Початковий баланс і відкриття рахунків",
+            "Відображення операцій, обороти та перевірка залишків",
+            "Визначення результату, закриття рахунків і кінцевий баланс",
+            "Відкриття через EBK, закриття через GuV та SBK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M10",
+      "level": 2,
+      "prerequisites": [
+        "DE-M4"
+      ],
+      "translations": {
+        "de": {
+          "title": "Einkauf, Verkauf und Warenbewegungen",
+          "summary": "Sie verfolgen Warenbewegungen und die Entstehung des Verkaufsergebnisses.",
+          "topics": [
+            "Wareneinkauf, Bezugskosten und Bestandsführung",
+            "Verkauf, Erlöse und Wareneinsatz",
+            "Warenbestände und Abstimmung mit der Inventur"
+          ]
+        },
+        "uk": {
+          "title": "Закупівлі, продажі та рух товарів",
+          "summary": "Навчитеся простежувати рух товару й формування результату від продажу.",
+          "topics": [
+            "Надходження товарів, супутні витрати та складський облік",
+            "Продаж, дохід і собівартість реалізації",
+            "Залишки товарів і звірка обліку з інвентаризацією"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M7",
+      "level": 2,
+      "prerequisites": [
+        "DE-M5",
+        "DE-M6",
+        "DE-M10"
+      ],
+      "translations": {
+        "de": {
+          "title": "Mehrwertsteuer berechnen, buchen und dokumentieren",
+          "summary": "Sie verbinden die Steuerberechnung mit Buchungen, Belegen und Meldungen.",
+          "topics": [
+            "Bemessungsgrundlage, Nettobetrag, Steuer und Bruttobetrag",
+            "Lernrechner für die Mehrwertsteuer: Netto- und Bruttoberechnung",
+            "Buchung der Ein- und Ausgangssteuer, Belege und Steuerabstimmung",
+            "Umsatzsteuer, Vorsteuer, Zahllast; Kleinunternehmer und Umsatzsteuer-Voranmeldung"
+          ]
+        },
+        "uk": {
+          "title": "ПДВ: розрахунок, облік і документи",
+          "summary": "Пов’яжете розрахунок ПДВ із проведеннями, документами та звітуванням.",
+          "topics": [
+            "База оподаткування, сума без ПДВ, податок і загальна сума",
+            "Навчальний калькулятор ПДВ: прямий і зворотний розрахунок",
+            "Облік вхідного й вихідного ПДВ, документи та звірка податку",
+            "Umsatzsteuer, Vorsteuer, Zahllast; Kleinunternehmer та Umsatzsteuer-Voranmeldung"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M11",
+      "level": 2,
+      "prerequisites": [
+        "DE-M7"
+      ],
+      "translations": {
+        "de": {
+          "title": "Zahlungen, Anzahlungen, Nachlässe und Rückgaben",
+          "summary": "Sie erfassen die Abwicklung von Forderungen und Verbindlichkeiten.",
+          "topics": [
+            "Forderungen, Verbindlichkeiten und Zahlungsausgleich",
+            "Geleistete und erhaltene Anzahlungen und deren Verrechnung",
+            "Preisnachlässe, Rücksendungen und Steuerkorrekturen"
+          ]
+        },
+        "uk": {
+          "title": "Розрахунки, аванси, знижки та повернення",
+          "summary": "Навчитеся відображати повний шлях розрахунків із контрагентами.",
+          "topics": [
+            "Дебіторська й кредиторська заборгованість та оплата",
+            "Надані й отримані аванси та завершення розрахунків",
+            "Знижки, повернення і відповідні коригування ПДВ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M12",
+      "level": 2,
+      "prerequisites": [
+        "DE-M11"
+      ],
+      "translations": {
+        "de": {
+          "title": "Geschäftsvorfälle mit dem Unternehmensinhaber",
+          "summary": "Sie trennen Unternehmensmittel von privaten Vorgängen des Inhabers.",
+          "topics": [
+            "Einlagen und Veränderungen des Kapitals",
+            "Entnahmen, Ausschüttungen und Nutzung von Vermögen",
+            "Unterschiede nach Rechtsform des Unternehmens",
+            "Privatentnahmen / Privateinlagen im Unterschied zu Ausschüttungen an Gesellschafter"
+          ]
+        },
+        "uk": {
+          "title": "Операції з власником підприємства",
+          "summary": "Навчитеся відокремлювати кошти підприємства від особистих операцій власника.",
+          "topics": [
+            "Внески власника та зміни капіталу",
+            "Вилучення коштів, виплати й використання майна",
+            "Відмінності обліку залежно від організаційної форми",
+            "Privatentnahmen / Privateinlagen і відмінність від виплат учасникам товариств"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M13",
+      "level": 2,
+      "prerequisites": [
+        "DE-M12"
+      ],
+      "translations": {
+        "de": {
+          "title": "Entgeltabrechnung und Arbeitgeberkosten",
+          "summary": "Sie verfolgen den Weg vom Bruttoentgelt zur Auszahlung und Verbuchung.",
+          "topics": [
+            "Bruttoentgelt, Abzüge und Nettobetrag",
+            "Arbeitgeberbeiträge und zusätzliche Leistungen",
+            "Lernrechner zur Entgeltabrechnung, Buchungen und Abrechnungsbeleg",
+            "Lohnsteuer, Sozialversicherung und Bestandteile der Arbeitgeberkosten"
+          ]
+        },
+        "uk": {
+          "title": "Зарплата та витрати роботодавця",
+          "summary": "Пройдете шлях від нарахованої зарплати до виплати й обліку зобов’язань.",
+          "topics": [
+            "Нарахована зарплата, утримання та сума до виплати",
+            "Внески роботодавця й додаткові виплати працівникам",
+            "Навчальний зарплатний калькулятор, проведення та розрахунковий документ",
+            "Lohnsteuer, соціальне страхування та складові витрат роботодавця"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M14",
+      "level": 2,
+      "prerequisites": [
+        "DE-M13"
+      ],
+      "translations": {
+        "de": {
+          "title": "Steuern und Aufwendungen mit besonderen Regeln",
+          "summary": "Sie unterscheiden die buchhalterische Erfassung vom steuerlichen Abzug.",
+          "topics": [
+            "Wichtige Unternehmenssteuern und Steuerverbindlichkeiten",
+            "Geschenke, Bewirtung und Reisekosten",
+            "Steuerliche Einschränkungen, Nachweise und Korrekturen",
+            "Steuerliche Berücksichtigung von Aufwendungen nach deutschem Recht"
+          ]
+        },
+        "uk": {
+          "title": "Податки та витрати з особливими правилами",
+          "summary": "Навчитеся розрізняти бухгалтерські витрати й їх податкове врахування.",
+          "topics": [
+            "Основні податки підприємства та розрахунки з бюджетом",
+            "Подарунки, представницькі витрати та відрядження",
+            "Податкові обмеження, підтвердні документи та коригування",
+            "Податкове врахування витрат за німецькими правилами"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M15",
+      "level": 3,
+      "prerequisites": [
+        "DE-M14"
+      ],
+      "translations": {
+        "de": {
+          "title": "Anlagevermögen erwerben und ausbuchen",
+          "summary": "Sie verfolgen einen Vermögensgegenstand vom Zugang bis zum Abgang.",
+          "topics": [
+            "Ansatz und Ermittlung der Anschaffungskosten",
+            "Herstellung, Verbesserung und laufende Reparaturen",
+            "Verkauf, Verschrottung und Abgangsergebnis"
+          ]
+        },
+        "uk": {
+          "title": "Придбання та вибуття необоротних активів",
+          "summary": "Навчитеся простежувати актив від придбання до продажу або списання.",
+          "topics": [
+            "Визнання активу та формування первісної вартості",
+            "Виготовлення, поліпшення й поточний ремонт",
+            "Продаж, ліквідація та результат вибуття"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M16",
+      "level": 3,
+      "prerequisites": [
+        "DE-M15"
+      ],
+      "translations": {
+        "de": {
+          "title": "Abschreibung und Wertänderungen",
+          "summary": "Sie verteilen den Wert eines Anlageguts und erfassen Wertminderungen.",
+          "topics": [
+            "Nutzungsdauer, Abschreibungsbasis und Methoden",
+            "Berechnung und Buchung der Abschreibung",
+            "Wertminderung und Unterschiede zwischen Handels- und Steuerrecht"
+          ]
+        },
+        "uk": {
+          "title": "Амортизація та зміна вартості активів",
+          "summary": "Навчитеся розподіляти вартість активу та відображати її зменшення.",
+          "topics": [
+            "Строк використання, база й методи амортизації",
+            "Розрахунок амортизації та проведення",
+            "Зменшення корисності та відмінності бухгалтерського й податкового обліку"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M17",
+      "level": 3,
+      "prerequisites": [
+        "DE-M16"
+      ],
+      "translations": {
+        "de": {
+          "title": "Vorräte und weiteres Umlaufvermögen bewerten",
+          "summary": "Sie prüfen die Buchwerte des Umlaufvermögens vor der Berichterstattung.",
+          "topics": [
+            "Bewertung von Vorräten und Ermittlung des Verbrauchs",
+            "Zweifelhafte und uneinbringliche Forderungen",
+            "Bewertung von Zahlungsmitteln und Finanzanlagen sowie Korrekturen"
+          ]
+        },
+        "uk": {
+          "title": "Оцінка запасів та інших оборотних активів",
+          "summary": "Навчитеся перевіряти облікову вартість оборотних активів перед звітуванням.",
+          "topics": [
+            "Оцінка запасів і собівартості їх вибуття",
+            "Сумнівна й безнадійна дебіторська заборгованість",
+            "Оцінка коштів, фінансових інвестицій і відповідні коригування"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M18",
+      "level": 3,
+      "prerequisites": [
+        "DE-M17"
+      ],
+      "translations": {
+        "de": {
+          "title": "Eigenkapital, Verbindlichkeiten und Rückstellungen",
+          "summary": "Sie unterscheiden Finanzierungsquellen und schätzen künftige Verpflichtungen ein.",
+          "topics": [
+            "Bestandteile und Veränderungen des Eigenkapitals",
+            "Kurz- und langfristige Verbindlichkeiten",
+            "Rückstellungen ansetzen, bewerten, verwenden und überprüfen"
+          ]
+        },
+        "uk": {
+          "title": "Власний капітал, зобов’язання та забезпечення",
+          "summary": "Навчитеся розрізняти джерела фінансування й оцінювати майбутні виплати.",
+          "topics": [
+            "Склад власного капіталу та зміни за період",
+            "Поточні й довгострокові зобов’язання",
+            "Забезпечення: визнання, оцінка, використання та перегляд"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M19",
+      "level": 3,
+      "prerequisites": [
+        "DE-M18"
+      ],
+      "translations": {
+        "de": {
+          "title": "Erträge und Aufwendungen dem richtigen Zeitraum zuordnen",
+          "summary": "Sie ordnen Geschäftsvorfälle dem wirtschaftlich zutreffenden Zeitraum zu.",
+          "topics": [
+            "Periodenabgrenzung im Unterschied zum Zahlungszeitpunkt",
+            "Vorausbezahlte Aufwendungen und im Voraus erhaltene Erträge",
+            "Noch nicht abgerechnete Erträge, Aufwendungen und Abschlusskorrekturen",
+            "ARAP, PRAP sowie sonstige Forderungen und Verbindlichkeiten"
+          ]
+        },
+        "uk": {
+          "title": "Доходи й витрати відповідного періоду",
+          "summary": "Навчитеся відносити результат операції до періоду, якого вона стосується.",
+          "topics": [
+            "Нарахування та відмінність від моменту оплати",
+            "Передплачені витрати й отримані наперед доходи",
+            "Нараховані доходи, витрати та коригування при закритті",
+            "ARAP, PRAP та інші вимоги й зобов’язання"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M20",
+      "level": 3,
+      "prerequisites": [
+        "DE-M19"
+      ],
+      "translations": {
+        "de": {
+          "title": "Internationale Geschäftsvorfälle: Einfuhr und Ausfuhr",
+          "summary": "Sie verbinden internationale Lieferungen mit Belegen, Währungen und Steuern.",
+          "topics": [
+            "Einfuhr, Ausfuhr und erforderliche Nachweise",
+            "Fremdwährungszahlungen und Kursdifferenzen",
+            "Landesspezifische Umsatzsteuer, Zollabgaben und internationale Lieferungen",
+            "Innergemeinschaftliche Lieferungen und Erwerbe sowie Drittlandsgeschäfte"
+          ]
+        },
+        "uk": {
+          "title": "Міжнародні операції: імпорт та експорт",
+          "summary": "Навчитеся пов’язувати міжнародні поставки з документами, валютою та податками.",
+          "topics": [
+            "Імпорт, експорт і документальне підтвердження операцій",
+            "Валютні розрахунки та курсові різниці",
+            "Місцева специфіка ПДВ, митних платежів і міжнародних поставок",
+            "Поставки й придбання в межах ЄС, операції з третіми країнами"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M21",
+      "level": 3,
+      "prerequisites": [
+        "DE-M20"
+      ],
+      "translations": {
+        "de": {
+          "title": "Jahresabschluss und Finanzberichterstattung",
+          "summary": "Sie kehren nach den Abschlusskorrekturen zur Bilanz zurück und erstellen abgestimmte Berichte.",
+          "topics": [
+            "Saldenprüfung, Inventurkorrekturen und Abschlussbuchungen",
+            "Abschluss der Erfolgskonten und Aufstellung der Ergebnisrechnung",
+            "Detaillierte Bilanzgliederung, Abstimmung und Einreichung",
+            "Handelsbilanz, Steuerbilanz, GuV und E-Bilanz"
+          ]
+        },
+        "uk": {
+          "title": "Річне закриття та фінансова звітність",
+          "summary": "Повернетеся до балансу після всіх коригувань і складете узгоджену звітність.",
+          "topics": [
+            "Перевірка залишків, інвентаризаційні й завершальні записи",
+            "Закриття доходів і витрат та складання звіту про фінансовий результат",
+            "Детальна структура балансу, узгодження звітів і подання",
+            "Handelsbilanz, Steuerbilanz, GuV та E-Bilanz"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DE-M22",
+      "level": 3,
+      "prerequisites": [
+        "DE-M21"
+      ],
+      "translations": {
+        "de": {
+          "title": "Praxisfall: vom Beleg bis zum Abschluss",
+          "summary": "Sie bearbeiten selbstständig eine Buchungsperiode eines Übungsunternehmens.",
+          "topics": [
+            "Belege, Kontenauswahl und Buchungssätze ohne vorgegebene Lösungen",
+            "T-Konten, Steuerberechnungen und Abstimmungsprüfungen",
+            "Periodenabschluss für Handels-, Dienstleistungs- und Produktionsfälle"
+          ]
+        },
+        "uk": {
+          "title": "Наскрізна практика: від документів до звітності",
+          "summary": "Самостійно пройдете обліковий період навчального підприємства.",
+          "topics": [
+            "Документи, вибір рахунків і проведення без готових підказок",
+            "Т-рахунки, розрахунки податків і контроль узгодженості",
+            "Закриття періоду та звітність у кейсах торгівлі, послуг і виробництва"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -17,6 +17,7 @@ dependencies {
 
     testImplementation("io.quarkus:quarkus-junit")
     testImplementation(libs.rest.assured)
+    testImplementation(libs.assertj.core)
 }
 
 kotlin {
