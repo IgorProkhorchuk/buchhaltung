@@ -28,7 +28,8 @@ class CourseContentsPageTest {
         val page = contents(track, language)
         val prefix = track.uppercase()
         val otherPrefix = if (track == "de") "UA" else "DE"
-        val moduleIds = (1..7).map { "$prefix-M$it" }
+        val moduleOrder = listOf(1, 2, 8, 9, 3, 6, 5, 4, 10, 7) + (11..22)
+        val moduleIds = moduleOrder.map { "$prefix-M$it" }
 
         assertThat(page.getString("html.@lang")).isEqualTo(language)
         assertThat(page.getString("**.find { it.name() == 'h1' }.text()")).isEqualTo(title)

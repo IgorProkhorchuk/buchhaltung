@@ -11,9 +11,9 @@
     "en": "Ukrainian accounting"
   },
   "description": {
-    "uk": "Від основ обліку й балансу до власних проведень, Т-рахунків та ПДВ. Послідовна програма з урахуванням законодавства України.",
-    "de": "Von den Grundlagen und der Bilanz zu eigenen Buchungssätzen, T-Konten und Mehrwertsteuer. Schritt für Schritt nach dem ukrainischen Rechnungswesen.",
-    "en": "From accounting fundamentals and the balance sheet to journal entries, T-accounts and VAT, following Ukrainian accounting rules."
+    "uk": "Від майна підприємства й балансу до проведень, ПДВ, зарплати та річної звітності. Спільна навчальна основа з урахуванням законодавства України.",
+    "de": "Von Vermögen und Bilanz über Buchungssätze, Mehrwertsteuer und Entgeltabrechnung bis zum Jahresabschluss. Gemeinsame Lerngrundlagen mit den Vorschriften der Ukraine.",
+    "en": "From business assets and the balance sheet to journal entries, VAT, payroll and year-end reporting. Shared learning foundations with Ukrainian accounting rules."
   },
   "modules": [
     {
@@ -22,30 +22,33 @@
       "prerequisites": [],
       "translations": {
         "uk": {
-          "title": "Основи та нормативна база",
-          "summary": "Зрозумієте призначення бухгалтерського обліку та роль нормативних документів.",
+          "title": "Навіщо потрібен бухгалтерський облік",
+          "summary": "Зрозумієте, яку інформацію дає облік і кому вона потрібна.",
           "topics": [
-            "Завдання обліку та користувачі фінансової інформації",
-            "Закон про бухгалтерський облік і НП(С)БО",
-            "Категорії підприємств і вимоги до первинних документів"
+            "Підприємство, господарські операції та користувачі інформації",
+            "Що облік показує про майно, борги та результат діяльності",
+            "Обов’язки підприємства та нормативна база",
+            "Закон про бухгалтерський облік, НП(С)БО та відмінність від податкового обліку"
           ]
         },
         "de": {
-          "title": "Grundlagen und rechtlicher Rahmen",
-          "summary": "Sie verstehen den Zweck der Buchhaltung und die Rolle der ukrainischen Vorschriften.",
+          "title": "Wozu Unternehmen Buchhaltung brauchen",
+          "summary": "Sie verstehen, welche Informationen die Buchhaltung liefert und wer sie benötigt.",
           "topics": [
-            "Aufgaben der Buchhaltung und Nutzer der Finanzinformationen",
-            "Ukrainisches Buchhaltungsgesetz und nationale Standards NPSBO",
-            "Unternehmenskategorien und Anforderungen an Primärbelege"
+            "Unternehmen, Geschäftsvorfälle und Informationsnutzer",
+            "Informationen über Vermögen, Schulden und Geschäftsergebnis",
+            "Pflichten des Unternehmens und rechtlicher Rahmen",
+            "Ukrainisches Buchhaltungsgesetz, NPSBO und Abgrenzung zur Steuerbuchführung"
           ]
         },
         "en": {
-          "title": "Fundamentals and legal framework",
-          "summary": "Understand the purpose of accounting and the role of Ukrainian accounting rules.",
+          "title": "Why businesses need accounting",
+          "summary": "Understand what accounting tells us and who uses this information.",
           "topics": [
-            "Accounting objectives and users of financial information",
-            "The Ukrainian Accounting Law and national accounting standards",
-            "Business categories and source document requirements"
+            "Businesses, transactions and users of accounting information",
+            "Information about assets, debts and business performance",
+            "Business obligations and the legal framework",
+            "Ukrainian Accounting Law, national standards and the distinction from tax accounting"
           ]
         }
       }
@@ -58,30 +61,102 @@
       ],
       "translations": {
         "uk": {
-          "title": "Баланс",
-          "summary": "Навчитеся читати структуру балансу та перевіряти його рівність.",
+          "title": "Майно підприємства та баланс",
+          "summary": "Навчитеся пояснювати, що має підприємство та за рахунок чого це майно сформоване.",
           "topics": [
-            "Активи: необоротні й оборотні",
-            "Власний капітал і зобов’язання",
-            "Балансове рівняння та звіт про фінансовий стан за НП(С)БО 1"
+            "Активи: склад майна та його використання",
+            "Пасиви: власний капітал, зобов’язання та джерела фінансування",
+            "Балансове рівняння й вплив внесків власника та позик"
           ]
         },
         "de": {
-          "title": "Bilanz",
-          "summary": "Sie lesen die Bilanzstruktur und prüfen die Bilanzgleichung.",
+          "title": "Vermögen und Finanzierung in der Bilanz",
+          "summary": "Sie erklären, welches Vermögen ein Unternehmen besitzt und wie es finanziert wird.",
           "topics": [
-            "Anlage- und Umlaufvermögen",
-            "Eigenkapital und Verbindlichkeiten",
-            "Bilanzgleichung und Bilanz nach dem ukrainischen Standard NPSBO 1"
+            "Aktiva: Zusammensetzung und Verwendung des Vermögens",
+            "Passiva: Eigenkapital, Schulden und Finanzierungsquellen",
+            "Bilanzgleichung und Wirkung von Einlagen und Krediten"
           ]
         },
         "en": {
-          "title": "Balance sheet",
-          "summary": "Read the balance sheet and check the accounting equation.",
+          "title": "Business assets and the balance sheet",
+          "summary": "Explain what a business owns and how those assets are financed.",
           "topics": [
-            "Non-current and current assets",
-            "Equity and liabilities",
-            "The accounting equation and the balance sheet under Ukrainian standard NPSBO 1"
+            "Assets: their composition and use",
+            "Equity, liabilities and sources of finance",
+            "The accounting equation, owner contributions and loans"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M8",
+      "level": 1,
+      "prerequisites": [
+        "UA-M2"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Інвентаризація майна та зобов’язань",
+          "summary": "Пов’яжете фактичні залишки з обліковими даними та балансом.",
+          "topics": [
+            "Мета, підготовка та способи проведення інвентаризації",
+            "Перевірка майна, дебіторської заборгованості та зобов’язань",
+            "Документування результатів і відображення розбіжностей"
+          ]
+        },
+        "de": {
+          "title": "Bestände feststellen und mit der Buchhaltung abgleichen",
+          "summary": "Sie verbinden die tatsächlichen Bestände mit den Buchführungsdaten und der Bilanz.",
+          "topics": [
+            "Zweck, Vorbereitung und Verfahren der Inventur",
+            "Prüfung von Vermögen, Forderungen und Schulden",
+            "Dokumentation und Erfassung von Bestandsdifferenzen"
+          ]
+        },
+        "en": {
+          "title": "Checking assets and liabilities against accounting records",
+          "summary": "Connect actual balances with accounting records and the balance sheet.",
+          "topics": [
+            "Purpose, preparation and methods of inventory verification",
+            "Checking assets, receivables and liabilities",
+            "Documenting findings and recording discrepancies"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M9",
+      "level": 1,
+      "prerequisites": [
+        "UA-M8"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Від балансу до рахунків",
+          "summary": "Навчитеся показувати зміни окремої статті балансу на Т-рахунку.",
+          "topics": [
+            "Будова Т-рахунку: дебет ліворуч, кредит праворуч",
+            "Активні й пасивні рахунки: початкове сальдо, збільшення та зменшення",
+            "Обороти, кінцеве сальдо й зв’язок рахунків із балансом"
+          ]
+        },
+        "de": {
+          "title": "Von der Bilanz zum T-Konto",
+          "summary": "Sie stellen Veränderungen einzelner Bilanzposten auf T-Konten dar.",
+          "topics": [
+            "Aufbau des T-Kontos: Soll links und Haben rechts",
+            "Aktiv- und Passivkonten: Anfangsbestand, Zu- und Abgänge",
+            "Umsätze, Schlussbestand und Verbindung zur Bilanz"
+          ]
+        },
+        "en": {
+          "title": "From the balance sheet to accounts",
+          "summary": "Show changes in individual balance sheet items using T-accounts.",
+          "topics": [
+            "T-account structure: debit on the left and credit on the right",
+            "Asset and liability accounts: opening balances, increases and decreases",
+            "Turnovers, closing balances and the link to the balance sheet"
           ]
         }
       }
@@ -90,34 +165,109 @@
       "id": "UA-M3",
       "level": 1,
       "prerequisites": [
-        "UA-M2"
+        "UA-M9"
       ],
       "translations": {
         "uk": {
-          "title": "План рахунків, подвійний запис і зміни балансу",
-          "summary": "Навчитеся обирати рахунки й відображати операції подвійним записом.",
+          "title": "Подвійний запис і проведення",
+          "summary": "Навчитеся самостійно визначати рахунки, сторони та суми проведення.",
           "topics": [
-            "Класи рахунків за Планом рахунків, наказ № 291",
-            "Дебет, кредит і чотири типи змін балансу",
-            "Прості та складні проведення; кошти в дорозі"
+            "Чотири типи змін балансу",
+            "Прості та складні проведення: дебет і кредит",
+            "Введення номера рахунку, пошук у довіднику та перевірка рівності сум"
           ]
         },
         "de": {
-          "title": "Kontenplan, doppelte Buchführung und Bilanzveränderungen",
-          "summary": "Sie wählen passende Konten und erfassen Geschäftsvorfälle doppelt.",
+          "title": "Doppelte Buchführung und Buchungssätze",
+          "summary": "Sie bestimmen Konten, Buchungsseiten und Beträge selbstständig.",
           "topics": [
-            "Kontenklassen des ukrainischen Kontenplans nach Erlass Nr. 291",
-            "Soll, Haben und die vier Arten der Bilanzveränderung",
-            "Einfache und zusammengesetzte Buchungssätze; Geldtransit"
+            "Die vier Arten der Bilanzveränderung",
+            "Einfache und zusammengesetzte Buchungssätze: Soll und Haben",
+            "Kontonummer eingeben, im Kontenverzeichnis suchen und Beträge abstimmen"
           ]
         },
         "en": {
-          "title": "Chart of accounts, double-entry bookkeeping and balance sheet changes",
-          "summary": "Choose appropriate accounts and record transactions using double-entry bookkeeping.",
+          "title": "Double-entry bookkeeping and journal entries",
+          "summary": "Determine the accounts, posting sides and amounts independently.",
           "topics": [
-            "Account classes under the Ukrainian chart of accounts, Order No. 291",
-            "Debit, credit and the four types of balance sheet changes",
-            "Simple and compound journal entries; cash in transit"
+            "The four types of balance sheet changes",
+            "Simple and compound journal entries: debit and credit",
+            "Entering account numbers, consulting the account directory and checking totals"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M6",
+      "level": 1,
+      "prerequisites": [
+        "UA-M3"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Документи й організація обліку",
+          "summary": "Навчитеся знаходити рахунки та простежувати операцію від документа до запису.",
+          "topics": [
+            "Первинні документи, облікові регістри та зберігання даних",
+            "План рахунків і пошук за номером або назвою",
+            "Каса, банк, виписки та перекази коштів між рахунками",
+            "План рахунків України; касові документи та кошти в дорозі"
+          ]
+        },
+        "de": {
+          "title": "Belege und Organisation der Buchhaltung",
+          "summary": "Sie finden passende Konten und verfolgen einen Vorgang vom Beleg bis zur Buchung.",
+          "topics": [
+            "Belege, Buchführungsregister und Aufbewahrung",
+            "Kontenplan und Suche nach Nummer oder Bezeichnung",
+            "Kasse, Bank, Kontoauszüge und Geldübertragungen",
+            "Ukrainischer Kontenplan, Kassenbelege und Geldmittel unterwegs"
+          ]
+        },
+        "en": {
+          "title": "Documents and accounting organisation",
+          "summary": "Find suitable accounts and trace transactions from documents to entries.",
+          "topics": [
+            "Source documents, accounting registers and record retention",
+            "The chart of accounts and searching by number or name",
+            "Cash, bank accounts, statements and transfers between accounts",
+            "Ukrainian chart of accounts, cash vouchers and cash in transit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M5",
+      "level": 1,
+      "prerequisites": [
+        "UA-M6"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Доходи, витрати та фінансовий результат",
+          "summary": "Побачите, як діяльність підприємства змінює результат і власний капітал.",
+          "topics": [
+            "Доходи й витрати та їх відмінність від руху грошей",
+            "Визнання операцій і рахунки фінансового результату",
+            "Прибуток, збиток та їх зв’язок із власним капіталом"
+          ]
+        },
+        "de": {
+          "title": "Erträge, Aufwendungen und Geschäftsergebnis",
+          "summary": "Sie erkennen, wie Geschäftsvorfälle das Ergebnis und das Eigenkapital verändern.",
+          "topics": [
+            "Erträge und Aufwendungen im Unterschied zu Ein- und Auszahlungen",
+            "Erfassung von Geschäftsvorfällen und Erfolgskonten",
+            "Gewinn, Verlust und ihre Verbindung zum Eigenkapital"
+          ]
+        },
+        "en": {
+          "title": "Income, expenses and financial results",
+          "summary": "See how business activity changes profit and equity.",
+          "topics": [
+            "Income and expenses compared with cash receipts and payments",
+            "Recognising transactions and using income and expense accounts",
+            "Profit, loss and their relationship to equity"
           ]
         }
       }
@@ -126,106 +276,73 @@
       "id": "UA-M4",
       "level": 1,
       "prerequisites": [
-        "UA-M3"
+        "UA-M5"
       ],
       "translations": {
         "uk": {
-          "title": "Повний обліковий цикл",
-          "summary": "Складете заключний баланс на основі операцій на рахунках.",
+          "title": "Повний базовий обліковий цикл",
+          "summary": "Об’єднаєте баланс, рахунки та проведення в один послідовний приклад.",
           "topics": [
-            "Початкові сальдо та відкриття Т-рахунків",
-            "Рознесення операцій, дебетові й кредитові обороти",
-            "Оборотно-сальдова відомість, кінцеві сальдо й баланс"
+            "Початковий баланс і відкриття рахунків",
+            "Відображення операцій, обороти та перевірка залишків",
+            "Визначення результату, закриття рахунків і кінцевий баланс",
+            "Початкові сальдо, оборотно-сальдова відомість і закриття на фінансовий результат"
           ]
         },
         "de": {
-          "title": "Vollständiger Buchungskreislauf",
-          "summary": "Sie erstellen aus den Kontenbewegungen eine Schlussbilanz.",
+          "title": "Ein vollständiger grundlegender Buchungszyklus",
+          "summary": "Sie verbinden Bilanz, Konten und Buchungssätze in einem zusammenhängenden Beispiel.",
           "topics": [
-            "Anfangssalden und Eröffnung der T-Konten",
-            "Buchungen sowie Soll- und Habenumsätze",
-            "Summen- und Saldenliste, Schlusssalden und Bilanz"
+            "Eröffnungsbilanz und Konteneröffnung",
+            "Geschäftsvorfälle, Kontenumsätze und Saldenprüfung",
+            "Ergebnisermittlung, Kontenabschluss und Schlussbilanz",
+            "Anfangssalden, Summen- und Saldenliste und Abschluss auf das Finanzergebnis"
           ]
         },
         "en": {
-          "title": "Complete accounting cycle",
-          "summary": "Prepare a closing balance sheet from transactions recorded in accounts.",
+          "title": "A complete basic accounting cycle",
+          "summary": "Connect the balance sheet, accounts and journal entries in one worked case.",
           "topics": [
-            "Opening balances and T-accounts",
-            "Posting transactions and calculating debit and credit turnovers",
-            "Trial balance, closing balances and the balance sheet"
+            "Opening balance sheet and account balances",
+            "Recording transactions, turnovers and checking balances",
+            "Determining profit, closing accounts and preparing the closing balance sheet",
+            "Opening balances, trial balance and closing to financial results"
           ]
         }
       }
     },
     {
-      "id": "UA-M5",
+      "id": "UA-M10",
       "level": 2,
       "prerequisites": [
         "UA-M4"
       ],
       "translations": {
         "uk": {
-          "title": "Доходи, витрати й фінансові результати",
-          "summary": "Зрозумієте, як доходи й витрати формують фінансовий результат.",
+          "title": "Закупівлі, продажі та рух товарів",
+          "summary": "Навчитеся простежувати рух товару й формування результату від продажу.",
           "topics": [
-            "Рахунки класів 7, 8 і 9",
-            "Собівартість та відображення доходів і витрат",
-            "Закриття рахунків на фінансовий результат і нерозподілений прибуток"
+            "Надходження товарів, супутні витрати та складський облік",
+            "Продаж, дохід і собівартість реалізації",
+            "Залишки товарів і звірка обліку з інвентаризацією"
           ]
         },
         "de": {
-          "title": "Erträge, Aufwendungen und Finanzergebnis",
-          "summary": "Sie verstehen die Entstehung des Ergebnisses aus Erträgen und Aufwendungen.",
+          "title": "Einkauf, Verkauf und Warenbewegungen",
+          "summary": "Sie verfolgen Warenbewegungen und die Entstehung des Verkaufsergebnisses.",
           "topics": [
-            "Ukrainische Kontenklassen 7, 8 und 9",
-            "Kosten und Erfassung von Erträgen und Aufwendungen",
-            "Abschluss auf Ergebnis- und Gewinnvortragskonten"
+            "Wareneinkauf, Bezugskosten und Bestandsführung",
+            "Verkauf, Erlöse und Wareneinsatz",
+            "Warenbestände und Abstimmung mit der Inventur"
           ]
         },
         "en": {
-          "title": "Income, expenses and financial results",
-          "summary": "Understand how income and expenses determine the financial result.",
+          "title": "Purchases, sales and the movement of goods",
+          "summary": "Trace goods movements and the financial result of a sale.",
           "topics": [
-            "Ukrainian account classes 7, 8 and 9",
-            "Costs and the recognition of income and expenses",
-            "Closing accounts to financial results and retained earnings"
-          ]
-        }
-      }
-    },
-    {
-      "id": "UA-M6",
-      "level": 2,
-      "prerequisites": [
-        "UA-M3"
-      ],
-      "translations": {
-        "uk": {
-          "title": "Грошові кошти та первинні документи",
-          "summary": "Навчитеся відображати рух грошей і читати первинні документи.",
-          "topics": [
-            "Каса, банківські рахунки та кошти в дорозі",
-            "Прибуткові й видаткові касові ордери",
-            "Банківська виписка та проведення за документами"
-          ]
-        },
-        "de": {
-          "title": "Zahlungsmittel und Primärbelege",
-          "summary": "Sie erfassen Geldbewegungen und lesen die zugehörigen Belege.",
-          "topics": [
-            "Kasse, Bankkonten und Geldtransit",
-            "Kasseneinnahme- und Kassenausgabebelege",
-            "Kontoauszug und Buchungssätze anhand von Belegen"
-          ]
-        },
-        "en": {
-          "title": "Cash, bank accounts and source documents",
-          "summary": "Record movements of money and read the supporting documents.",
-          "topics": [
-            "Cash, bank accounts and cash in transit",
-            "Cash receipt and payment vouchers",
-            "Bank statements and journal entries based on source documents"
+            "Purchases, related costs and inventory records",
+            "Sales revenue and cost of goods sold",
+            "Inventory balances and reconciliation with physical counts"
           ]
         }
       }
@@ -234,34 +351,489 @@
       "id": "UA-M7",
       "level": 2,
       "prerequisites": [
-        "UA-M5"
+        "UA-M5",
+        "UA-M6",
+        "UA-M10"
       ],
       "translations": {
         "uk": {
-          "title": "Податок на додану вартість",
-          "summary": "Навчитеся розраховувати ПДВ та відображати податкові зобов’язання й кредит.",
+          "title": "ПДВ: розрахунок, облік і документи",
+          "summary": "Пов’яжете розрахунок ПДВ із проведеннями, документами та звітуванням.",
           "topics": [
-            "Прямий розрахунок ПДВ та виділення податку із загальної суми",
-            "Податкові зобов’язання, податковий кредит і проведення",
-            "Реєстрація платником ПДВ та навчальна податкова накладна"
+            "База оподаткування, сума без ПДВ, податок і загальна сума",
+            "Навчальний калькулятор ПДВ: прямий і зворотний розрахунок",
+            "Облік вхідного й вихідного ПДВ, документи та звірка податку",
+            "Податкові зобов’язання й кредит, перша подія та податкова накладна"
           ]
         },
         "de": {
-          "title": "Mehrwertsteuer",
-          "summary": "Sie berechnen die ukrainische Mehrwertsteuer und buchen Steuerverbindlichkeiten und Vorsteuer.",
+          "title": "Mehrwertsteuer berechnen, buchen und dokumentieren",
+          "summary": "Sie verbinden die Steuerberechnung mit Buchungen, Belegen und Meldungen.",
           "topics": [
-            "Mehrwertsteuer aufschlagen und aus dem Bruttobetrag herausrechnen",
-            "Steuerverbindlichkeiten, Vorsteuer und Buchungssätze",
-            "Registrierung als Mehrwertsteuerpflichtiger und Übungssteuerrechnung"
+            "Bemessungsgrundlage, Nettobetrag, Steuer und Bruttobetrag",
+            "Lernrechner für die Mehrwertsteuer: Netto- und Bruttoberechnung",
+            "Buchung der Ein- und Ausgangssteuer, Belege und Steuerabstimmung",
+            "Steuerverbindlichkeiten und Vorsteuer, Erstereignisregel und ukrainische Steuerrechnung"
           ]
         },
         "en": {
-          "title": "Value added tax",
-          "summary": "Calculate Ukrainian VAT and record VAT liabilities and input VAT.",
+          "title": "VAT calculations, accounting and documents",
+          "summary": "Connect VAT calculations with entries, documents and reporting.",
           "topics": [
-            "Adding VAT and extracting it from a VAT-inclusive amount",
-            "VAT liabilities, input VAT and journal entries",
-            "VAT registration and a fictional tax invoice"
+            "Tax base, net amount, VAT and gross amount",
+            "Learning VAT calculator: adding VAT and extracting it from a gross amount",
+            "Recording input and output VAT, documents and tax reconciliation",
+            "VAT liabilities and input VAT, the first-event rule and Ukrainian tax invoices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M11",
+      "level": 2,
+      "prerequisites": [
+        "UA-M7"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Розрахунки, аванси, знижки та повернення",
+          "summary": "Навчитеся відображати повний шлях розрахунків із контрагентами.",
+          "topics": [
+            "Дебіторська й кредиторська заборгованість та оплата",
+            "Надані й отримані аванси та завершення розрахунків",
+            "Знижки, повернення і відповідні коригування ПДВ"
+          ]
+        },
+        "de": {
+          "title": "Zahlungen, Anzahlungen, Nachlässe und Rückgaben",
+          "summary": "Sie erfassen die Abwicklung von Forderungen und Verbindlichkeiten.",
+          "topics": [
+            "Forderungen, Verbindlichkeiten und Zahlungsausgleich",
+            "Geleistete und erhaltene Anzahlungen und deren Verrechnung",
+            "Preisnachlässe, Rücksendungen und Steuerkorrekturen"
+          ]
+        },
+        "en": {
+          "title": "Settlements, advances, discounts and returns",
+          "summary": "Record the full settlement process with customers and suppliers.",
+          "topics": [
+            "Receivables, payables and payments",
+            "Advances paid and received and their settlement",
+            "Discounts, returns and related VAT adjustments"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M12",
+      "level": 2,
+      "prerequisites": [
+        "UA-M11"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Операції з власником підприємства",
+          "summary": "Навчитеся відокремлювати кошти підприємства від особистих операцій власника.",
+          "topics": [
+            "Внески власника та зміни капіталу",
+            "Вилучення коштів, виплати й використання майна",
+            "Відмінності обліку залежно від організаційної форми",
+            "Внески до капіталу, дивіденди та відмінність від особистих коштів ФОП"
+          ]
+        },
+        "de": {
+          "title": "Geschäftsvorfälle mit dem Unternehmensinhaber",
+          "summary": "Sie trennen Unternehmensmittel von privaten Vorgängen des Inhabers.",
+          "topics": [
+            "Einlagen und Veränderungen des Kapitals",
+            "Entnahmen, Ausschüttungen und Nutzung von Vermögen",
+            "Unterschiede nach Rechtsform des Unternehmens",
+            "Kapitaleinlagen, Dividenden und Abgrenzung zu Privatmitteln von Einzelunternehmern"
+          ]
+        },
+        "en": {
+          "title": "Transactions with business owners",
+          "summary": "Separate business resources from an owner’s personal transactions.",
+          "topics": [
+            "Owner contributions and changes in equity",
+            "Withdrawals, distributions and use of business assets",
+            "Accounting differences between legal forms",
+            "Capital contributions, dividends and the distinction from a sole proprietor’s personal funds"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M13",
+      "level": 2,
+      "prerequisites": [
+        "UA-M12"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Зарплата та витрати роботодавця",
+          "summary": "Пройдете шлях від нарахованої зарплати до виплати й обліку зобов’язань.",
+          "topics": [
+            "Нарахована зарплата, утримання та сума до виплати",
+            "Внески роботодавця й додаткові виплати працівникам",
+            "Навчальний зарплатний калькулятор, проведення та розрахунковий документ",
+            "ПДФО, військовий збір та ЄСВ у розрахунку й проведеннях"
+          ]
+        },
+        "de": {
+          "title": "Entgeltabrechnung und Arbeitgeberkosten",
+          "summary": "Sie verfolgen den Weg vom Bruttoentgelt zur Auszahlung und Verbuchung.",
+          "topics": [
+            "Bruttoentgelt, Abzüge und Nettobetrag",
+            "Arbeitgeberbeiträge und zusätzliche Leistungen",
+            "Lernrechner zur Entgeltabrechnung, Buchungen und Abrechnungsbeleg",
+            "Ukrainische Einkommensteuer, Militärabgabe und einheitlicher Sozialbeitrag in Berechnung und Buchung"
+          ]
+        },
+        "en": {
+          "title": "Payroll and employer costs",
+          "summary": "Follow payroll from gross earnings to payment and recorded liabilities.",
+          "topics": [
+            "Gross pay, deductions and net pay",
+            "Employer contributions and additional employee benefits",
+            "Learning payroll calculator, journal entries and a payslip",
+            "Ukrainian personal income tax, military levy and unified social contribution in calculations and entries"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M14",
+      "level": 2,
+      "prerequisites": [
+        "UA-M13"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Податки та витрати з особливими правилами",
+          "summary": "Навчитеся розрізняти бухгалтерські витрати й їх податкове врахування.",
+          "topics": [
+            "Основні податки підприємства та розрахунки з бюджетом",
+            "Подарунки, представницькі витрати та відрядження",
+            "Податкові обмеження, підтвердні документи та коригування",
+            "Податкові різниці та правила врахування витрат в Україні"
+          ]
+        },
+        "de": {
+          "title": "Steuern und Aufwendungen mit besonderen Regeln",
+          "summary": "Sie unterscheiden die buchhalterische Erfassung vom steuerlichen Abzug.",
+          "topics": [
+            "Wichtige Unternehmenssteuern und Steuerverbindlichkeiten",
+            "Geschenke, Bewirtung und Reisekosten",
+            "Steuerliche Einschränkungen, Nachweise und Korrekturen",
+            "Steuerliche Differenzen und Regeln zur Berücksichtigung von Aufwendungen in der Ukraine"
+          ]
+        },
+        "en": {
+          "title": "Taxes and expenses subject to special rules",
+          "summary": "Distinguish accounting expenses from their treatment for tax purposes.",
+          "topics": [
+            "Main business taxes and tax settlements",
+            "Gifts, business hospitality and travel expenses",
+            "Tax restrictions, supporting documents and adjustments",
+            "Tax differences and expense treatment under Ukrainian rules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M15",
+      "level": 3,
+      "prerequisites": [
+        "UA-M14"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Придбання та вибуття необоротних активів",
+          "summary": "Навчитеся простежувати актив від придбання до продажу або списання.",
+          "topics": [
+            "Визнання активу та формування первісної вартості",
+            "Виготовлення, поліпшення й поточний ремонт",
+            "Продаж, ліквідація та результат вибуття"
+          ]
+        },
+        "de": {
+          "title": "Anlagevermögen erwerben und ausbuchen",
+          "summary": "Sie verfolgen einen Vermögensgegenstand vom Zugang bis zum Abgang.",
+          "topics": [
+            "Ansatz und Ermittlung der Anschaffungskosten",
+            "Herstellung, Verbesserung und laufende Reparaturen",
+            "Verkauf, Verschrottung und Abgangsergebnis"
+          ]
+        },
+        "en": {
+          "title": "Acquiring and disposing of non-current assets",
+          "summary": "Trace an asset from acquisition to sale or write-off.",
+          "topics": [
+            "Asset recognition and initial cost",
+            "Construction, improvements and routine repairs",
+            "Sale, retirement and the result on disposal"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M16",
+      "level": 3,
+      "prerequisites": [
+        "UA-M15"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Амортизація та зміна вартості активів",
+          "summary": "Навчитеся розподіляти вартість активу та відображати її зменшення.",
+          "topics": [
+            "Строк використання, база й методи амортизації",
+            "Розрахунок амортизації та проведення",
+            "Зменшення корисності та відмінності бухгалтерського й податкового обліку"
+          ]
+        },
+        "de": {
+          "title": "Abschreibung und Wertänderungen",
+          "summary": "Sie verteilen den Wert eines Anlageguts und erfassen Wertminderungen.",
+          "topics": [
+            "Nutzungsdauer, Abschreibungsbasis und Methoden",
+            "Berechnung und Buchung der Abschreibung",
+            "Wertminderung und Unterschiede zwischen Handels- und Steuerrecht"
+          ]
+        },
+        "en": {
+          "title": "Depreciation and changes in asset values",
+          "summary": "Allocate an asset’s cost and record decreases in value.",
+          "topics": [
+            "Useful life, depreciable amount and methods",
+            "Calculating and recording depreciation",
+            "Impairment and differences between financial and tax accounting"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M17",
+      "level": 3,
+      "prerequisites": [
+        "UA-M16"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Оцінка запасів та інших оборотних активів",
+          "summary": "Навчитеся перевіряти облікову вартість оборотних активів перед звітуванням.",
+          "topics": [
+            "Оцінка запасів і собівартості їх вибуття",
+            "Сумнівна й безнадійна дебіторська заборгованість",
+            "Оцінка коштів, фінансових інвестицій і відповідні коригування"
+          ]
+        },
+        "de": {
+          "title": "Vorräte und weiteres Umlaufvermögen bewerten",
+          "summary": "Sie prüfen die Buchwerte des Umlaufvermögens vor der Berichterstattung.",
+          "topics": [
+            "Bewertung von Vorräten und Ermittlung des Verbrauchs",
+            "Zweifelhafte und uneinbringliche Forderungen",
+            "Bewertung von Zahlungsmitteln und Finanzanlagen sowie Korrekturen"
+          ]
+        },
+        "en": {
+          "title": "Valuing inventories and other current assets",
+          "summary": "Review current asset carrying amounts before reporting.",
+          "topics": [
+            "Inventory valuation and the cost of inventory issued",
+            "Doubtful and uncollectible receivables",
+            "Valuing cash and financial investments and recording adjustments"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M18",
+      "level": 3,
+      "prerequisites": [
+        "UA-M17"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Власний капітал, зобов’язання та забезпечення",
+          "summary": "Навчитеся розрізняти джерела фінансування й оцінювати майбутні виплати.",
+          "topics": [
+            "Склад власного капіталу та зміни за період",
+            "Поточні й довгострокові зобов’язання",
+            "Забезпечення: визнання, оцінка, використання та перегляд"
+          ]
+        },
+        "de": {
+          "title": "Eigenkapital, Verbindlichkeiten und Rückstellungen",
+          "summary": "Sie unterscheiden Finanzierungsquellen und schätzen künftige Verpflichtungen ein.",
+          "topics": [
+            "Bestandteile und Veränderungen des Eigenkapitals",
+            "Kurz- und langfristige Verbindlichkeiten",
+            "Rückstellungen ansetzen, bewerten, verwenden und überprüfen"
+          ]
+        },
+        "en": {
+          "title": "Equity, liabilities and provisions",
+          "summary": "Distinguish sources of finance and estimate future obligations.",
+          "topics": [
+            "Components of equity and changes during the period",
+            "Current and non-current liabilities",
+            "Recognising, measuring, using and reviewing provisions"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M19",
+      "level": 3,
+      "prerequisites": [
+        "UA-M18"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Доходи й витрати відповідного періоду",
+          "summary": "Навчитеся відносити результат операції до періоду, якого вона стосується.",
+          "topics": [
+            "Нарахування та відмінність від моменту оплати",
+            "Передплачені витрати й отримані наперед доходи",
+            "Нараховані доходи, витрати та коригування при закритті",
+            "Витрати й доходи майбутніх періодів за українськими правилами"
+          ]
+        },
+        "de": {
+          "title": "Erträge und Aufwendungen dem richtigen Zeitraum zuordnen",
+          "summary": "Sie ordnen Geschäftsvorfälle dem wirtschaftlich zutreffenden Zeitraum zu.",
+          "topics": [
+            "Periodenabgrenzung im Unterschied zum Zahlungszeitpunkt",
+            "Vorausbezahlte Aufwendungen und im Voraus erhaltene Erträge",
+            "Noch nicht abgerechnete Erträge, Aufwendungen und Abschlusskorrekturen",
+            "Aufwendungen und Erträge künftiger Perioden nach ukrainischen Regeln"
+          ]
+        },
+        "en": {
+          "title": "Allocating income and expenses to the correct period",
+          "summary": "Assign transactions to the period to which they relate.",
+          "topics": [
+            "Accrual accounting compared with the timing of payments",
+            "Prepaid expenses and income received in advance",
+            "Accrued income, expenses and closing adjustments",
+            "Deferred expenses and income under Ukrainian rules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M20",
+      "level": 3,
+      "prerequisites": [
+        "UA-M19"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Міжнародні операції: імпорт та експорт",
+          "summary": "Навчитеся пов’язувати міжнародні поставки з документами, валютою та податками.",
+          "topics": [
+            "Імпорт, експорт і документальне підтвердження операцій",
+            "Валютні розрахунки та курсові різниці",
+            "Місцева специфіка ПДВ, митних платежів і міжнародних поставок",
+            "Митне оформлення, імпортний ПДВ та підтвердження експорту"
+          ]
+        },
+        "de": {
+          "title": "Internationale Geschäftsvorfälle: Einfuhr und Ausfuhr",
+          "summary": "Sie verbinden internationale Lieferungen mit Belegen, Währungen und Steuern.",
+          "topics": [
+            "Einfuhr, Ausfuhr und erforderliche Nachweise",
+            "Fremdwährungszahlungen und Kursdifferenzen",
+            "Landesspezifische Umsatzsteuer, Zollabgaben und internationale Lieferungen",
+            "Zollabwicklung, Einfuhrumsatzsteuer und Ausfuhrnachweise in der Ukraine"
+          ]
+        },
+        "en": {
+          "title": "International transactions: imports and exports",
+          "summary": "Connect international supplies with documents, currencies and taxes.",
+          "topics": [
+            "Imports, exports and supporting evidence",
+            "Foreign currency settlements and exchange differences",
+            "Country-specific VAT, customs charges and international supplies",
+            "Ukrainian customs clearance, import VAT and export evidence"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M21",
+      "level": 3,
+      "prerequisites": [
+        "UA-M20"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Річне закриття та фінансова звітність",
+          "summary": "Повернетеся до балансу після всіх коригувань і складете узгоджену звітність.",
+          "topics": [
+            "Перевірка залишків, інвентаризаційні й завершальні записи",
+            "Закриття доходів і витрат та складання звіту про фінансовий результат",
+            "Детальна структура балансу, узгодження звітів і подання",
+            "Баланс і звіт про фінансові результати за НП(С)БО; склад звітності за категорією підприємства"
+          ]
+        },
+        "de": {
+          "title": "Jahresabschluss und Finanzberichterstattung",
+          "summary": "Sie kehren nach den Abschlusskorrekturen zur Bilanz zurück und erstellen abgestimmte Berichte.",
+          "topics": [
+            "Saldenprüfung, Inventurkorrekturen und Abschlussbuchungen",
+            "Abschluss der Erfolgskonten und Aufstellung der Ergebnisrechnung",
+            "Detaillierte Bilanzgliederung, Abstimmung und Einreichung",
+            "Bilanz und Ergebnisrechnung nach NPSBO; Berichtsbestandteile nach Unternehmenskategorie"
+          ]
+        },
+        "en": {
+          "title": "Year-end closing and financial reporting",
+          "summary": "Return to the balance sheet after adjustments and prepare consistent financial statements.",
+          "topics": [
+            "Checking balances, inventory adjustments and closing entries",
+            "Closing income and expense accounts and preparing the income statement",
+            "Detailed balance sheet structure, statement reconciliation and submission",
+            "Balance sheet and income statement under national standards; reporting components by business category"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UA-M22",
+      "level": 3,
+      "prerequisites": [
+        "UA-M21"
+      ],
+      "translations": {
+        "uk": {
+          "title": "Наскрізна практика: від документів до звітності",
+          "summary": "Самостійно пройдете обліковий період навчального підприємства.",
+          "topics": [
+            "Документи, вибір рахунків і проведення без готових підказок",
+            "Т-рахунки, розрахунки податків і контроль узгодженості",
+            "Закриття періоду та звітність у кейсах торгівлі, послуг і виробництва"
+          ]
+        },
+        "de": {
+          "title": "Praxisfall: vom Beleg bis zum Abschluss",
+          "summary": "Sie bearbeiten selbstständig eine Buchungsperiode eines Übungsunternehmens.",
+          "topics": [
+            "Belege, Kontenauswahl und Buchungssätze ohne vorgegebene Lösungen",
+            "T-Konten, Steuerberechnungen und Abstimmungsprüfungen",
+            "Periodenabschluss für Handels-, Dienstleistungs- und Produktionsfälle"
+          ]
+        },
+        "en": {
+          "title": "End-to-end practice: from documents to financial statements",
+          "summary": "Complete an accounting period for a fictional business independently.",
+          "topics": [
+            "Documents, account selection and entries without suggested answers",
+            "T-accounts, tax calculations and reconciliation checks",
+            "Closing and reporting cases for trading, service and manufacturing businesses"
           ]
         }
       }
