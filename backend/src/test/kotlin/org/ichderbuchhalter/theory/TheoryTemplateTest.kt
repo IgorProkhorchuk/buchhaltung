@@ -1,20 +1,13 @@
 package org.ichderbuchhalter.theory
 
-import io.quarkus.qute.Engine
 import io.quarkus.qute.RawString
-import io.quarkus.test.junit.QuarkusTest
-import io.quarkus.test.junit.TestProfile
+import org.ichderbuchhalter.content.PageTemplates
 import io.restassured.path.xml.XmlPath
-import jakarta.inject.Inject
 import org.assertj.core.api.Assertions.assertThat
-import org.ichderbuchhalter.course.LanguageLink
 import org.junit.jupiter.api.Test
 
-@QuarkusTest
-@TestProfile(TheoryContentProfile::class)
 class TheoryTemplateTest {
-    @Inject
-    lateinit var engine: Engine
+    private val templates = PageTemplates()
 
     @Test
     fun sharedTemplatePreservesStructuredTheoryContent() {
@@ -56,8 +49,6 @@ class TheoryTemplateTest {
     }
 
     private fun render(overrides: Map<String, Any> = emptyMap()): String {
-        val template = engine.getTemplate("theory")
-        assertThat(template).describedAs("A shared theory template must be available").isNotNull()
         val page = mapOf(
             "track" to "de",
             "language" to "uk",
@@ -69,8 +60,8 @@ class TheoryTemplateTest {
             "practiceUrl" to null,
             "preview" to false,
             "courseLanguages" to listOf(
-                LanguageLink("de", "Deutsch", "/courses/de/lessons/fixture-topic/theory?lang=de", false),
-                LanguageLink("uk", "Українська", "/courses/de/lessons/fixture-topic/theory?lang=uk", true),
+                mapOf("code" to "de", "name" to "Deutsch", "url" to "/courses/de/lessons/fixture-topic/theory?lang=de", "current" to false),
+                mapOf("code" to "uk", "name" to "Українська", "url" to "/courses/de/lessons/fixture-topic/theory?lang=uk", "current" to true),
             ),
             "theoryHtml" to RawString(
                 "<h2>Worked example</h2><p>Choose <strong>Debit</strong>.</p>" +
@@ -78,7 +69,7 @@ class TheoryTemplateTest {
                     "<tbody><tr><td>Account A</td><td>Account B</td></tr></tbody></table>",
             ),
         ) + overrides
-        return template.data("page", page).setLocale("uk").render()
+        return templates.render("theory", "uk", page)
     }
 
     private fun html(source: String): XmlPath = XmlPath(XmlPath.CompatibilityMode.HTML, source)

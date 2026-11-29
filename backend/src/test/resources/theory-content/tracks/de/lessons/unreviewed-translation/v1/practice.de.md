@@ -1,1 +1,0 @@
-Synthetic practice summary.

@@ -5,7 +5,10 @@ plugins {
     alias(libs.plugins.quarkus)
 }
 
+val contentGenerator = configurations.create("contentGenerator")
+
 dependencies {
+    contentGenerator(project(":content-generator"))
     implementation(enforcedPlatform(libs.quarkus.bom))
     implementation(project(":shared-core"))
     implementation("io.quarkus:quarkus-rest-qute")
@@ -14,12 +17,11 @@ dependencies {
     implementation("io.quarkus:quarkus-arc")
     implementation("io.quarkus:quarkus-rest")
     implementation(kotlin("stdlib-jdk8"))
-    implementation(libs.commonmark)
-    implementation(libs.commonmark.tables)
 
     testImplementation("io.quarkus:quarkus-junit")
     testImplementation(libs.rest.assured)
     testImplementation(libs.assertj.core)
+    testImplementation(project(":content-generator"))
 }
 
 kotlin {
@@ -41,10 +43,50 @@ tasks.withType<Test>().configureEach {
     useJUnitPlatform()
 }
 
+val generatedSite = layout.buildDirectory.dir("generated/learning-site")
+val generatedTestSite = layout.buildDirectory.dir("generated/test-learning-site")
+val preview = providers.gradleProperty("learning.preview").orElse("false")
+
+val generateLearningSite = tasks.register<JavaExec>("generateLearningSite") {
+    group = "build"
+    description = "Validate Markdown content and generate learning HTML pages."
+    classpath = contentGenerator
+    mainClass.set("org.ichderbuchhalter.content.GenerateSiteKt")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) })
+    inputs.dir(rootProject.layout.projectDirectory.dir("content"))
+    inputs.property("includePreview", preview)
+    outputs.dir(generatedSite)
+    args(rootProject.file("content").absolutePath, generatedSite.get().asFile.absolutePath, preview.get())
+}
+
+val generateTestLearningSite = tasks.register<JavaExec>("generateTestLearningSite") {
+    classpath = contentGenerator
+    mainClass.set("org.ichderbuchhalter.content.GenerateSiteKt")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) })
+    inputs.dir(layout.projectDirectory.dir("src/test/fixtures/learning-site"))
+    outputs.dir(generatedTestSite)
+    args(file("src/test/fixtures/learning-site").absolutePath, generatedTestSite.get().asFile.absolutePath, "false")
+}
+
 tasks.processResources {
+    dependsOn(generateLearningSite)
     dependsOn(":web-trainer:jsBrowserProductionWebpack")
     from(project(":web-trainer").layout.buildDirectory.dir("kotlin-webpack/js/productionExecutable")) {
         include("trainer.js")
         into("META-INF/resources/js")
     }
+    from(generatedSite) {
+        exclude("preview/**")
+        into("META-INF/resources")
+    }
+    doFirst {
+        delete(destinationDir.resolve("META-INF/resources/courses"))
+        delete(destinationDir.resolve("META-INF/resources/preview"))
+    }
+}
+
+tasks.processTestResources {
+    dependsOn(generateTestLearningSite)
+    from(generatedTestSite) { into("META-INF/resources") }
+    doFirst { delete(destinationDir.resolve("META-INF/resources/courses")) }
 }

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "accounts",
+  "track_id": "DE",
+  "version": 1,
+  "review_status": "verified",
+  "accounts": [
+    {
+      "id": "synthetic-a", "type": "Asset", "normal_side": "debit",
+      "codes": {"TEST-DE": "1010"},
+      "names": {"uk": "Навчальний рахунок А", "de": "Fiktives Konto A"}
+    },
+    {
+      "id": "synthetic-b", "type": "Asset", "normal_side": "debit",
+      "codes": {"TEST-DE": "2020"},
+      "names": {"uk": "Навчальний рахунок Б", "de": "Fiktives Konto B"}
+    },
+    {
+      "id": "synthetic-c", "type": "Liability", "normal_side": "credit",
+      "codes": {"TEST-DE": "3030"},
+      "names": {"uk": "Навчальний рахунок В", "de": "Fiktives Konto C"}
+    }
+  ]
+}
