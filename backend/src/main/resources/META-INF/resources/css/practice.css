@@ -1,0 +1,58 @@
+.practice-main {
+  border-top:1px solid var(--line);
+  padding-top:30px;
+  padding-bottom:64px;
+}
+
+.practice-main .theory-draft { max-width:none; }
+.practice-heading { max-width:850px;margin-bottom:36px; }
+.practice-heading h1 { font-size:clamp(30px,4vw,46px);line-height:1.2;margin:16px 0; }
+.practice-heading>p:last-child { color:var(--muted);font-size:13px; }
+.practice-exercise { padding:30px 0;border-top:1px solid var(--line); }
+.practice-exercise h2 { font-size:27px;margin-bottom:16px; }
+.practice-prompt { max-width:850px;font-size:14px;line-height:1.85;margin-bottom:24px; }
+.practice-prompt p { margin-block:12px; }
+
+.posting-editor table { width:100%;table-layout:fixed;border-collapse:collapse; }
+.posting-editor th { padding:12px;background:var(--green);border-bottom:2px solid var(--ink);font-size:14px; }
+.posting-editor td { vertical-align:top;padding:16px 12px; }
+.posting-editor td+td,.posting-editor th+th { border-left:1px solid var(--ink); }
+.posting-editor fieldset { border:0;padding:0;min-width:0;margin:0; }
+.posting-row { display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 28px;gap:8px;margin-bottom:10px; }
+.posting-row input { width:100%;min-width:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px;font:inherit;font-size:13px; }
+.posting-row button,.posting-add { border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;font:inherit; }
+.posting-row button { min-height:40px;border-radius:3px; }
+.posting-lookup { font-size:20px!important; }
+.posting-add { padding:10px 14px;margin-top:8px;font-size:12px; }
+.posting-row input:focus-visible,.posting-row button:focus-visible,.posting-add:focus-visible { outline:2px solid var(--ink);outline-offset:2px; }
+
+.account-directory {
+  width:min(640px,calc(100vw - 32px));
+  max-height:80dvh;
+  margin:auto;
+  padding:24px;
+  border:1px solid var(--ink);
+  border-radius:6px;
+  background:var(--paper);
+  color:var(--ink);
+}
+
+.account-directory::backdrop { background:#183f3666; }
+.account-directory-heading { display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px; }
+.account-directory h2 { font-size:25px; }
+.account-directory input { width:100%;padding:12px;font:inherit;border:1px solid var(--line);background:var(--paper); }
+.account-directory button { padding:10px 12px;font:inherit;font-size:13px;background:transparent;color:var(--ink);border:1px solid var(--line);cursor:pointer; }
+.account-directory-list { margin-top:16px;max-height:48dvh;overflow:auto; }
+.account-directory-list button { display:block;width:100%;text-align:left;margin-top:8px; }
+.account-directory-list button:disabled { cursor:default;opacity:.55; }
+.account-directory-list p { margin-top:14px;font-size:12px;color:var(--muted); }
+.learning-error { padding:16px;background:#f1e8d5;margin-bottom:20px; }
+
+@media (max-width:700px) {
+  .practice-main { padding-top:24px;padding-bottom:44px; }
+  .posting-editor td { padding:12px 6px; }
+  .posting-row { grid-template-columns:minmax(0,1fr) 30px;gap:6px;margin-bottom:16px; }
+  .posting-row input { padding:9px 6px;font-size:12px; }
+  .posting-add { padding:10px 6px;width:100%; }
+  .account-directory { padding:18px; }
+}

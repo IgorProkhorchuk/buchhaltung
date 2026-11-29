@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "course",
+  "track_id": "DE",
+  "version": 1,
+  "currency": "EUR",
+  "languages": [
+    "de",
+    "uk"
+  ],
+  "base_language": "de",
+  "review_status": "verified",
+  "modules": [
+    {
+      "id": "DE-M-fixture",
+      "title": {
+        "de": "Testmodul",
+        "uk": "Тестовий модуль"
+      },
+      "prerequisites": [],
+      "lessons": [
+        {
+          "id": "fixture-topic",
+          "version": 1,
+          "file": "lessons/fixture-topic/v1/lesson.json"
+        },
+        {
+          "id": "draft-topic",
+          "version": 1,
+          "file": "lessons/draft-topic/v1/lesson.json"
+        },
+        {
+          "id": "unreviewed-translation",
+          "version": 1,
+          "file": "lessons/unreviewed-translation/v1/lesson.json"
+        }
+      ]
+    }
+  ],
+  "accounts": {
+    "version": 1,
+    "file": "../../accounts.json"
+  },
+  "glossary": {
+    "version": 1,
+    "file": "../../glossary.json"
+  }
+}

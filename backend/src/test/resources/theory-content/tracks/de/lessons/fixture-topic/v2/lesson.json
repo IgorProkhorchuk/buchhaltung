@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "lesson",
+  "id": "fixture-topic",
+  "version": 2,
+  "track_id": "DE",
+  "module_id": "DE-M-fixture",
+  "title": {
+    "de": "Veröffentlichtes Testthema",
+    "uk": "Опублікована тестова тема"
+  },
+  "level": 1,
+  "estimated_minutes": 8,
+  "prerequisites": [],
+  "metadata": {
+    "tax_year": 2026,
+    "effective_date": null,
+    "effective_date_not_applicable_reason": {
+      "de": "Fiktiver Testinhalt ohne Rechtsnorm.",
+      "uk": "Вигаданий тестовий матеріал без правової норми."
+    },
+    "sources": [
+      {
+        "id": "fixture",
+        "url": "https://example.org/test-source"
+      }
+    ],
+    "review_status": "draft",
+    "last_verified_date": null,
+    "translation_review_status": {
+      "de": "verified",
+      "uk": "verified"
+    }
+  },
+  "theory": {
+    "de": "theory.de.md",
+    "uk": "theory.uk.md"
+  },
+  "practice_summary": {
+    "de": "../v1/practice.de.md",
+    "uk": "../v1/practice.uk.md"
+  },
+  "exercises": [
+    {
+      "id": "fixture-topic-exercise",
+      "version": 1,
+      "file": "../v1/exercise.json"
+    }
+  ]
+}

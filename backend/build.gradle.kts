@@ -14,6 +14,8 @@ dependencies {
     implementation("io.quarkus:quarkus-arc")
     implementation("io.quarkus:quarkus-rest")
     implementation(kotlin("stdlib-jdk8"))
+    implementation(libs.commonmark)
+    implementation(libs.commonmark.tables)
 
     testImplementation("io.quarkus:quarkus-junit")
     testImplementation(libs.rest.assured)
@@ -37,4 +39,12 @@ allOpen {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+}
+
+tasks.processResources {
+    dependsOn(":web-trainer:jsBrowserProductionWebpack")
+    from(project(":web-trainer").layout.buildDirectory.dir("kotlin-webpack/js/productionExecutable")) {
+        include("trainer.js")
+        into("META-INF/resources/js")
+    }
 }

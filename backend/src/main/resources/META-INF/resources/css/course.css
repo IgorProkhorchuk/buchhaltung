@@ -211,6 +211,16 @@
   margin-top:16px;
 }
 
+.module-lessons {
+  list-style:none;
+  padding:0;
+  margin-top:18px;
+  font-size:13px;
+}
+
+.module-lessons li+li { margin-top:12px; }
+.module-lessons a { text-decoration:underline;text-underline-offset:3px; }
+
 .language-choice {
   padding:30px;
   margin:32px 0 20px;

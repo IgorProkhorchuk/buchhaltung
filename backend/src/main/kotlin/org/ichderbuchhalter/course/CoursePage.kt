@@ -22,6 +22,9 @@ data class ModulePage(
     val summary: String,
     val topics: List<String>,
     val prerequisites: List<ModuleLink>,
+    val lessons: List<LessonLink>,
 )
 
 data class ModuleLink(val id: String, val title: String)
+
+data class LessonLink(val title: String, val url: String)

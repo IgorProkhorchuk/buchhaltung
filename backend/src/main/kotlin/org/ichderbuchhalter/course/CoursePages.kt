@@ -1,9 +1,10 @@
 package org.ichderbuchhalter.course
 
 import jakarta.enterprise.context.ApplicationScoped
+import org.ichderbuchhalter.theory.TheoryCatalog
 
 @ApplicationScoped
-class CoursePages(private val catalog: CourseCatalog) {
+class CoursePages(private val catalog: CourseCatalog, private val theories: TheoryCatalog) {
     private val languageNames = linkedMapOf("uk" to "Українська", "de" to "Deutsch", "en" to "English")
 
     fun find(track: String, requestedLanguage: String?, browserLanguages: List<String>): CoursePage? {
@@ -22,12 +23,19 @@ class CoursePages(private val catalog: CourseCatalog) {
 
     private fun modules(outline: CourseOutline, language: String): List<ModulePage> {
         val titles = outline.modules.associate { it.id to it.translations.getValue(language).title }
+        val lessons = theories.lessons(outline.track).groupBy { it.module.id }
         return outline.modules.mapIndexed { index, module ->
             val translation = module.translations.getValue(language)
             ModulePage(
                 module.id, (index + 1).toString().padStart(2, '0'), module.level,
                 translation.title, translation.summary, translation.topics,
                 module.prerequisites.map { ModuleLink(it, titles.getValue(it)) },
+                lessons[module.id].orEmpty().map {
+                    LessonLink(
+                        it.lesson.title.getValue(language),
+                        "/courses/${outline.track}/lessons/${it.lesson.id}/theory?lang=$language",
+                    )
+                },
             )
         }
     }

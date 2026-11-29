@@ -70,7 +70,11 @@
               <span>{course:prerequisites}:</span>
               {#for prerequisite in module.prerequisites}<a href="#{prerequisite.id}">{prerequisite.title}</a>{#else}<span>{course:noPrerequisites}</span>{/for}
             </div>
+            {#if module.lessons.isEmpty}
             <p class="module-status">{course:preparation}</p>
+            {#else}
+            <ul class="module-lessons">{#for lesson in module.lessons}<li><a href="{lesson.url}">{lesson.title} →</a></li>{/for}</ul>
+            {/if}
           </div>
         </section>
         {/for}
