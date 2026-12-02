@@ -8,6 +8,7 @@ kotlin {
     jvm()
     js {
         browser()
+        nodejs()
     }
 
     sourceSets {
