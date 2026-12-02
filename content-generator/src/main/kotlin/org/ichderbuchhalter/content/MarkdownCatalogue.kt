@@ -6,6 +6,8 @@ import java.util.Locale
 import kotlin.io.path.name
 
 internal class MarkdownCatalogue(private val reader: AuthoringReader) {
+    private val lessonReader = LessonReader(reader)
+
     fun course(path: Path): SiteCourse = located(path) {
         val doc = reader.read(path)
         val track = doc.header.text("курс").lowercase(Locale.ROOT)
@@ -46,7 +48,7 @@ internal class MarkdownCatalogue(private val reader: AuthoringReader) {
                             body.appendChild(list)
                         } else {
                             require(lessonLinks.size == 1) { "Один пункт змісту має посилатися на один урок" }
-                            lessons += lesson(reader.resolve(doc.path, lessonLinks.single().destination), language)
+                            lessons += lessonReader.read(reader.resolve(doc.path, lessonLinks.single().destination), language)
                         }
                     }
                 }
@@ -58,26 +60,6 @@ internal class MarkdownCatalogue(private val reader: AuthoringReader) {
         val slugs = sections.flatMap { it.lessons }.map { it.slug }
         require(slugs.distinct().size == slugs.size) { "Урок повторюється у змісті" }
         return sections
-    }
-
-    private fun lesson(path: Path, language: String): SiteLesson = located(path) {
-        val doc = reader.read(path)
-        require(doc.header.text("мова") == language && path.name.endsWith(".$language.md")) { "Не збігається мова уроку" }
-        val slug = path.name.removeSuffix(".$language.md")
-        require(slug.matches(Regex("[a-z0-9]+(?:-[a-z0-9]+)*"))) { "Ім’я уроку має містити латинські літери, цифри й дефіси" }
-        val exercises = doc.body.children().filterIsInstance<FencedCodeBlock>().filter { it.info == "practice" }.map { block ->
-            val data = reader.yaml(block.literal, path)
-            if (block.previous is Heading) block.previous.unlink()
-            block.unlink()
-            data
-        }
-        doc.body.children().filterIsInstance<FencedCodeBlock>().filter { it.info == "practice-summary" }
-            .forEach { it.unlink() }
-        val status = doc.header["статус"] as String? ?: "чернетка"
-        require(status in setOf("чернетка", "на перевірці", "перевірено", "застаріло")) { "Невідомий статус «$status»" }
-        val minutes = doc.header["час"]?.toString()?.toInt()
-        require(minutes == null || minutes > 0) { "Час уроку має бути додатним" }
-        SiteLesson(slug, language, doc.header.text("назва"), status == "перевірено", minutes, path, doc.body, exercises)
     }
 
     private fun descendants(node: Node): List<Node> = node.children().flatMap { listOf(it) + descendants(it) }

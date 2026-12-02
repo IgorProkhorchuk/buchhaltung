@@ -7,6 +7,6 @@
 
 ## Синтетичний розділ
 
-- [Друга тема](lessons/second.uk.md)
-- [Перша тема](lessons/first.uk.md)
-- [Чернетка](lessons/draft.uk.md)
+- [Друга тема](lessons/second/theory.uk.md)
+- [Перша тема](lessons/first/theory.uk.md)
+- [Чернетка](lessons/draft/theory.uk.md)

@@ -33,14 +33,14 @@ class ContentGenerationValidationTest {
         }
 
         assertThatThrownBy { generateSite(arrayOf(source.toString(), output.toString(), "false")) }
-            .hasMessageContaining("first.").hasMessageContaining("Вправа 1").hasMessageContaining(message)
+            .hasMessageContaining("first/practice.").hasMessageContaining("Вправа 1").hasMessageContaining(message)
         assertThat(page.readText()).isEqualTo(previous)
     }
 
     @Test
     fun anUnreviewedTranslationKeepsTheWholeLessonOutOfPublicArtifacts() {
         val source = copySource()
-        val file = source.resolve("de/lessons/first.uk.md")
+        val file = source.resolve("de/lessons/first/theory.uk.md")
         file.writeText(file.readText().replace("статус: перевірено", "статус: чернетка"))
         val output = directory.resolve("site")
 
@@ -78,7 +78,7 @@ class ContentGenerationValidationTest {
 
     private fun changeLessons(source: Path, change: (String) -> String) {
         listOf("de", "uk").forEach { language ->
-            val file = source.resolve("de/lessons/first.$language.md")
+            val file = source.resolve("de/lessons/first/practice.$language.md")
             file.writeText(change(file.readText()))
         }
     }

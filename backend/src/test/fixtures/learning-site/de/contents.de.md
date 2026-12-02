@@ -7,6 +7,6 @@
 
 ## Synthetischer Abschnitt
 
-- [Zweites Thema](lessons/second.de.md)
-- [Erstes Thema](lessons/first.de.md)
-- [Entwurf](lessons/draft.de.md)
+- [Zweites Thema](lessons/second/theory.de.md)
+- [Erstes Thema](lessons/first/theory.de.md)
+- [Entwurf](lessons/draft/theory.de.md)

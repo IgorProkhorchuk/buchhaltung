@@ -9,7 +9,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
     private val accounts = AccountCatalogue(course)
     private val specifications = PostingSpecificationData(accounts)
 
-    fun validate(lesson: SiteLesson) = located(lesson.path) {
+    fun validate(lesson: SiteLesson) = located(lesson.practicePath) {
         lesson.exercises.forEachIndexed { index, data ->
             try {
                 when (data.text("тип")) {
@@ -90,6 +90,10 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
 
 internal fun revision(lessons: List<SiteLesson>): String {
     val digest = MessageDigest.getInstance("SHA-256")
-    lessons.sortedBy { it.language }.forEach { digest.update(it.path.readText().toByteArray(Charsets.UTF_8)) }
+    lessons.sortedBy { it.language }.forEach { lesson ->
+        listOf(lesson.theoryPath, lesson.practicePath).forEach { path ->
+            digest.update(path.readText().toByteArray(Charsets.UTF_8))
+        }
+    }
     return digest.digest().joinToString("") { "%02x".format(it) }
 }
