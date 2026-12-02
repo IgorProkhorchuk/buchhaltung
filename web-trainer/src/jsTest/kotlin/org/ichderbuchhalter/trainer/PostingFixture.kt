@@ -17,7 +17,15 @@ internal fun postingFixture(
         "type": 3,
         "title": {"uk": "Тестове проведення", "de": "Testbuchung"},
         "prompt": {"uk": "Складіть проведення.", "de": "Bilden Sie den Buchungssatz."},
-        "specification": {"allowed_account_ids": ["fixture-a", "fixture-b"]}
+        "specification": {
+          "allowed_account_ids": ["fixture-a", "fixture-b"],
+          "duplicate_policy": "reject",
+          "references": [{"rows": [
+            {"account_id": "fixture-a", "side": "debit", "amount": "600.00"},
+            {"account_id": "fixture-b", "side": "credit", "amount": "600.00"}
+          ]}],
+          "scoring": {"policy": "posting_components", "account_points": 1, "amount_points": 1}
+        }
       },
       "accounts": {
         "version": 1,

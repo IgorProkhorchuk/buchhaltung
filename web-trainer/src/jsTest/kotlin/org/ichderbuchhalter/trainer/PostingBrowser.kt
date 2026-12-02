@@ -61,6 +61,12 @@ internal class PostingBrowser {
         return dialog
     }
 
+    fun resultText(): String {
+        val result = root.querySelector("[role='status']")
+        assertNotNull(result, "Checking must provide an accessible result announced to the learner")
+        return result.textContent as String
+    }
+
     fun close() {
         session.unmount()
         root.remove()
