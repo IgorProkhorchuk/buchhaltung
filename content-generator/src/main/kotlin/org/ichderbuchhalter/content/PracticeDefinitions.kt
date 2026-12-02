@@ -7,6 +7,7 @@ import kotlin.io.path.readText
 
 internal class PracticeDefinitions(private val course: SiteCourse, private val reader: AuthoringReader) {
     private val accounts = AccountCatalogue(course)
+    private val specifications = PostingSpecificationData(accounts)
 
     fun validate(lesson: SiteLesson) = located(lesson.path) {
         lesson.exercises.forEachIndexed { index, data ->
@@ -67,6 +68,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                 put("type", 3)
                 put("title", buildJsonObject { put(course.language, data["назва"] as String? ?: "${index + 1}") })
                 put("prompt", buildJsonObject { put(course.language, prompt) })
+                put("specification", specifications.from(data))
             }
             val model = buildJsonObject {
                 put("track_id", course.track.uppercase())

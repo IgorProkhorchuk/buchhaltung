@@ -9,12 +9,13 @@ internal class AccountCatalogue(private val course: SiteCourse) {
     val data: JsonObject? = located(path) {
         if (path.exists()) Json.parseToJsonElement(path.readText()).jsonObject else null
     }
-    private val codes: Set<String>
+    private val codes: Map<String, String>
+    val accountIds: Collection<String> get() = codes.values
 
     init {
         codes = located(path) {
             val source = data
-            if (source == null) emptySet() else {
+            if (source == null) emptyMap() else {
                 require(source.getValue("kind").jsonPrimitive.content == "accounts") { "Потрібен довідник рахунків" }
                 require(source.getValue("schema_version").jsonPrimitive.content == "1") { "Невідома схема довідника" }
                 require(source.getValue("track_id").jsonPrimitive.content == course.track.uppercase()) { "Інший напрям" }
@@ -31,12 +32,12 @@ internal class AccountCatalogue(private val course: SiteCourse) {
                 val values = accounts.mapNotNull { account ->
                     account.getValue("codes").jsonObject[course.plan]?.jsonPrimitive?.let {
                         require(it.isString) { "Номер рахунку має бути рядком у лапках" }
-                        it.content
+                        it.content to account.getValue("id").jsonPrimitive.content
                     }
                 }
-                require(values.distinct().size == values.size) { "Коди рахунків повторюються" }
-                require(values.all { it.matches(Regex("[0-9]+")) }) { "Код рахунку має бути цифровим рядком" }
-                values.toSet()
+                require(values.map { it.first }.distinct().size == values.size) { "Коди рахунків повторюються" }
+                require(values.all { it.first.matches(Regex("[0-9]+")) }) { "Код рахунку має бути цифровим рядком" }
+                values.toMap()
             }
         }
     }
@@ -44,6 +45,8 @@ internal class AccountCatalogue(private val course: SiteCourse) {
     fun requireCode(code: String) {
         require(code in codes) { "Невідомий рахунок $code у плані ${course.plan}" }
     }
+
+    fun accountId(code: String): String = codes.getValue(code)
 
     fun requirePublished() {
         require(data?.getValue("review_status")?.jsonPrimitive?.content == "verified") {

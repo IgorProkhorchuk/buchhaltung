@@ -6,12 +6,18 @@ internal class PostingEditor(
     private val draft: PostingDraft,
 ) {
     private val copy = trainerText(model.language)
+    private val checkCopy = postingCheckText(model.language)
+    private val submission = PostingSubmission(model)
+    private val feedback = ExerciseFeedbackView(checkCopy.points, checkCopy.correct)
+    private val amountFields = mutableListOf<Pair<PostingRow, dynamic>>()
     private var directory: AccountDirectory? = null
 
     init { render() }
 
     private fun render() {
         directory?.close()
+        amountFields.clear()
+        feedback.clear()
         root.replaceChildren()
         root.className = "posting-editor"
         val table = element("table")
@@ -31,6 +37,9 @@ internal class PostingEditor(
         body.appendChild(row)
         table.appendChild(body)
         root.appendChild(table)
+        root.appendChild(element("p", "${checkCopy.moneyHint} (${model.currency})", "posting-money-hint"))
+        root.appendChild(button(checkCopy.check, "posting-check") { check() })
+        root.appendChild(feedback.root)
     }
 
     private fun column(label: String, rows: MutableList<PostingRow>): dynamic {
@@ -41,6 +50,7 @@ internal class PostingEditor(
         rows.forEach { list.appendChild(row(it, rows)) }
         group.appendChild(list)
         group.appendChild(button(copy.add, "posting-add") {
+            clearResult()
             val next = PostingRow()
             rows += next
             val view = row(next, rows)
@@ -53,7 +63,10 @@ internal class PostingEditor(
 
     private fun row(value: PostingRow, rows: MutableList<PostingRow>): dynamic {
         val view = element("div", css = "posting-row")
-        val account = textInput("account", copy.account, value.account) { value.account = it }
+        val account = textInput("account", copy.account, value.account) {
+            value.account = it
+            clearResult()
+        }
         account.inputMode = "numeric"
         account.placeholder = copy.account
         val lookup = button("≡", "posting-lookup") {
@@ -61,11 +74,16 @@ internal class PostingEditor(
             directory = AccountDirectory(model, {
                 value.account = it
                 account.value = it
+                clearResult()
             }, { account.focus() })
         }
         lookup.setAttribute("aria-label", copy.directory)
         lookup.title = copy.directory
-        val amount = textInput("amount", copy.amount, value.amount) { value.amount = it }
+        val amount = textInput("amount", copy.amount, value.amount) {
+            value.amount = it
+            clearResult()
+        }
+        amountFields.add(Pair<PostingRow, dynamic>(value, amount))
         amount.inputMode = "decimal"
         amount.placeholder = copy.amount
         val remove = button("×", "posting-remove") {
@@ -83,6 +101,23 @@ internal class PostingEditor(
 
     fun unmount() {
         directory?.close()
+        amountFields.clear()
         root.replaceChildren()
+    }
+
+    private fun clearResult() {
+        feedback.clear()
+        amountFields.forEach { it.second.removeAttribute("aria-invalid") }
+    }
+
+    private fun check() {
+        clearResult()
+        val checked = submission.check(draft)
+        amountFields.forEach { (row, field) ->
+            if (checked.invalidRows.any { it === row }) field.setAttribute("aria-invalid", "true")
+        }
+        val result = checked.result
+        feedback.show(result.earnedPoints, result.maxPoints, result.isCorrect,
+            result.feedbackCodes.map { checkCopy.feedback.getValue(it) })
     }
 }

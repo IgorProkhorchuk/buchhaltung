@@ -25,6 +25,14 @@
 .posting-lookup { font-size:20px!important; }
 .posting-add { padding:10px 14px;margin-top:8px;font-size:12px; }
 .posting-row input:focus-visible,.posting-row button:focus-visible,.posting-add:focus-visible { outline:2px solid var(--ink);outline-offset:2px; }
+.posting-money-hint { color:var(--muted);font-size:12px;line-height:1.6;margin:16px 0; }
+.posting-check { padding:12px 24px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;cursor:pointer; }
+.posting-check:focus-visible { outline:2px solid var(--ink);outline-offset:3px; }
+.posting-result { margin-top:20px;padding:16px;border:1px solid var(--line);font-size:14px;line-height:1.7;overflow-wrap:anywhere; }
+.posting-result:empty { margin:0;padding:0;border:0; }
+.posting-score { font-weight:700; }
+.posting-result ul { margin:8px 0 0;padding-left:22px; }
+.posting-row input[aria-invalid="true"] { border:2px solid #a13226; }
 
 .account-directory {
   width:min(640px,calc(100vw - 32px));
