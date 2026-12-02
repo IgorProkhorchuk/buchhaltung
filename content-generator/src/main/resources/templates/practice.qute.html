@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{page.language}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183f36">
+  <title>{page.title} — {practice:label} · Ich, der Buchhalter</title>
+  {#if page.preview}<meta name="robots" content="noindex, nofollow">{/if}
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/course.css">
+  <link rel="stylesheet" href="/css/theory.css">
+  <link rel="stylesheet" href="/css/practice.css">
+  <script src="/js/course.js" type="module"></script>
+  <script src="/js/trainer.js" defer></script>
+</head>
+<body data-track="{page.track}" data-language="{page.language}" data-supported="true">
+  <a class="skip-link" href="#main">{course:skip}</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/?lang={page.language}" aria-label="{course:home}"><span class="brand-mark" aria-hidden="true">ib<span>.</span></span><span lang="de">Ich, der<br><strong>Buchhalter</strong></span></a>
+    <nav aria-label="{course:navigation}"><a href="{page.contentsUrl}">{course:contents}</a><a data-learning-link href="{page.theoryUrl}">{practice:theory}</a></nav>
+    <nav class="course-site-languages" aria-label="{course:learningLanguage}">
+      {#for item in page.courseLanguages}<a data-learning-link href="{item.url}" lang="{item.code}" hreflang="{item.code}"{#if item.current} aria-current="true"{/if}>{item.code.toUpperCase}</a>{/for}
+    </nav>
+  </header>
+  <main id="main" class="practice-main wrap" data-learning-page>
+    <a class="syllabus-back" href="{page.contentsUrl}">← {theory:back}</a>
+    <div class="theory-context"><span>{page.courseTitle}</span><span aria-hidden="true">/</span><span>{page.moduleTitle}</span></div>
+    {#if page.preview}<aside class="theory-draft"><strong>{theory:draft}</strong><p>{theory:draftNote}</p></aside>{/if}
+    <header class="practice-heading"><p class="eyebrow">{practice:label} / {page.track.toUpperCase}</p><h1>{page.title}</h1><p>{practice:editingNote}</p></header>
+    <script id="practice-models" type="application/json">{page.models}</script>
+    {#for exercise in page.exercises}
+    <section class="practice-exercise" aria-labelledby="exercise-{exercise_index}">
+      <h2 id="exercise-{exercise_index}">{exercise.title}</h2>
+      <div class="practice-prompt">{exercise.prompt}</div>
+      <div data-exercise-editor{#if exercise.posting} data-posting-editor{/if}><noscript>{practice:javascript}</noscript></div>
+    </section>
+    {/for}
+    <nav class="theory-actions" aria-label="{course:navigation}"><a data-learning-link href="{page.theoryUrl}">← {practice:theory}</a><a href="{page.contentsUrl}">{course:contents}</a></nav>
+  </main>
+  <footer class="footer"><div class="wrap"><div class="footer-bottom"><span>Ich, der Buchhalter</span><p>{course:disclaimer}</p></div></div></footer>
+</body>
+</html>

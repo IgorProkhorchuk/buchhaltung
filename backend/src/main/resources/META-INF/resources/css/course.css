@@ -211,6 +211,16 @@
   margin-top:16px;
 }
 
+.module-lessons {
+  list-style:none;
+  padding:0;
+  margin-top:18px;
+  font-size:13px;
+}
+
+.module-lessons li+li { margin-top:12px; }
+.module-lessons a { text-decoration:underline;text-underline-offset:3px; }
+
 .language-choice {
   padding:30px;
   margin:32px 0 20px;
@@ -238,6 +248,11 @@
 .language-choice .button {
   margin-top:22px;
 }
+
+.module-content { font-size:14px;line-height:1.8; }
+.module-content p { margin:12px 0;color:var(--muted); }
+.module-content ul { padding-left:20px;margin:14px 0; }
+.module-content a { text-decoration:underline;text-underline-offset:3px; }
 
 @media (max-width:950px) {
   .syllabus-layout { gap:30px;grid-template-columns:210px minmax(0,1fr); }

@@ -1,0 +1,112 @@
+.theory-main {
+  border-top:1px solid var(--line);
+  padding-top:30px;
+  padding-bottom:72px;
+}
+
+.theory-context,.theory-duration {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.theory-context {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:32px;
+}
+
+.theory-article,.theory-actions,.theory-draft {
+  max-width:800px;
+  margin-inline:auto;
+}
+
+.theory-heading {
+  padding-bottom:28px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:32px;
+}
+
+.theory-heading h1 {
+  font-size:clamp(32px,4vw,48px);
+  line-height:1.16;
+  margin:16px 0 20px;
+  overflow-wrap:anywhere;
+}
+
+.theory-heading .eyebrow span {
+  margin-inline:10px;
+}
+
+.theory-content {
+  font-size:16px;
+  line-height:1.85;
+  overflow-wrap:anywhere;
+}
+
+.theory-content h2,.theory-content h3,.theory-content h4 {
+  margin:36px 0 16px;
+  line-height:1.3;
+}
+
+.theory-content h2 { font-size:30px; }
+.theory-content h3 { font-size:25px; }
+.theory-content h4 { font-size:20px; }
+.theory-content p,.theory-content ul,.theory-content ol { margin:16px 0; }
+.theory-content li { margin-block:8px; }
+.theory-content ul,.theory-content ol { padding-left:24px; }
+.theory-content li::marker { color:#657c5a; }
+.theory-content a { text-decoration:underline;text-underline-offset:3px; }
+
+.theory-content table {
+  width:100%;
+  border-collapse:collapse;
+  margin:24px 0;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.theory-content th,.theory-content td {
+  min-width:5.5em;
+  text-align:left;
+  vertical-align:top;
+  padding:14px;
+  border:1px solid var(--line);
+}
+
+.theory-content th { background:var(--green);font-weight:600; }
+.theory-content img { max-width:100%;height:auto; }
+.theory-content pre { overflow:auto;padding:16px;background:var(--green); }
+.theory-content blockquote { margin:24px 0;padding:4px 20px;border-left:3px solid var(--ink); }
+
+.theory-draft {
+  padding:18px 22px;
+  margin-bottom:28px;
+  background:#f1e8d5;
+  border-left:3px solid #a18443;
+  font-size:13px;
+}
+
+.theory-draft p { margin-top:6px; }
+
+.theory-actions {
+  margin-top:40px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+  font-size:13px;
+}
+
+.theory-actions p { color:var(--muted); }
+.theory-actions .button { margin:0; }
+
+@media (max-width:700px) {
+  .theory-main { padding-top:24px;padding-bottom:48px; }
+  .theory-content { font-size:15px; }
+  .theory-content th,.theory-content td { padding:8px;font-size:12px; }
+  .theory-heading h1 { letter-spacing:-.8px; }
+}

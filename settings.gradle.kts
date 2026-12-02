@@ -7,4 +7,4 @@ pluginManagement {
 
 rootProject.name = "ich-der-buchhalter"
 
-include(":backend", ":shared-core", ":web-trainer")
+include(":backend", ":shared-core", ":web-trainer", ":content-generator")

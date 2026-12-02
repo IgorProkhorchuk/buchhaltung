@@ -5,6 +5,8 @@ quarkus = "4.0.1"
 kotlinx-serialization = "1.12.0"
 bignum = "0.3.10"
 assertj = "3.27.6"
+commonmark = "0.33.0"
+snakeyaml-engine = "3.1.1"
 
 [libraries]
 quarkus-bom = { module = "io.quarkus.platform:quarkus-bom", version.ref = "quarkus" }
@@ -12,6 +14,9 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 rest-assured = { module = "io.rest-assured:rest-assured" }
 bignum = { module = "com.ionspin.kotlin:bignum", version.ref = "bignum" }
 assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+commonmark = { module = "org.commonmark:commonmark", version.ref = "commonmark" }
+commonmark-tables = { module = "org.commonmark:commonmark-ext-gfm-tables", version.ref = "commonmark" }
+snakeyaml-engine = { module = "org.snakeyaml:snakeyaml-engine", version.ref = "snakeyaml-engine" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
