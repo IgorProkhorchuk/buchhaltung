@@ -22,10 +22,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                     }
                     "тест" -> {
                         data.text("питання")
-                        require(data.items("варіанти").isNotEmpty()) { "Тест не має варіантів" }
-                        require(data.items("варіанти").any { mapping(it)["правильно"] in listOf(true, "так") }) {
-                            "Не позначено правильну відповідь"
-                        }
+                        ChoiceSpecificationData.from(data, course.language)
                     }
                     "класифікація", "зміна балансу" -> {
                         data.text("умова")
@@ -57,18 +54,22 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
         }
     }
 
-    fun postings(lesson: SiteLesson, revision: String): List<Pair<Map<String, Any?>, JsonObject>> =
+    fun exercises(lesson: SiteLesson, revision: String): List<Pair<Map<String, Any?>, JsonObject>> =
         lesson.exercises.mapIndexedNotNull { index, data ->
-            if (data.text("тип") != "проведення") return@mapIndexedNotNull null
-            val prompt = data.text("умова")
+            val posting = when (data.text("тип")) {
+                "проведення" -> true
+                "тест" -> false
+                else -> return@mapIndexedNotNull null
+            }
+            val prompt = data.text(if (posting) "умова" else "питання")
             val exercise = buildJsonObject {
                 put("id", "${lesson.slug}-ex${index + 1}")
                 put("version", 1)
                 put("revision", revision)
-                put("type", 3)
+                put("type", if (posting) 3 else 1)
                 put("title", buildJsonObject { put(course.language, data["назва"] as String? ?: "${index + 1}") })
                 put("prompt", buildJsonObject { put(course.language, prompt) })
-                put("specification", specifications.from(data))
+                put("specification", if (posting) specifications.from(data) else ChoiceSpecificationData.from(data, course.language))
             }
             val model = buildJsonObject {
                 put("track_id", course.track.uppercase())
@@ -76,9 +77,9 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                 put("language", course.language)
                 put("plan_id", course.plan)
                 put("exercise", exercise)
-                put("accounts", checkNotNull(accounts.data))
+                if (posting) put("accounts", checkNotNull(accounts.data))
             }
-            mapOf<String, Any?>("title" to (data["назва"] ?: "${index + 1}"),
+            mapOf<String, Any?>("posting" to posting, "title" to (data["назва"] ?: "${index + 1}"),
                 "prompt" to io.quarkus.qute.RawString(reader.render(prompt))) to model
         }
 

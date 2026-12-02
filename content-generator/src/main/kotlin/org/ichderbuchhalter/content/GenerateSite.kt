@@ -58,11 +58,14 @@ internal class LearningSiteGenerator(private val root: Path) {
             "$track: розділи та порядок уроків у перекладах змісту не збігаються"
         }
         courses.flatMap { it.sections.flatMap { section -> section.lessons } }.groupBy { it.slug }.forEach { (slug, lessons) ->
-            val definitions = lessons.first().exercises.map { it["тип"] to it["еталон"] }
-            require(lessons.all { it.exercises.map { data -> data["тип"] to data["еталон"] } == definitions }) {
+            val definitions = lessons.first().exercises.map(::exerciseReference)
+            require(lessons.all { it.exercises.map(::exerciseReference) == definitions }) {
                 "$track/$slug: типи, порядок або еталони вправ у перекладах відрізняються"
             }
         }
     }
+
+    private fun exerciseReference(data: Map<String, Any?>): Pair<Any?, Any?> =
+        data["тип"] to if (data["тип"] == "тест") ChoiceSpecificationData.reference(data) else data["еталон"]
 }
 

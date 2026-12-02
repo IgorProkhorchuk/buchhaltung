@@ -67,6 +67,18 @@ internal class PostingBrowser {
         return result.textContent as String
     }
 
+    fun choice(label: String): dynamic {
+        val controls = root.querySelectorAll("input[type='radio'], input[type='checkbox']")
+        val control = (0 until (controls.length as Int)).map { controls.item(it) }.firstOrNull { field ->
+            val labels = field.labels
+            field.getAttribute("aria-label") == label || (0 until (labels.length as Int)).any {
+                labels.item(it).textContent.trim() == label
+            }
+        }
+        assertNotNull(control, "A radio button or checkbox labelled '$label' must be available")
+        return control
+    }
+
     fun close() {
         session.unmount()
         root.remove()

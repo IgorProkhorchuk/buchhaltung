@@ -21,7 +21,7 @@ internal class LearningNavigation {
         val data = document.getElementById("practice-models")
         if (data != null) {
             val models = JSON.parse<dynamic>(data.textContent as String)
-            val roots = document.querySelectorAll("[data-posting-editor]")
+            val roots = document.querySelectorAll("[data-exercise-editor]")
             for (index in 0 until (roots.length as Int)) session.mount(roots.item(index), models[index])
         }
         val language = document.documentElement.lang as String

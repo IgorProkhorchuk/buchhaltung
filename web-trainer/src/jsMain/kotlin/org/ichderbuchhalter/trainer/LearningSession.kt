@@ -1,16 +1,30 @@
 package org.ichderbuchhalter.trainer
 
+internal interface ExerciseEditor {
+    fun unmount()
+}
+
 internal class LearningSession {
     private val drafts = mutableMapOf<DraftKey, PostingDraft>()
-    private val mounted = mutableListOf<Pair<dynamic, PostingEditor>>()
+    private val choices = mutableMapOf<DraftKey, MutableSet<String>>()
+    private val mounted = mutableListOf<Pair<dynamic, ExerciseEditor>>()
 
     fun mount(root: dynamic, data: dynamic) {
         val previous = mounted.firstOrNull { it.first === root }
         previous?.second?.unmount()
         mounted.remove(previous)
-        val model = EditorModel.from(data)
-        val draft = drafts.getOrPut(model.key) { PostingDraft() }
-        mounted.add(Pair<dynamic, PostingEditor>(root, PostingEditor(root, model, draft)))
+        val editor = when (data.exercise.type as Int) {
+            1 -> {
+                val model = ChoiceModel.from(data)
+                ChoiceEditor(root, model, choices.getOrPut(model.key) { mutableSetOf() })
+            }
+            3 -> {
+                val model = EditorModel.from(data)
+                PostingEditor(root, model, drafts.getOrPut(model.key) { PostingDraft() })
+            }
+            else -> error("Unsupported exercise type")
+        }
+        mounted.add(Pair<dynamic, ExerciseEditor>(root, editor))
     }
 
     fun unmount() {

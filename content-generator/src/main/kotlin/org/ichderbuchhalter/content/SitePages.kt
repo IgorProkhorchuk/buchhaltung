@@ -32,7 +32,7 @@ internal class SitePages(private val reader: AuthoringReader, private val templa
         course: SiteCourse, section: SiteSection, lesson: SiteLesson,
         definitions: PracticeDefinitions, revision: String, preview: Boolean,
     ): Map<String, String> {
-        val practice = definitions.postings(lesson, revision)
+        val practice = definitions.exercises(lesson, revision)
         val base = mapOf<String, Any?>(
             "track" to course.track, "language" to course.language, "title" to lesson.title,
             "courseTitle" to course.title, "moduleTitle" to section.title, "preview" to preview,
@@ -45,7 +45,7 @@ internal class SitePages(private val reader: AuthoringReader, private val templa
             "practiceUrl" to if (practice.isEmpty()) null else lessonUrl(course, lesson, "practice", preview),
         ))
         if (practice.isNotEmpty()) {
-            if (!preview) definitions.requirePublishedAccounts()
+            if (!preview && lesson.exercises.any { it["тип"] == "проведення" }) definitions.requirePublishedAccounts()
             pages[lessonUrl(course, lesson, "practice", preview)] = templates.render("practice", course.language, base + mapOf(
                 "theoryUrl" to lessonUrl(course, lesson, "theory", preview),
                 "courseLanguages" to lessonLinks(course, lesson, "practice", preview),

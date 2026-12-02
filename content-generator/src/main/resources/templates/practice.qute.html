@@ -32,7 +32,7 @@
     <section class="practice-exercise" aria-labelledby="exercise-{exercise_index}">
       <h2 id="exercise-{exercise_index}">{exercise.title}</h2>
       <div class="practice-prompt">{exercise.prompt}</div>
-      <div data-posting-editor><noscript>{practice:javascript}</noscript></div>
+      <div data-exercise-editor{#if exercise.posting} data-posting-editor{/if}><noscript>{practice:javascript}</noscript></div>
     </section>
     {/for}
     <nav class="theory-actions" aria-label="{course:navigation}"><a data-learning-link href="{page.theoryUrl}">← {practice:theory}</a><a href="{page.contentsUrl}">{course:contents}</a></nav>

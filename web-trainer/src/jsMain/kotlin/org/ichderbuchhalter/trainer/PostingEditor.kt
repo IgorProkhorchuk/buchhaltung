@@ -4,7 +4,7 @@ internal class PostingEditor(
     private val root: dynamic,
     private val model: EditorModel,
     private val draft: PostingDraft,
-) {
+) : ExerciseEditor {
     private val copy = trainerText(model.language)
     private val checkCopy = postingCheckText(model.language)
     private val submission = PostingSubmission(model)
@@ -99,7 +99,7 @@ internal class PostingEditor(
         return view
     }
 
-    fun unmount() {
+    override fun unmount() {
         directory?.close()
         amountFields.clear()
         root.replaceChildren()
