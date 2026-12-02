@@ -3,12 +3,11 @@ package org.ichderbuchhalter.core.posting
 import kotlin.test.assertEquals
 
 /**
- * Proposed T-007 API, following content-contract.md section 6, Type 3.
+ * T-007 API, following content-contract.md section 6, Type 3.
  * PostingChecker.check accepts a specification and answer rows with canonical money strings.
  * Reference rows are complete and validated by the content boundary; answer fields may be null.
  * Result rowScores follow the selected reference's row order and expose accountPoints/amountPoints.
  * feedbackCodes are language-independent; selectedReferenceIndex is zero-based.
- * Production declarations and the checker are intentionally left for the implementation stage.
  */
 internal fun debit(account: String? = null, amount: String? = null): PostingRow =
     PostingRow(accountId = account, side = PostingSide.DEBIT, amount = amount)
