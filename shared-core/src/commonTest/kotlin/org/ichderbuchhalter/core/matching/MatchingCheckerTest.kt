@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** Proposed matching API; shared per-item guarantees can reuse ClassificationChecker. */
+/** Matching per-item guarantees and the explicit right-reuse policy are shared by JVM and JS. */
 class MatchingCheckerTest {
     private val reference = linkedMapOf("a" to "x", "b" to "y", "c" to "z")
 

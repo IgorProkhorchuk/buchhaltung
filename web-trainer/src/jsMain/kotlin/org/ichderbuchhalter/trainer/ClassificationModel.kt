@@ -1,12 +1,10 @@
 package org.ichderbuchhalter.trainer
 
-internal data class ClassificationOption(val id: String, val label: String)
-
 internal data class ClassificationModel(
     val key: DraftKey,
     val language: String,
-    val items: List<ClassificationOption>,
-    val categories: List<ClassificationOption>,
+    val items: List<AssignmentOption>,
+    val categories: List<AssignmentOption>,
     val reference: Map<String, String>,
 ) {
     companion object {
@@ -21,9 +19,9 @@ internal data class ClassificationModel(
                 items.associate { it.id to (specification.reference[it.id] as String) })
         }
 
-        private fun options(values: dynamic, language: String): List<ClassificationOption> =
+        private fun options(values: dynamic, language: String): List<AssignmentOption> =
             (0 until (values.length as Int)).map {
-                ClassificationOption(values[it].id as String, values[it].label[language] as String)
+                AssignmentOption(values[it].id as String, values[it].label[language] as String)
             }
     }
 }

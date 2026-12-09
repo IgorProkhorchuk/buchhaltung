@@ -32,6 +32,10 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                         data.text("умова")
                         BalanceChangeSpecificationData.from(data)
                     }
+                    "зіставлення" -> {
+                        data.text("умова")
+                        MatchingSpecificationData.from(data, course.language)
+                    }
                     else -> error("Невідомий тип вправи «${data["тип"]}»")
                 }
             } catch (error: Exception) {
@@ -66,6 +70,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                 "тест" -> ChoiceSpecificationData.from(data, course.language)
                 "класифікація" -> ClassificationSpecificationData.from(data, accounts.data, course.language)
                 "зміна балансу" -> BalanceChangeSpecificationData.from(data)
+                "зіставлення" -> MatchingSpecificationData.from(data, course.language)
                 else -> return@mapIndexedNotNull null
             }
             val posting = type == "проведення"
