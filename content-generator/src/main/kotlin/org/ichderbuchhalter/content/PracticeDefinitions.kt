@@ -24,7 +24,11 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                         data.text("питання")
                         ChoiceSpecificationData.from(data, course.language)
                     }
-                    "класифікація", "зміна балансу" -> {
+                    "класифікація" -> {
+                        data.text("умова")
+                        ClassificationSpecificationData.from(data, accounts.data, course.language)
+                    }
+                    "зміна балансу" -> {
                         data.text("умова")
                         require(data["еталон"] != null) { "Потрібен еталон" }
                     }
@@ -56,12 +60,15 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
 
     fun exercises(lesson: SiteLesson, revision: String): List<Pair<Map<String, Any?>, JsonObject>> =
         lesson.exercises.mapIndexedNotNull { index, data ->
-            val posting = when (data.text("тип")) {
-                "проведення" -> true
-                "тест" -> false
+            val type = data.text("тип")
+            val specification = when (type) {
+                "проведення" -> specifications.from(data)
+                "тест" -> ChoiceSpecificationData.from(data, course.language)
+                "класифікація" -> ClassificationSpecificationData.from(data, accounts.data, course.language)
                 else -> return@mapIndexedNotNull null
             }
-            val prompt = data.text(if (posting) "умова" else "питання")
+            val posting = type == "проведення"
+            val prompt = data.text(if (type == "тест") "питання" else "умова")
             val exercise = buildJsonObject {
                 put("id", "${lesson.slug}-ex${index + 1}")
                 put("version", 1)
@@ -69,7 +76,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                 put("type", if (posting) 3 else 1)
                 put("title", buildJsonObject { put(course.language, data["назва"] as String? ?: "${index + 1}") })
                 put("prompt", buildJsonObject { put(course.language, prompt) })
-                put("specification", if (posting) specifications.from(data) else ChoiceSpecificationData.from(data, course.language))
+                put("specification", specification)
             }
             val model = buildJsonObject {
                 put("track_id", course.track.uppercase())

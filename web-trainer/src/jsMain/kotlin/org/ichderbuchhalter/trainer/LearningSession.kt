@@ -7,6 +7,7 @@ internal interface ExerciseEditor {
 internal class LearningSession {
     private val drafts = mutableMapOf<DraftKey, PostingDraft>()
     private val choices = mutableMapOf<DraftKey, MutableSet<String>>()
+    private val classifications = mutableMapOf<DraftKey, MutableMap<String, String>>()
     private val mounted = mutableListOf<Pair<dynamic, ExerciseEditor>>()
 
     fun mount(root: dynamic, data: dynamic) {
@@ -15,8 +16,17 @@ internal class LearningSession {
         mounted.remove(previous)
         val editor = when (data.exercise.type as Int) {
             1 -> {
-                val model = ChoiceModel.from(data)
-                ChoiceEditor(root, model, choices.getOrPut(model.key) { mutableSetOf() })
+                when (data.exercise.specification.mode as String) {
+                    "choice" -> {
+                        val model = ChoiceModel.from(data)
+                        ChoiceEditor(root, model, choices.getOrPut(model.key) { mutableSetOf() })
+                    }
+                    "classification" -> {
+                        val model = ClassificationModel.from(data)
+                        ClassificationEditor(root, model, classifications.getOrPut(model.key) { mutableMapOf() })
+                    }
+                    else -> error("Unsupported Type 1 mode")
+                }
             }
             3 -> {
                 val model = EditorModel.from(data)
