@@ -10,7 +10,7 @@ internal class BalanceChangeEditor(
 ) : ExerciseEditor {
     private val copy = choiceText(model.language)
     private val text = balanceChangeText(model.language)
-    private val feedback = ExerciseFeedbackView(copy.points, copy.correct, help)
+    private val feedback = ExerciseFeedbackView(copy.points, copy.correct, help, model.language)
     private val submission = BalanceChangeSubmission(model)
     private val typeField: dynamic = typeField()
     private val amountField: dynamic = if (model.referenceDelta == null) null else moneyField()

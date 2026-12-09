@@ -9,7 +9,7 @@ internal class PostingEditor(
     private val copy = trainerText(model.language)
     private val checkCopy = postingCheckText(model.language)
     private val submission = PostingSubmission(model)
-    private val feedback = ExerciseFeedbackView(checkCopy.points, checkCopy.correct, help)
+    private val feedback = ExerciseFeedbackView(checkCopy.points, checkCopy.correct, help, model.language)
     private val amountFields = mutableListOf<Pair<PostingRow, dynamic>>()
     private var directory: AccountDirectory? = null
 

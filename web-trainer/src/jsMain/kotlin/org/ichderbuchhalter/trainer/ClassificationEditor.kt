@@ -10,7 +10,7 @@ internal class ClassificationEditor(
 ) : ExerciseEditor {
     private val copy = choiceText(model.language)
     private val text = classificationText(model.language)
-    private val feedback = ExerciseFeedbackView(copy.points, copy.correct, help)
+    private val feedback = ExerciseFeedbackView(copy.points, copy.correct, help, model.language)
     private val fields = AssignmentFields(model.items, model.categories, assignments, text.choose,
         "classification-item") { feedback.clear() }
     private val checker = ClassificationChecker(model.reference)

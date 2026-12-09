@@ -9,7 +9,7 @@ internal class ChoiceEditor(
     private val help: ExerciseHelpView,
 ) : ExerciseEditor {
     private val copy = choiceText(model.language)
-    private val feedback = ExerciseFeedbackView(copy.points, copy.correct, help)
+    private val feedback = ExerciseFeedbackView(copy.points, copy.correct, help, model.language)
     private val checker = ChoiceChecker(model.reference)
 
     init {

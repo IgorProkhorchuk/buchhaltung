@@ -10,7 +10,7 @@ internal class MatchingEditor(
 ) : ExerciseEditor {
     private val copy = choiceText(model.language)
     private val text = matchingText(model.language)
-    private val feedback = ExerciseFeedbackView(copy.points, copy.correct, help)
+    private val feedback = ExerciseFeedbackView(copy.points, copy.correct, help, model.language)
     private val checker = MatchingChecker(model.reference, model.reuseRight)
     private val fields = AssignmentFields(model.left, model.right, assignments, text.choose,
         "matching-item") { feedback.clear() }
