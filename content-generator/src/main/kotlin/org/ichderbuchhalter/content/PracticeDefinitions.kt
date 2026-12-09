@@ -12,6 +12,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
     fun validate(lesson: SiteLesson) = located(lesson.practicePath) {
         lesson.exercises.forEachIndexed { index, data ->
             try {
+                ExerciseHelpData.from(data, course.language)
                 when (data.text("тип")) {
                     "проведення" -> {
                         data.text("умова")
@@ -87,6 +88,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                 put("title", buildJsonObject { put(course.language, data["назва"] as String? ?: "${index + 1}") })
                 put("prompt", buildJsonObject { put(course.language, prompt) })
                 put("specification", specification)
+                ExerciseHelpData.from(data, course.language).forEach { (key, value) -> put(key, value) }
             }
             val model = buildJsonObject {
                 put("track_id", course.track.uppercase())

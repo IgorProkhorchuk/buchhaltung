@@ -1,6 +1,8 @@
 package org.ichderbuchhalter.trainer
 
-internal class ExerciseFeedbackView(private val points: String, private val correct: String) {
+internal class ExerciseFeedbackView(
+    private val points: String, private val correct: String, private val help: ExerciseHelpView,
+) {
     val root: dynamic = element("div", css = "posting-result")
 
     init {
@@ -9,10 +11,14 @@ internal class ExerciseFeedbackView(private val points: String, private val corr
         root.setAttribute("aria-atomic", "true")
     }
 
-    fun clear() { root.replaceChildren() }
+    fun clear() {
+        root.replaceChildren()
+        help.edited()
+    }
 
     fun show(earned: Int, maximum: Int, isCorrect: Boolean, feedback: List<String>) {
         clear()
+        help.checked(isCorrect)
         root.appendChild(element("p", "${points}: $earned / $maximum", "posting-score"))
         if (isCorrect) {
             root.appendChild(element("p", correct))

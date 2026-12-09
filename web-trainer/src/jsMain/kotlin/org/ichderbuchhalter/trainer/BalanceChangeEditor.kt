@@ -6,10 +6,11 @@ internal class BalanceChangeEditor(
     private val root: dynamic,
     private val model: BalanceChangeModel,
     private val draft: BalanceChangeDraft,
+    private val help: ExerciseHelpView,
 ) : ExerciseEditor {
     private val copy = choiceText(model.language)
     private val text = balanceChangeText(model.language)
-    private val feedback = ExerciseFeedbackView(copy.points, copy.correct)
+    private val feedback = ExerciseFeedbackView(copy.points, copy.correct, help)
     private val submission = BalanceChangeSubmission(model)
     private val typeField: dynamic = typeField()
     private val amountField: dynamic = if (model.referenceDelta == null) null else moneyField()
@@ -71,7 +72,7 @@ internal class BalanceChangeEditor(
         amountField?.setAttribute("aria-invalid", (checked.amountInput !is MoneyInputResult.Complete ||
             "wrong_delta" in result.feedbackCodes).toString())
         feedback.show(result.earnedPoints, result.maxPoints, result.isCorrect,
-            result.feedbackCodes.map(text.feedback::getValue))
+            result.feedbackCodes.map { help.message(it, text.feedback.getValue(it)) })
     }
 
     override fun unmount() { root.replaceChildren() }

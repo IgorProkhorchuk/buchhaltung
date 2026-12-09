@@ -10,37 +10,42 @@ internal class LearningSession {
     private val classifications = mutableMapOf<DraftKey, MutableMap<String, String>>()
     private val balanceChanges = mutableMapOf<DraftKey, BalanceChangeDraft>()
     private val matchings = mutableMapOf<DraftKey, MutableMap<String, String>>()
+    private val assistance = mutableMapOf<DraftKey, ExerciseHelpState>()
     private val mounted = mutableListOf<Pair<dynamic, ExerciseEditor>>()
 
     fun mount(root: dynamic, data: dynamic) {
         val previous = mounted.firstOrNull { it.first === root }
         previous?.second?.unmount()
         mounted.remove(previous)
+        val help = ExerciseHelpView(ExerciseHelpModel.from(data),
+            assistance.getOrPut(DraftKey.from(data)) { ExerciseHelpState() })
+        val editorRoot = element("div")
+        root.replaceChildren(editorRoot, help.root)
         val editor = when (data.exercise.type as Int) {
             1 -> {
                 when (data.exercise.specification.mode as String) {
                     "choice" -> {
                         val model = ChoiceModel.from(data)
-                        ChoiceEditor(root, model, choices.getOrPut(model.key) { mutableSetOf() })
+                        ChoiceEditor(editorRoot, model, choices.getOrPut(model.key) { mutableSetOf() }, help)
                     }
                     "classification" -> {
                         val model = ClassificationModel.from(data)
-                        ClassificationEditor(root, model, classifications.getOrPut(model.key) { mutableMapOf() })
+                        ClassificationEditor(editorRoot, model, classifications.getOrPut(model.key) { mutableMapOf() }, help)
                     }
                     "matching" -> {
                         val model = MatchingModel.from(data)
-                        MatchingEditor(root, model, matchings.getOrPut(model.key) { mutableMapOf() })
+                        MatchingEditor(editorRoot, model, matchings.getOrPut(model.key) { mutableMapOf() }, help)
                     }
                     else -> error("Unsupported Type 1 mode")
                 }
             }
             2 -> {
                 val model = BalanceChangeModel.from(data)
-                BalanceChangeEditor(root, model, balanceChanges.getOrPut(model.key) { BalanceChangeDraft() })
+                BalanceChangeEditor(editorRoot, model, balanceChanges.getOrPut(model.key) { BalanceChangeDraft() }, help)
             }
             3 -> {
                 val model = EditorModel.from(data)
-                PostingEditor(root, model, drafts.getOrPut(model.key) { PostingDraft() })
+                PostingEditor(editorRoot, model, drafts.getOrPut(model.key) { PostingDraft() }, help)
             }
             else -> error("Unsupported exercise type")
         }
@@ -48,7 +53,10 @@ internal class LearningSession {
     }
 
     fun unmount() {
-        mounted.forEach { it.second.unmount() }
+        mounted.forEach {
+            it.second.unmount()
+            it.first.replaceChildren()
+        }
         mounted.clear()
     }
 }

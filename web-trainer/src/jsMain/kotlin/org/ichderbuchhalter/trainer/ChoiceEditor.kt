@@ -6,9 +6,10 @@ internal class ChoiceEditor(
     private val root: dynamic,
     private val model: ChoiceModel,
     private val selected: MutableSet<String>,
+    private val help: ExerciseHelpView,
 ) : ExerciseEditor {
     private val copy = choiceText(model.language)
-    private val feedback = ExerciseFeedbackView(copy.points, copy.correct)
+    private val feedback = ExerciseFeedbackView(copy.points, copy.correct, help)
     private val checker = ChoiceChecker(model.reference)
 
     init {
@@ -46,7 +47,8 @@ internal class ChoiceEditor(
     private fun check() {
         val result = checker.check(selected)
         val messages = if (result.isCorrect) emptyList() else
-            listOf(if (selected.isEmpty()) copy.incomplete else copy.incorrect)
+            listOf(if (selected.isEmpty()) help.message("incomplete", copy.incomplete) else
+                help.message("incorrect", copy.incorrect))
         feedback.show(result.earnedPoints, result.maxPoints, result.isCorrect, messages)
     }
 

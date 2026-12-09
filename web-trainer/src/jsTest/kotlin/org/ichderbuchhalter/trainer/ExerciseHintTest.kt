@@ -5,6 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class ExerciseHintTest {
@@ -61,6 +62,19 @@ class ExerciseHintTest {
         page.clickButton(page.root, "Перевірити")
         assertContains(visibleExerciseText(page), "Виконано з підказкою")
         assertFalse(visibleExerciseText(page).contains("Засвоєно самостійно"))
+    }
+
+    @Test
+    fun revealingAHintKeepsKeyboardFocusOnTheHintButton() {
+        val page = page()
+        val control = helpButton(page.root, "Показати підказку")
+        assertNotNull(control)
+        control.focus()
+        control.click()
+
+        val document: dynamic = js("document")
+        assertTrue(document.activeElement === control)
+        assertContains(visibleExerciseText(page), "AUTHOR HINT ONE")
     }
 
     private fun page(): PostingBrowser = PostingBrowser().also {

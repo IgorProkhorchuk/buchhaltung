@@ -4,11 +4,12 @@ internal class PostingEditor(
     private val root: dynamic,
     private val model: EditorModel,
     private val draft: PostingDraft,
+    private val help: ExerciseHelpView,
 ) : ExerciseEditor {
     private val copy = trainerText(model.language)
     private val checkCopy = postingCheckText(model.language)
     private val submission = PostingSubmission(model)
-    private val feedback = ExerciseFeedbackView(checkCopy.points, checkCopy.correct)
+    private val feedback = ExerciseFeedbackView(checkCopy.points, checkCopy.correct, help)
     private val amountFields = mutableListOf<Pair<PostingRow, dynamic>>()
     private var directory: AccountDirectory? = null
 
@@ -118,6 +119,6 @@ internal class PostingEditor(
         }
         val result = checked.result
         feedback.show(result.earnedPoints, result.maxPoints, result.isCorrect,
-            result.feedbackCodes.map { checkCopy.feedback.getValue(it) })
+            result.feedbackCodes.map { help.message(it, checkCopy.feedback.getValue(it)) })
     }
 }
