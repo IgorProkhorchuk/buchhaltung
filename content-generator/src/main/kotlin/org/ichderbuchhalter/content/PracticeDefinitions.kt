@@ -30,7 +30,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                     }
                     "зміна балансу" -> {
                         data.text("умова")
-                        require(data["еталон"] != null) { "Потрібен еталон" }
+                        BalanceChangeSpecificationData.from(data)
                     }
                     else -> error("Невідомий тип вправи «${data["тип"]}»")
                 }
@@ -65,6 +65,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                 "проведення" -> specifications.from(data)
                 "тест" -> ChoiceSpecificationData.from(data, course.language)
                 "класифікація" -> ClassificationSpecificationData.from(data, accounts.data, course.language)
+                "зміна балансу" -> BalanceChangeSpecificationData.from(data)
                 else -> return@mapIndexedNotNull null
             }
             val posting = type == "проведення"
@@ -73,7 +74,11 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                 put("id", "${lesson.slug}-ex${index + 1}")
                 put("version", 1)
                 put("revision", revision)
-                put("type", if (posting) 3 else 1)
+                put("type", when (type) {
+                    "проведення" -> 3
+                    "зміна балансу" -> 2
+                    else -> 1
+                })
                 put("title", buildJsonObject { put(course.language, data["назва"] as String? ?: "${index + 1}") })
                 put("prompt", buildJsonObject { put(course.language, prompt) })
                 put("specification", specification)

@@ -8,6 +8,7 @@ internal class LearningSession {
     private val drafts = mutableMapOf<DraftKey, PostingDraft>()
     private val choices = mutableMapOf<DraftKey, MutableSet<String>>()
     private val classifications = mutableMapOf<DraftKey, MutableMap<String, String>>()
+    private val balanceChanges = mutableMapOf<DraftKey, BalanceChangeDraft>()
     private val mounted = mutableListOf<Pair<dynamic, ExerciseEditor>>()
 
     fun mount(root: dynamic, data: dynamic) {
@@ -27,6 +28,10 @@ internal class LearningSession {
                     }
                     else -> error("Unsupported Type 1 mode")
                 }
+            }
+            2 -> {
+                val model = BalanceChangeModel.from(data)
+                BalanceChangeEditor(root, model, balanceChanges.getOrPut(model.key) { BalanceChangeDraft() })
             }
             3 -> {
                 val model = EditorModel.from(data)

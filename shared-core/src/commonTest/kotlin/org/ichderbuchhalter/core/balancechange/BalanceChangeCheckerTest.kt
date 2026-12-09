@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** Proposed API: canonical nullable delta, with a null reference delta meaning type-only scoring. */
+/** Canonical nullable delta, with a null reference delta meaning type-only scoring. */
 class BalanceChangeCheckerTest {
     @Test
     fun eachOfTheFourChangeTypesCanEarnFullPointsWithItsReferencedDelta() {
