@@ -45,7 +45,9 @@ internal class SitePages(private val reader: AuthoringReader, private val templa
             "practiceUrl" to if (practice.isEmpty()) null else lessonUrl(course, lesson, "practice", preview),
         ))
         if (practice.isNotEmpty()) {
-            if (!preview && lesson.exercises.any { it["тип"] == "проведення" }) definitions.requirePublishedAccounts()
+            if (!preview && lesson.exercises.any { it["тип"] in setOf("проведення", "класифікація") }) {
+                definitions.requirePublishedAccounts()
+            }
             pages[lessonUrl(course, lesson, "practice", preview)] = templates.render("practice", course.language, base + mapOf(
                 "theoryUrl" to lessonUrl(course, lesson, "theory", preview),
                 "courseLanguages" to lessonLinks(course, lesson, "practice", preview),

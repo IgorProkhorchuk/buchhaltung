@@ -7,6 +7,7 @@ bignum = "0.3.10"
 assertj = "3.27.6"
 commonmark = "0.33.0"
 snakeyaml-engine = "3.1.1"
+sqlite-jdbc = "3.55.0.0"
 
 [libraries]
 quarkus-bom = { module = "io.quarkus.platform:quarkus-bom", version.ref = "quarkus" }
@@ -17,6 +18,7 @@ assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
 commonmark = { module = "org.commonmark:commonmark", version.ref = "commonmark" }
 commonmark-tables = { module = "org.commonmark:commonmark-ext-gfm-tables", version.ref = "commonmark" }
 snakeyaml-engine = { module = "org.snakeyaml:snakeyaml-engine", version.ref = "snakeyaml-engine" }
+sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite-jdbc" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

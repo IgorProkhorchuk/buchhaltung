@@ -1,21 +1,21 @@
 ---
 мова: de
-назва: Thema <em>eins</em>
 статус: перевірено
 ---
 
-## Erklärung
-
-**Wichtiger Gedanke** aus einem synthetischen Beispiel.
-
-| Posten | Betrag |
-| --- | --- |
-| Fiktiver Vermögenswert | 100.00 |
-
-## Praxis
-
 ```practice
 тип: проведення
+метадані:
+  tax_year: 2026
+  effective_date: 2026-01-01
+  sources:
+    - id: synthetic-source
+      url: https://example.org/accounting-fixture
+  review_status: verified
+  last_verified_date: 2026-12-01
+  translation_review_status:
+    de: verified
+    uk: verified
 умова: Übertragung zwischen fiktiven Konten
 еталон:
   дебет:

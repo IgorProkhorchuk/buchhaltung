@@ -12,7 +12,8 @@ internal data class SiteSection(val id: String, val title: String, val body: Nod
 
 internal data class SiteLesson(
     val slug: String, val language: String, val title: String, val published: Boolean,
-    val minutes: Int?, val path: Path, val body: Node, val exercises: List<Map<String, Any?>>,
+    val minutes: Int?, val theoryPath: Path, val practicePath: Path,
+    val body: Node, val exercises: List<Map<String, Any?>>,
 )
 
 internal val courseLanguages = mapOf("de" to listOf("de", "uk"), "ua" to listOf("uk", "de", "en"))

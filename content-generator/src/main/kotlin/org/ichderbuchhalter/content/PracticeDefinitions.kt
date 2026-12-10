@@ -9,9 +9,10 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
     private val accounts = AccountCatalogue(course)
     private val specifications = PostingSpecificationData(accounts)
 
-    fun validate(lesson: SiteLesson) = located(lesson.path) {
+    fun validate(lesson: SiteLesson) = located(lesson.practicePath) {
         lesson.exercises.forEachIndexed { index, data ->
             try {
+                ExerciseHelpData.from(data, course.language)
                 when (data.text("тип")) {
                     "проведення" -> {
                         data.text("умова")
@@ -24,9 +25,17 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                         data.text("питання")
                         ChoiceSpecificationData.from(data, course.language)
                     }
-                    "класифікація", "зміна балансу" -> {
+                    "класифікація" -> {
                         data.text("умова")
-                        require(data["еталон"] != null) { "Потрібен еталон" }
+                        ClassificationSpecificationData.from(data, accounts.data, course.language)
+                    }
+                    "зміна балансу" -> {
+                        data.text("умова")
+                        BalanceChangeSpecificationData.from(data)
+                    }
+                    "зіставлення" -> {
+                        data.text("умова")
+                        MatchingSpecificationData.from(data, course.language)
                     }
                     else -> error("Невідомий тип вправи «${data["тип"]}»")
                 }
@@ -56,20 +65,30 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
 
     fun exercises(lesson: SiteLesson, revision: String): List<Pair<Map<String, Any?>, JsonObject>> =
         lesson.exercises.mapIndexedNotNull { index, data ->
-            val posting = when (data.text("тип")) {
-                "проведення" -> true
-                "тест" -> false
+            val type = data.text("тип")
+            val specification = when (type) {
+                "проведення" -> specifications.from(data)
+                "тест" -> ChoiceSpecificationData.from(data, course.language)
+                "класифікація" -> ClassificationSpecificationData.from(data, accounts.data, course.language)
+                "зміна балансу" -> BalanceChangeSpecificationData.from(data)
+                "зіставлення" -> MatchingSpecificationData.from(data, course.language)
                 else -> return@mapIndexedNotNull null
             }
-            val prompt = data.text(if (posting) "умова" else "питання")
+            val posting = type == "проведення"
+            val prompt = data.text(if (type == "тест") "питання" else "умова")
             val exercise = buildJsonObject {
                 put("id", "${lesson.slug}-ex${index + 1}")
                 put("version", 1)
                 put("revision", revision)
-                put("type", if (posting) 3 else 1)
+                put("type", when (type) {
+                    "проведення" -> 3
+                    "зміна балансу" -> 2
+                    else -> 1
+                })
                 put("title", buildJsonObject { put(course.language, data["назва"] as String? ?: "${index + 1}") })
                 put("prompt", buildJsonObject { put(course.language, prompt) })
-                put("specification", if (posting) specifications.from(data) else ChoiceSpecificationData.from(data, course.language))
+                put("specification", specification)
+                ExerciseHelpData.from(data, course.language).forEach { (key, value) -> put(key, value) }
             }
             val model = buildJsonObject {
                 put("track_id", course.track.uppercase())
@@ -90,6 +109,10 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
 
 internal fun revision(lessons: List<SiteLesson>): String {
     val digest = MessageDigest.getInstance("SHA-256")
-    lessons.sortedBy { it.language }.forEach { digest.update(it.path.readText().toByteArray(Charsets.UTF_8)) }
+    lessons.sortedBy { it.language }.forEach { lesson ->
+        listOf(lesson.theoryPath, lesson.practicePath).forEach { path ->
+            digest.update(path.readText().toByteArray(Charsets.UTF_8))
+        }
+    }
     return digest.digest().joinToString("") { "%02x".format(it) }
 }

@@ -78,7 +78,8 @@ class LearningSiteGenerationTest {
         listOf(
             "/courses/de/uk/draft/theory/index.html",
             "/courses/de/uk/draft/practice/index.html",
-            "/content/de/lessons/first.uk.md",
+            "/content/de/lessons/first/theory.uk.md",
+            "/content/de/lessons/first/practice.uk.md",
             "/courses/de/uk/first.uk.md",
         ).forEach { path -> assertThat(GeneratedSite.resource(path)).describedAs(path).isNull() }
     }

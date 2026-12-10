@@ -16,7 +16,7 @@ import kotlin.io.path.writeText
 internal class ChoiceContentFixture(private val directory: Path) {
     fun generate(multiple: Boolean): Path {
         val source = directory.resolve("source")
-        val lessons = source.resolve("de/lessons").createDirectories()
+        val lessons = source.resolve("de/lessons/choice").createDirectories()
         listOf("de", "uk").forEach { language ->
             source.resolve("de/contents.$language.md").writeText("""
                 ---
@@ -27,9 +27,20 @@ internal class ChoiceContentFixture(private val directory: Path) {
 
                 ## Choice section
 
-                - [Choice lesson](lessons/choice.$language.md)
+                - [Choice lesson](lessons/choice/theory.$language.md)
             """.trimIndent())
-            lessons.resolve("choice.$language.md").writeText(lesson(language, multiple))
+            lessons.resolve("theory.$language.md").writeText("""
+                ---
+                мова: $language
+                назва: Choice lesson
+                статус: перевірено
+                ---
+
+                ## Theory
+
+                Synthetic theory for the choice fixture.
+            """.trimIndent().let(::withVerifiedLessonMetadata))
+            lessons.resolve("practice.$language.md").writeText(practice(language, multiple))
         }
         val output = directory.resolve("site")
         generateSite(arrayOf(source.toString(), output.toString(), "false"))
@@ -44,21 +55,14 @@ internal class ChoiceContentFixture(private val directory: Path) {
         return Json.parseToJsonElement(payload).jsonArray.single().jsonObject
     }
 
-    private fun lesson(language: String, multiple: Boolean): String {
+    private fun practice(language: String, multiple: Boolean): String {
         val labels = if (language == "uk") listOf("Варіант А", "Варіант Б", "Варіант В")
             else listOf("Antwort A", "Antwort B", "Antwort C")
         return """
             ---
             мова: $language
-            назва: Choice lesson
             статус: перевірено
             ---
-
-            ## Theory
-
-            Synthetic theory for the choice fixture.
-
-            ## Practice
 
             ```practice
             тип: тест
@@ -71,6 +75,6 @@ internal class ChoiceContentFixture(private val directory: Path) {
               - текст: ${labels[2]}
                 правильно: ${if (multiple) "так" else "ні"}
             ```
-        """.trimIndent()
+        """.trimIndent().let(::withVerifiedExerciseMetadata)
     }
 }

@@ -72,3 +72,25 @@
 .choice-option input { margin-top:4px;flex-shrink:0;accent-color:var(--ink); }
 .choice-option input:focus-visible { outline:2px solid var(--ink);outline-offset:3px; }
 .choice-option:has(input:checked) { background:var(--green); }
+
+.classification-editor,.matching-editor { max-width:850px; }
+.classification-item,.matching-item { display:grid;gap:8px;margin-bottom:16px;font-size:14px;overflow-wrap:anywhere; }
+.classification-item select,.matching-item select { width:100%;min-width:0;padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit; }
+.classification-item select:focus-visible,.matching-item select:focus-visible { outline:2px solid var(--ink);outline-offset:3px; }
+.classification-item select[aria-invalid="true"],.matching-item select[aria-invalid="true"] { border:2px solid #a13226; }
+
+.balance-change-editor { max-width:850px; }
+.balance-change-field { display:grid;gap:8px;margin-bottom:16px;font-size:14px;overflow-wrap:anywhere; }
+.balance-change-field select,.balance-change-field input { width:100%;min-width:0;padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit; }
+.balance-change-field :is(select,input):focus-visible { outline:2px solid var(--ink);outline-offset:3px; }
+.balance-change-field [aria-invalid="true"] { border:2px solid #a13226; }
+
+.exercise-help { margin-top:16px;font-size:14px;line-height:1.7;overflow-wrap:anywhere; }
+.exercise-help-button { margin:0 12px 12px 0;padding:10px 14px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer; }
+.exercise-help-button:focus-visible { outline:2px solid var(--ink);outline-offset:3px; }
+.exercise-help-button:disabled { opacity:.55;cursor:default; }
+.exercise-hints { margin:8px 0 20px;padding-left:24px; }
+.exercise-hints li { margin-bottom:8px; }
+.exercise-solution { padding:16px;border:1px solid var(--line);margin-top:8px; }
+.exercise-solution h3 { margin-bottom:8px;font-size:18px; }
+.exercise-mastery { font-weight:700;margin-bottom:12px; }
