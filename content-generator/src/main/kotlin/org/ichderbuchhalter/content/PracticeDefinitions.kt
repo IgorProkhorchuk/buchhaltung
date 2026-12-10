@@ -3,6 +3,8 @@ package org.ichderbuchhalter.content
 import kotlinx.serialization.json.*
 import java.math.BigDecimal
 import java.security.MessageDigest
+import kotlin.io.path.exists
+import kotlin.io.path.readBytes
 import kotlin.io.path.readText
 
 internal class PracticeDefinitions(private val course: SiteCourse, private val reader: AuthoringReader) {
@@ -107,8 +109,11 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
     }
 }
 
-internal fun revision(lessons: List<SiteLesson>): String {
+internal fun revision(lessons: List<SiteLesson>, course: SiteCourse): String {
     val digest = MessageDigest.getInstance("SHA-256")
+    digest.update(course.plan.toByteArray(Charsets.UTF_8))
+    val accounts = course.path.parent.resolve("accounts.json")
+    if (accounts.exists()) digest.update(accounts.readBytes())
     lessons.sortedBy { it.language }.forEach { lesson ->
         listOf(lesson.theoryPath, lesson.practicePath).forEach { path ->
             digest.update(path.readText().toByteArray(Charsets.UTF_8))
