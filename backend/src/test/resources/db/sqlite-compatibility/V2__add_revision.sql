@@ -1,0 +1,1 @@
+ALTER TABLE storage_probe ADD COLUMN revision INTEGER NOT NULL DEFAULT 1;

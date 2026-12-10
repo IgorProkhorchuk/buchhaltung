@@ -22,6 +22,9 @@ dependencies {
     testImplementation(libs.rest.assured)
     testImplementation(libs.assertj.core)
     testImplementation(project(":content-generator"))
+    testImplementation("io.quarkus:quarkus-agroal")
+    testImplementation("io.quarkus:quarkus-flyway")
+    testRuntimeOnly(libs.sqlite.jdbc)
 }
 
 kotlin {
@@ -41,6 +44,7 @@ allOpen {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
 
 val generatedSite = layout.buildDirectory.dir("generated/learning-site")
