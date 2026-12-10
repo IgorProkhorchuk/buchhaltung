@@ -1,7 +1,6 @@
 package org.ichderbuchhalter.content
 
 import kotlinx.serialization.json.*
-import java.math.BigDecimal
 import java.security.MessageDigest
 import kotlin.io.path.exists
 import kotlin.io.path.readBytes
@@ -18,10 +17,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                 when (data.text("тип")) {
                     "проведення" -> {
                         data.text("умова")
-                        val reference = mapping(data["еталон"])
-                        val debit = rows(reference, "дебет")
-                        val credit = rows(reference, "кредит")
-                        require(debit.compareTo(credit) == 0) { "Суми еталона не збігаються: дебет $debit, кредит $credit" }
+                        specifications.from(data)
                     }
                     "тест" -> {
                         data.text("питання")
@@ -44,24 +40,6 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
             } catch (error: Exception) {
                 throw IllegalArgumentException("Вправа ${index + 1}: ${error.message}", error)
             }
-        }
-    }
-
-    private fun rows(reference: Map<String, Any?>, side: String): BigDecimal {
-        val codes = mutableSetOf<String>()
-        val rows = reference.items(side)
-        require(rows.isNotEmpty()) { "Еталон «$side» не має рядків" }
-        return rows.fold(BigDecimal.ZERO) { total, value ->
-            val row = mapping(value)
-            val code = row.text("рахунок")
-            require(code.matches(Regex("[0-9]+"))) { "Номер рахунку має бути цифровим рядком у лапках" }
-            require(codes.add(code)) { "Рахунок $code повторюється на стороні $side" }
-            accounts.requireCode(code)
-            val amount = row.text("сума")
-            require(amount.matches(Regex("[0-9]+\\.[0-9]{2}"))) { "Сума має бути рядком на кшталт \"600.00\"" }
-            val decimal = BigDecimal(amount)
-            require(decimal > BigDecimal.ZERO) { "Сума проведення має бути додатною" }
-            total + decimal
         }
     }
 
