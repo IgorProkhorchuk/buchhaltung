@@ -35,7 +35,7 @@ internal class BalanceChangeContentFixture(directory: Path) {
                   - decrease_both
                 еталон:
                   change_type: $type
-            """.trimIndent() + (delta?.let { "\n  delta: '$it'" } ?: "") +
+            """.trimIndent().let(::withVerifiedExerciseMetadata) + (delta?.let { "\n  delta: '$it'" } ?: "") +
                 "\n```\n\n```practice\nтип: проведення" + posting)
         }
     }

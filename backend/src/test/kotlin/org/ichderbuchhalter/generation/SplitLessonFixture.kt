@@ -42,7 +42,7 @@ internal class SplitLessonFixture(directory: Path) {
                 ---
                 ## Theory heading
                 THEORY-ONLY-$language
-            """.trimIndent())
+            """.trimIndent().let(::withVerifiedLessonMetadata))
             file("practice", language).writeText("""
                 ---
                 мова: $language
@@ -60,7 +60,7 @@ internal class SplitLessonFixture(directory: Path) {
                     - рахунок: "2020"
                       сума: "600.00"
                 ```
-            """.trimIndent())
+            """.trimIndent().let(::withVerifiedExerciseMetadata))
         }
     }
 

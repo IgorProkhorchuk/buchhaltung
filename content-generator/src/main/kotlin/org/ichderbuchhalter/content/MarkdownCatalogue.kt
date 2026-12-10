@@ -17,10 +17,10 @@ internal class MarkdownCatalogue(private val reader: AuthoringReader) {
         require(path.name == "contents.$language.md") { "Мова шапки не відповідає імені файла" }
         SiteCourse(track, language, doc.header.text("назва"), doc.header["опис"] as String? ?: "",
             doc.header["план_рахунків"] as String? ?: if (track == "de") "SKR03" else "UA291",
-            path, sections(doc, language))
+            path, sections(doc, language, courseLanguages.getValue(track)))
     }
 
-    private fun sections(doc: AuthoringDocument, language: String): List<SiteSection> {
+    private fun sections(doc: AuthoringDocument, language: String, languages: List<String>): List<SiteSection> {
         val sections = mutableListOf<SiteSection>()
         var title: String? = null
         var body = Document()
@@ -48,7 +48,8 @@ internal class MarkdownCatalogue(private val reader: AuthoringReader) {
                             body.appendChild(list)
                         } else {
                             require(lessonLinks.size == 1) { "Один пункт змісту має посилатися на один урок" }
-                            lessons += lessonReader.read(reader.resolve(doc.path, lessonLinks.single().destination), language)
+                            lessons += lessonReader.read(reader.resolve(doc.path, lessonLinks.single().destination),
+                                language, languages)
                         }
                     }
                 }

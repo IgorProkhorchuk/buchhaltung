@@ -39,7 +39,7 @@ internal class ChoiceContentFixture(private val directory: Path) {
                 ## Theory
 
                 Synthetic theory for the choice fixture.
-            """.trimIndent())
+            """.trimIndent().let(::withVerifiedLessonMetadata))
             lessons.resolve("practice.$language.md").writeText(practice(language, multiple))
         }
         val output = directory.resolve("site")
@@ -75,6 +75,6 @@ internal class ChoiceContentFixture(private val directory: Path) {
               - текст: ${labels[2]}
                 правильно: ${if (multiple) "так" else "ні"}
             ```
-        """.trimIndent()
+        """.trimIndent().let(::withVerifiedExerciseMetadata)
     }
 }

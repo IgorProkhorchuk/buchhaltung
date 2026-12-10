@@ -41,7 +41,7 @@ class ClassificationPracticeContractTest {
                   synthetic-a: assets
                   synthetic-b: assets
                 ```
-            """.trimIndent() + "\n\n```practice" + existing)
+            """.trimIndent().let(::withVerifiedExerciseMetadata) + "\n\n```practice" + existing)
         }
         fixture.generate()
 

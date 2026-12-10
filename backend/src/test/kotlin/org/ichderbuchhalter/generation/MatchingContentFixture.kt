@@ -33,7 +33,7 @@ internal class MatchingContentFixture(directory: Path) {
                   a: x
                   b: ${if (reuseRight) "x" else "y"}
                 ```
-            """.trimIndent())
+            """.trimIndent().let(::withVerifiedExerciseMetadata))
         }
     }
 
