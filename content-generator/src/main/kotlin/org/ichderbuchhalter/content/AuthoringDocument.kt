@@ -2,8 +2,10 @@ package org.ichderbuchhalter.content
 
 import org.commonmark.ext.gfm.tables.TablesExtension
 import org.commonmark.node.Node
+import org.commonmark.node.Link
 import org.commonmark.parser.Parser
 import org.commonmark.renderer.html.HtmlRenderer
+import org.commonmark.renderer.html.AttributeProvider
 import org.snakeyaml.engine.v2.api.Load
 import org.snakeyaml.engine.v2.api.LoadSettings
 import java.nio.file.Path
@@ -14,7 +16,16 @@ internal class AuthoringDocument(val path: Path, val header: Map<String, Any?>, 
 internal class AuthoringReader(private val root: Path) {
     private val extensions = listOf(TablesExtension.create())
     private val parser = Parser.builder().extensions(extensions).build()
-    private val html = HtmlRenderer.builder().extensions(extensions).escapeHtml(true).sanitizeUrls(true).build()
+    private val html = HtmlRenderer.builder().extensions(extensions).escapeHtml(true).sanitizeUrls(true)
+        .attributeProviderFactory {
+            AttributeProvider { node, _, attributes ->
+                if (node is Link && node.destination.startsWith("glossary:")) {
+                    val id = node.destination.removePrefix("glossary:")
+                    attributes["href"] = "#glossary-$id"
+                    attributes["data-glossary-term"] = id
+                }
+            }
+        }.build()
 
     fun read(path: Path): AuthoringDocument = located(path) {
         val lines = path.readText().lines()
@@ -22,7 +33,7 @@ internal class AuthoringReader(private val root: Path) {
         val end = (1 until lines.size).firstOrNull { lines[it] == "---" }
         require(end != null) { "Не закрито шапку уроку" }
         AuthoringDocument(path, yaml(lines.subList(1, end).joinToString("\n"), path),
-            parser.parse(lines.drop(end + 1).joinToString("\n")))
+            parse(lines.drop(end + 1).joinToString("\n")))
     }
 
     fun yaml(source: String, path: Path): Map<String, Any?> = located(path) {
@@ -38,7 +49,8 @@ internal class AuthoringReader(private val root: Path) {
     }
 
     fun render(node: Node): String = html.render(node)
-    fun render(source: String): String = render(parser.parse(source))
+    fun parse(source: String): Node = parser.parse(source)
+    fun render(source: String): String = render(parse(source))
 }
 
 internal fun <T> located(path: Path, action: () -> T): T = try {

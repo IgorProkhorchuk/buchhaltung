@@ -30,7 +30,7 @@ internal class SitePages(private val reader: AuthoringReader, private val templa
 
     fun lesson(
         course: SiteCourse, section: SiteSection, lesson: SiteLesson,
-        definitions: PracticeDefinitions, revision: String, preview: Boolean,
+        definitions: PracticeDefinitions, glossary: GlossaryCatalogue, revision: String, preview: Boolean,
     ): Map<String, String> {
         val practice = definitions.exercises(lesson, revision)
         val base = mapOf<String, Any?>(
@@ -38,6 +38,7 @@ internal class SitePages(private val reader: AuthoringReader, private val templa
             "courseTitle" to course.title, "moduleTitle" to section.title, "preview" to preview,
             "contentsUrl" to contentsUrl(course.track, course.language, preview),
             "courseLanguages" to lessonLinks(course, lesson, "theory", preview),
+            "glossary" to glossary.forLesson(lesson, preview)?.let { RawString(it.toString().replace("<", "\\u003c")) },
         )
         val pages = mutableMapOf<String, String>()
         pages[lessonUrl(course, lesson, "theory", preview)] = templates.render("theory", course.language, base + mapOf(

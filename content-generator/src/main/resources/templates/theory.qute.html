@@ -26,6 +26,7 @@
     </nav>
   </header>
   <main id="main" class="theory-main wrap" data-learning-page>
+    {#if page.glossary??}<script id="glossary-model" type="application/json">{page.glossary}</script>{/if}
     <a class="syllabus-back" href="{page.contentsUrl}">← {theory:back}</a>
     <div class="theory-context"><span>{page.courseTitle}</span><span aria-hidden="true">/</span><span>{page.moduleTitle}</span></div>
     {#if page.preview}<aside class="theory-draft"><strong>{theory:draft}</strong><p>{theory:draftNote}</p></aside>{/if}

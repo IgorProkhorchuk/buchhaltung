@@ -32,7 +32,11 @@ internal class LearningSiteGenerator(private val root: Path) {
             val revisions = lessons.mapValues { revision(it.value, translations.first()) }
             translations.forEach { course ->
                 val definitions = PracticeDefinitions(course, reader)
-                course.sections.flatMap { it.lessons }.forEach { definitions.validate(it) }
+                val glossary = GlossaryCatalogue(course, reader)
+                course.sections.flatMap { it.lessons }.forEach {
+                    definitions.validate(it)
+                    glossary.forLesson(it, preview = it.slug !in published)
+                }
                 course.sections.flatMap { it.lessons }.filter { it.slug in published }.forEach { lesson ->
                     definitions.exercises(lesson, revisions.getValue(lesson.slug)).forEach { (_, model) ->
                         archive.include(model)
@@ -42,7 +46,7 @@ internal class LearningSiteGenerator(private val root: Path) {
                     val visible = if (includeDrafts) lessons.keys else published
                     result[contentsUrl(track, course.language, includeDrafts)] = templates.contents(course, visible, includeDrafts)
                     course.sections.forEach { section -> section.lessons.filter { it.slug in visible }.forEach { lesson ->
-                        result.putAll(templates.lesson(course, section, lesson, definitions, revisions.getValue(lesson.slug), includeDrafts))
+                        result.putAll(templates.lesson(course, section, lesson, definitions, glossary, revisions.getValue(lesson.slug), includeDrafts))
                     } }
                 }
             }
