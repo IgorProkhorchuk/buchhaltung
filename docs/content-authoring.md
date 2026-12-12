@@ -174,6 +174,8 @@ supplier-payment/
 ./gradlew :backend:quarkusDev -Plearning.preview=true
 ```
 
+Для перегляду чернеток відкрийте [редакторський зміст DE українською](http://localhost:8080/preview/courses/de/uk/contents/). Адреса `http://localhost:8080`, яку Quarkus показує під час запуску, — лише базова адреса сервера: параметр `-Plearning.preview=true` додає окремий перегляд за шляхом `/preview/`, але не перемикає на нього головну сторінку. Звичайний зміст `/courses/de/uk/contents/` і далі показує лише опубліковані уроки. Для німецької мови відкрийте [редакторський зміст DE німецькою](http://localhost:8080/preview/courses/de/de/contents/).
+
 Пілот: [теорія](http://localhost:8080/preview/courses/de/uk/de-m3-l1/theory/) і [практика](http://localhost:8080/preview/courses/de/uk/de-m3-l1/practice/).
 
 Для автоматичної регенерації після змін відкрийте другий термінал:
