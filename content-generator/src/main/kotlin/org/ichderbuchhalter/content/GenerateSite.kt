@@ -79,6 +79,7 @@ internal class LearningSiteGenerator(private val root: Path) {
         "тест" -> ChoiceSpecificationData.reference(data)
         "проведення" -> listOf(data["еталон"], data.getOrDefault("альтернативні_еталони", emptyList<Any?>()),
             data.getOrDefault("дублікати", "reject"), data.getOrDefault("допуск", "0.00"))
+        "пов’язані проведення" -> listOf(data["chronology"], data["follow_through"], data["steps"])
         "зіставлення" -> listOf(data["еталон"], data["повторювати_праві"] in setOf(true, "так"),
             mapping(data["ліві"]).keys, mapping(data["праві"]).keys)
         else -> data["еталон"]
