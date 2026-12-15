@@ -23,7 +23,10 @@ internal data class EditorModel(
     val specification: PostingSpecification,
 ) {
     companion object {
-        fun from(data: dynamic): EditorModel {
+        fun from(
+            data: dynamic,
+            specification: PostingSpecification = PostingDefinition.from(data.exercise.specification),
+        ): EditorModel {
             val language = data.language as String
             val plan = data.plan_id as String
             val accounts = data.accounts.accounts
@@ -39,7 +42,7 @@ internal data class EditorModel(
                     "UA" -> "UAH"
                     else -> error("Unknown accounting track")
                 },
-                PostingDefinition.from(data.exercise.specification),
+                specification,
             )
         }
     }
