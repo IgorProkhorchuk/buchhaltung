@@ -8,21 +8,29 @@ internal class LinkedPostingSpecificationData(private val postings: PostingSpeci
         val chronology = data.text("chronology")
         require(chronology in setOf("fixed", "unordered")) { "chronology: потрібне fixed або unordered" }
         val followThrough = data.text("follow_through")
-        require(followThrough == "none") { "follow_through: наразі підтримується лише none" }
+        require(followThrough in setOf("none", "submitted_dependencies")) {
+            "follow_through: потрібне none або submitted_dependencies"
+        }
         val steps = data.items("steps")
         require(steps.size >= 2) { "steps: потрібні щонайменше два кроки" }
         val ids = mutableSetOf<String>()
+        val previousPostings = linkedMapOf<String, JsonObject>()
         val specifications = steps.mapIndexed { index, value ->
             val step = mapping(value)
             val id = step.text("id")
             require(ids.add(id)) { "steps: повторний id «$id»" }
             try {
-                require("dependencies" !in step) { "dependencies: числові залежності ще не підтримуються" }
                 require(step["posting"] is Map<*, *>) { "posting: потрібен опис проведення" }
-                buildJsonObject {
+                val posting = postings.from(mapping(step["posting"]))
+                val specification = buildJsonObject {
                     put("id", id)
-                    put("posting", postings.from(mapping(step["posting"])))
+                    put("posting", posting)
+                    if ("dependencies" in step) {
+                        put("dependencies", LinkedPostingDependenciesData(previousPostings).from(step, posting))
+                    }
                 }
+                previousPostings[id] = posting
+                specification
             } catch (error: Exception) {
                 throw IllegalArgumentException("steps[${index + 1}] «$id»: ${error.message}", error)
             }
