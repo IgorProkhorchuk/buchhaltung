@@ -1,9 +1,10 @@
 package org.ichderbuchhalter.core.linkedposting
 
+import com.ionspin.kotlin.bignum.decimal.BigDecimal
 import org.ichderbuchhalter.core.posting.MaximumAssignment
 import org.ichderbuchhalter.core.posting.PostingChecker
 
-/** Scores independent document steps without moving rows between answer blocks. */
+/** Scores document steps and their submitted dependencies without moving rows between blocks. */
 object LinkedPostingChecker {
     fun check(
         specification: LinkedPostingSpecification,
@@ -11,20 +12,16 @@ object LinkedPostingChecker {
     ): LinkedPostingResult {
         // A repeated block ID is an error, never a second opportunity to earn points.
         val blocks = answer.distinctBy { it.id }
-        val indices = when (specification.chronology) {
-            StepChronology.FIXED -> specification.steps.map { step ->
-                blocks.indexOfFirst { it.id == step.id }.takeIf { it >= 0 }
-            }
-            StepChronology.UNORDERED -> unorderedAssignment(specification, blocks)
-        }
-        val results = specification.steps.mapIndexed { index, step ->
-            val block = indices[index]?.let { blocks[it] }
-            LinkedPostingStepResult(step.id, block?.id, PostingChecker.check(step.posting, block?.rows.orEmpty()))
-        }
+        val followThrough = specification.followThrough == LinkedPostingFollowThrough.SUBMITTED_DEPENDENCIES
+        val checked = if (specification.chronology == StepChronology.UNORDERED &&
+            followThrough && specification.steps.any { it.dependencies.isNotEmpty() }) {
+            DependentStepAssignment(specification.steps, blocks).solve()
+        } else checkAssignedSteps(specification, blocks, followThrough)
+        val results = checked.map { it.result }
         val feedback = buildSet {
             if (blocks.size != answer.size) add("duplicate_step")
-            if (indices.any { it == null }) add("missing_step")
-            if (indices.filterNotNull().size < blocks.size) add("extra_step")
+            if (results.any { it.answerStepId == null }) add("missing_step")
+            if (results.count { it.answerStepId != null } < blocks.size) add("extra_step")
         }
         return LinkedPostingResult(
             stepResults = results,
@@ -33,6 +30,26 @@ object LinkedPostingChecker {
             isCorrect = feedback.isEmpty() && results.all { it.posting.isCorrect },
             feedbackCodes = feedback,
         )
+    }
+
+    private fun checkAssignedSteps(
+        specification: LinkedPostingSpecification,
+        blocks: List<LinkedPostingAnswerStep>,
+        followThrough: Boolean,
+    ): List<CheckedLinkedStep> {
+        val indices = when (specification.chronology) {
+            StepChronology.FIXED -> specification.steps.map { step ->
+                blocks.indexOfFirst { it.id == step.id }.takeIf { it >= 0 }
+            }
+            StepChronology.UNORDERED -> unorderedAssignment(specification, blocks)
+        }
+        val amounts = mutableMapOf<String, List<BigDecimal?>>()
+        return specification.steps.mapIndexed { index, step ->
+            val block = indices[index]?.let { blocks[it] }
+            LinkedPostingStepChecker.check(step, block, amounts, followThrough).also {
+                amounts[step.id] = it.matchedAmounts
+            }
+        }
     }
 
     private fun unorderedAssignment(
