@@ -48,6 +48,20 @@ internal class AccountCatalogue(private val course: SiteCourse) {
 
     fun accountId(code: String): String = codes.getValue(code)
 
+    fun requireId(id: String) {
+        require(data?.getValue("accounts")?.jsonArray?.any { it.jsonObject.getValue("id").jsonPrimitive.content == id } == true) {
+            "Невідомий рахунок $id"
+        }
+    }
+
+    fun normalSide(id: String): String {
+        val account = checkNotNull(data).getValue("accounts").jsonArray
+            .single { it.jsonObject.getValue("id").jsonPrimitive.content == id }.jsonObject
+        val side = account.getValue("normal_side").jsonPrimitive.content
+        require(side in setOf("debit", "credit")) { "Рахунок $id: некоректна normal_side" }
+        return side
+    }
+
     fun requirePublished() {
         require(data?.getValue("review_status")?.jsonPrimitive?.content == "verified") {
             "$path: публічна практика потребує перевіреного довідника"

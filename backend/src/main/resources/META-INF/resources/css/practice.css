@@ -33,6 +33,8 @@
 .posting-score { font-weight:700; }
 .posting-result ul { margin:8px 0 0;padding-left:22px; }
 .posting-row input[aria-invalid="true"] { border:2px solid #a13226; }
+.linked-posting-step { min-width:0;margin:0 0 24px;padding:16px;border:1px solid var(--line); }
+.linked-posting-step>legend { padding:0 8px;font-size:18px;font-weight:700; }
 
 .account-directory {
   width:min(640px,calc(100vw - 32px));
@@ -62,6 +64,7 @@
   .posting-row { grid-template-columns:minmax(0,1fr) 30px;gap:6px;margin-bottom:16px; }
   .posting-row input { padding:9px 6px;font-size:12px; }
   .posting-add { padding:10px 6px;width:100%; }
+  .linked-posting-step { padding:12px 6px; }
   .account-directory { padding:18px; }
 }
 
@@ -94,3 +97,15 @@
 .exercise-solution { padding:16px;border:1px solid var(--line);margin-top:8px; }
 .exercise-solution h3 { margin-bottom:8px;font-size:18px; }
 .exercise-mastery { font-weight:700;margin-bottom:12px; }
+
+.glossary-card { width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;line-height:1.7;overflow-wrap:anywhere; }
+.glossary-card::backdrop { background:rgba(20,40,34,.45); }
+.glossary-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px; }
+.glossary-heading h2 { font-size:22px;line-height:1.3; }
+.glossary-close { padding:8px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;flex-shrink:0; }
+.glossary-close:focus-visible { outline:2px solid var(--ink);outline-offset:3px; }
+.glossary-system { color:var(--muted);font-size:13px;margin-bottom:12px; }
+.glossary-card h3 { font-size:16px;margin-top:16px; }
+.glossary-warning { padding:16px;margin-top:20px;background:#f1e8d5; }
+.glossary-warning h3 { margin-top:0; }
+[data-glossary-term] { text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px; }

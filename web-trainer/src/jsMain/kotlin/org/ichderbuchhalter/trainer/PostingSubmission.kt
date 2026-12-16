@@ -8,18 +8,28 @@ import org.ichderbuchhalter.core.posting.PostingRow as CorePostingRow
 import org.ichderbuchhalter.core.posting.PostingSide
 
 internal data class CheckedPosting(val result: PostingResult, val invalidRows: List<PostingRow>)
+internal data class PostingInput(
+    val rows: List<CorePostingRow>,
+    val invalidRows: List<PostingRow>,
+    val feedbackCodes: Set<String>,
+)
 
 /** Adapts the raw draft to the core without changing the learner's input. */
 internal class PostingSubmission(private val model: EditorModel) {
     private val accountIds = model.accounts.mapNotNull { account -> account.code?.let { it to account.id } }.toMap()
 
     fun check(draft: PostingDraft): CheckedPosting {
+        val input = prepare(draft)
+        val result = PostingChecker.check(model.specification, input.rows)
+        return CheckedPosting(result.copy(feedbackCodes = result.feedbackCodes + input.feedbackCodes), input.invalidRows)
+    }
+
+    fun prepare(draft: PostingDraft): PostingInput {
         val invalidRows = mutableListOf<PostingRow>()
         val codes = mutableSetOf<String>()
         val rows = draft.debit.map { row(it, PostingSide.DEBIT, invalidRows, codes) } +
             draft.credit.map { row(it, PostingSide.CREDIT, invalidRows, codes) }
-        val result = PostingChecker.check(model.specification, rows)
-        return CheckedPosting(result.copy(feedbackCodes = result.feedbackCodes + codes), invalidRows)
+        return PostingInput(rows, invalidRows, codes)
     }
 
     private fun row(

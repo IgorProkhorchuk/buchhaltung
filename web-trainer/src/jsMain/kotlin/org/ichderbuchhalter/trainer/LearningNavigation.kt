@@ -2,6 +2,7 @@ package org.ichderbuchhalter.trainer
 
 internal class LearningNavigation {
     private val session = LearningSession()
+    private val glossary = GlossaryCards()
     private val window: dynamic = js("window")
     private var currentUrl = window.location.href as String
     private var pending: dynamic = null
@@ -18,6 +19,7 @@ internal class LearningNavigation {
     }
 
     private fun mount() {
+        glossary.mount()
         val data = document.getElementById("practice-models")
         if (data != null) {
             val models = JSON.parse<dynamic>(data.textContent as String)
@@ -32,6 +34,12 @@ internal class LearningNavigation {
     private fun click(event: dynamic) {
         if (event.defaultPrevented == true || event.button != 0 || event.ctrlKey == true ||
             event.metaKey == true || event.shiftKey == true || event.altKey == true) return
+        val term = event.target.closest("a[data-glossary-term]")
+        if (term != null) {
+            event.preventDefault()
+            glossary.open(term.dataset.glossaryTerm as String, term)
+            return
+        }
         val link = event.target.closest("a[data-learning-link]") ?: return
         if (link.origin != window.location.origin || link.target == "_blank") return
         event.preventDefault()

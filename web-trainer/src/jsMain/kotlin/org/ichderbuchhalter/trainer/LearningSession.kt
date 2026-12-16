@@ -6,6 +6,7 @@ internal interface ExerciseEditor {
 
 internal class LearningSession {
     private val drafts = mutableMapOf<DraftKey, PostingDraft>()
+    private val linkedPostings = mutableMapOf<DraftKey, LinkedPostingDraft>()
     private val choices = mutableMapOf<DraftKey, MutableSet<String>>()
     private val classifications = mutableMapOf<DraftKey, MutableMap<String, String>>()
     private val balanceChanges = mutableMapOf<DraftKey, BalanceChangeDraft>()
@@ -46,6 +47,10 @@ internal class LearningSession {
             3 -> {
                 val model = EditorModel.from(data)
                 PostingEditor(editorRoot, model, drafts.getOrPut(model.key) { PostingDraft() }, help)
+            }
+            4 -> {
+                val model = LinkedPostingModel.from(data)
+                LinkedPostingEditor(editorRoot, model, linkedPostings.getOrPut(model.key) { LinkedPostingDraft() }, help)
             }
             else -> error("Unsupported exercise type")
         }

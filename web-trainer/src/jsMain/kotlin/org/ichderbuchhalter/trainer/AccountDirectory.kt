@@ -8,6 +8,7 @@ internal class AccountDirectory(
     private val copy = trainerText(model.language)
     private val dialog = element("dialog", css = "account-directory")
     private val list = element("div", css = "account-directory-list")
+    private var closed = false
 
     init {
         dialog.setAttribute("aria-label", copy.directory)
@@ -20,7 +21,7 @@ internal class AccountDirectory(
         search.placeholder = copy.search
         dialog.appendChild(search)
         dialog.appendChild(list)
-        dialog.addEventListener("close", { _: dynamic -> dialog.remove(); returnFocus() })
+        dialog.addEventListener("close", { _: dynamic -> finish() })
         document.body.appendChild(dialog)
         render("")
         dialog.showModal()
@@ -50,6 +51,13 @@ internal class AccountDirectory(
 
     fun close() {
         dialog.close()
+        finish()
+    }
+
+    private fun finish() {
+        if (closed) return
+        closed = true
         dialog.remove()
+        returnFocus()
     }
 }

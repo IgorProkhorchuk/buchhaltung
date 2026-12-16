@@ -5,7 +5,7 @@ import java.nio.file.Path
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import kotlin.io.path.*
 
-internal fun writeGeneratedSite(output: Path, pages: Map<String, String>) {
+internal fun writeGeneratedSite(output: Path, pages: Map<String, String>, revisions: Map<String, String>) {
     output.parent.createDirectories()
     val staging = Files.createTempDirectory(output.parent, "learning-site-")
     val previous = output.resolveSibling("${output.name}.previous")
@@ -14,6 +14,11 @@ internal fun writeGeneratedSite(output: Path, pages: Map<String, String>) {
             val path = staging.resolve(url.trimStart('/') + "index.html")
             path.parent.createDirectories()
             path.writeText(html)
+        }
+        revisions.forEach { (relative, json) ->
+            val path = staging.resolve(relative)
+            path.parent.createDirectories()
+            path.writeText(json)
         }
         check(!previous.exists()) { "Попередня заміна $output не завершена: $previous" }
         if (output.exists()) Files.move(output, previous, ATOMIC_MOVE)

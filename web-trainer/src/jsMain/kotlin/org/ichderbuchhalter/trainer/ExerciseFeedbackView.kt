@@ -1,34 +1,20 @@
 package org.ichderbuchhalter.trainer
 
+/** Binds the overall result to the exercise's shared help and mastery state. */
 internal class ExerciseFeedbackView(
-    private val points: String, private val correct: String, private val help: ExerciseHelpView,
+    points: String, correct: String, private val help: ExerciseHelpView,
     language: String,
 ) {
-    val root: dynamic = element("div", css = "posting-result")
-    private val incorrect = exerciseIncorrectText(language)
-
-    init {
-        root.setAttribute("role", "status")
-        root.setAttribute("aria-live", "polite")
-        root.setAttribute("aria-atomic", "true")
-    }
+    private val result = ExerciseResultView(points, correct, language)
+    val root: dynamic get() = result.root
 
     fun clear() {
-        root.replaceChildren()
+        result.clear()
         help.edited()
     }
 
     fun show(earned: Int, maximum: Int, isCorrect: Boolean, feedback: List<String>) {
-        clear()
+        result.show(earned, maximum, isCorrect, feedback)
         help.checked(isCorrect)
-        root.appendChild(element("p", "${points}: $earned / $maximum", "posting-score"))
-        if (isCorrect) {
-            root.appendChild(element("p", correct))
-        } else {
-            root.appendChild(element("p", incorrect))
-            val messages = element("ul")
-            feedback.forEach { messages.appendChild(element("li", it)) }
-            root.appendChild(messages)
-        }
     }
 }

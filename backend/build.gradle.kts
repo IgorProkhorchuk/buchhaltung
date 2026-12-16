@@ -49,6 +49,7 @@ tasks.withType<Test>().configureEach {
 
 val generatedSite = layout.buildDirectory.dir("generated/learning-site")
 val generatedTestSite = layout.buildDirectory.dir("generated/test-learning-site")
+val testLearningContent = layout.buildDirectory.dir("generated/test-learning-content")
 val preview = providers.gradleProperty("learning.preview").orElse("false")
 
 val generateLearningSite = tasks.register<JavaExec>("generateLearningSite") {
@@ -63,13 +64,19 @@ val generateLearningSite = tasks.register<JavaExec>("generateLearningSite") {
     args(rootProject.file("content").absolutePath, generatedSite.get().asFile.absolutePath, preview.get())
 }
 
+val prepareTestLearningContent = tasks.register<Sync>("prepareTestLearningContent") {
+    from(layout.projectDirectory.dir("src/test/fixtures/learning-site"))
+    into(testLearningContent)
+}
+
 val generateTestLearningSite = tasks.register<JavaExec>("generateTestLearningSite") {
+    dependsOn(prepareTestLearningContent)
     classpath = contentGenerator
     mainClass.set("org.ichderbuchhalter.content.GenerateSiteKt")
     javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) })
-    inputs.dir(layout.projectDirectory.dir("src/test/fixtures/learning-site"))
+    inputs.dir(testLearningContent)
     outputs.dir(generatedTestSite)
-    args(file("src/test/fixtures/learning-site").absolutePath, generatedTestSite.get().asFile.absolutePath, "false")
+    args(testLearningContent.get().asFile.absolutePath, generatedTestSite.get().asFile.absolutePath, "false")
 }
 
 tasks.processResources {
@@ -86,11 +93,15 @@ tasks.processResources {
     doFirst {
         delete(destinationDir.resolve("META-INF/resources/courses"))
         delete(destinationDir.resolve("META-INF/resources/preview"))
+        delete(destinationDir.resolve("META-INF/resources/exercise-revisions"))
     }
 }
 
 tasks.processTestResources {
     dependsOn(generateTestLearningSite)
     from(generatedTestSite) { into("META-INF/resources") }
-    doFirst { delete(destinationDir.resolve("META-INF/resources/courses")) }
+    doFirst {
+        delete(destinationDir.resolve("META-INF/resources/courses"))
+        delete(destinationDir.resolve("META-INF/resources/exercise-revisions"))
+    }
 }
