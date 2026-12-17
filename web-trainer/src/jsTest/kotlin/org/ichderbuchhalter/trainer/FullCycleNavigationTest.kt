@@ -4,7 +4,7 @@ import kotlin.js.Promise
 import kotlin.test.*
 
 class FullCycleNavigationTest {
-    private var browser: FullCycleNavigationBrowser? = null
+    private var browser: ExerciseNavigationBrowser? = null
 
     @AfterTest
     fun cleanup() {
@@ -75,8 +75,10 @@ class FullCycleNavigationTest {
         assertEquals("9999", editor.posting(2, false, "account", 1).value)
     }
 
-    private fun page(): FullCycleNavigationBrowser {
-        val page = FullCycleNavigationBrowser()
+    private fun ExerciseNavigationBrowser.editor() = FullCycleControls(editorRoot(), language())
+
+    private fun page(): ExerciseNavigationBrowser {
+        val page = ExerciseNavigationBrowser { fullCycleFixture(it) }
         browser = page
         page.start()
         return page

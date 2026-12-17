@@ -4,7 +4,7 @@ import kotlin.js.Promise
 import kotlin.test.assertNotNull
 
 /** Serves the generated-page DOM contract at the fetch boundary; navigation/session/history remain real. */
-internal class FullCycleNavigationBrowser {
+internal class ExerciseNavigationBrowser(private val model: (String) -> dynamic) {
     private val document: dynamic = js("document")
     private val window: dynamic = js("window")
     private val originalBody: dynamic = document.createDocumentFragment()
@@ -39,14 +39,16 @@ internal class FullCycleNavigationBrowser {
         recordListeners(document) { recordListeners(window) { main() } }
     }
 
-    fun editor(): FullCycleControls {
-        val root = document.getElementById("cycle-navigation-editor")
+    fun editorRoot(): dynamic {
+        val root = document.getElementById("exercise-navigation-editor")
         assertNotNull(root, "The practice page must contain its exercise editor")
-        return FullCycleControls(root, document.documentElement.lang as String)
+        return root
     }
 
+    fun language(): String = document.documentElement.lang as String
+
     fun go(marker: String): Promise<Unit> = awaitPage(marker) {
-        val link = document.querySelector("a[data-cycle-target='$marker']")
+        val link = document.querySelector("a[data-test-target='$marker']")
         assertNotNull(link, "The generated page must link to $marker")
         link.click()
     }
@@ -79,7 +81,7 @@ internal class FullCycleNavigationBrowser {
             window.clearTimeout(timeout)
         }
         val callback: dynamic = { _: dynamic, _: dynamic ->
-            if (document.querySelector("[data-cycle-page='$marker']") != null) {
+            if (document.querySelector("[data-test-page='$marker']") != null) {
                 stop()
                 resolve(Unit)
             }
@@ -108,18 +110,18 @@ internal class FullCycleNavigationBrowser {
         (attribute.name as String) to (attribute.value as String)
     }
 
-    private fun url(marker: String) = "/__full_cycle_tests__/$marker"
+    private fun url(marker: String) = "/__exercise_navigation_tests__/$marker"
 
     private fun html(marker: String): String {
         require(marker in setOf("practice-uk", "practice-de", "theory")) { "Unexpected page request: $marker" }
         val language = if (marker == "practice-de") "de" else "uk"
         val content = if (marker == "theory") "<p>THEORY</p>" else
-            "<div id='cycle-navigation-editor' data-exercise-editor></div>" +
-                "<script type='application/json' id='practice-models'>[${JSON.stringify(fullCycleFixture(language))}]</script>"
+            "<div id='exercise-navigation-editor' data-exercise-editor></div>" +
+                "<script type='application/json' id='practice-models'>[${JSON.stringify(model(language))}]</script>"
         val links = listOf("practice-uk", "practice-de", "theory").joinToString("") {
-            "<a href='${url(it)}' data-learning-link data-cycle-target='$it'>$it</a>"
+            "<a href='${url(it)}' data-learning-link data-test-target='$it'>$it</a>"
         }
-        val body = "<main id='main' data-learning-page data-cycle-page='$marker'>$links$content</main>"
+        val body = "<main id='main' data-learning-page data-test-page='$marker'>$links$content</main>"
         return "<html lang='$language'><head><title>$marker</title></head><body data-track='de'>$body</body></html>"
     }
 }

@@ -8,6 +8,8 @@ internal class LearningSession {
     private val drafts = mutableMapOf<DraftKey, PostingDraft>()
     private val linkedPostings = mutableMapOf<DraftKey, LinkedPostingDraft>()
     private val fullCycles = mutableMapOf<DraftKey, FullCycleDraft>()
+    private val calculations = mutableMapOf<DraftKey, CalculationDraft>()
+    private val documents = mutableMapOf<DraftKey, DocumentDraft>()
     private val choices = mutableMapOf<DraftKey, MutableSet<String>>()
     private val classifications = mutableMapOf<DraftKey, MutableMap<String, String>>()
     private val balanceChanges = mutableMapOf<DraftKey, BalanceChangeDraft>()
@@ -56,6 +58,14 @@ internal class LearningSession {
             5 -> {
                 val model = FullCycleModel.from(data)
                 FullCycleEditor(editorRoot, model, fullCycles.getOrPut(model.base.key) { FullCycleDraft() }, help)
+            }
+            6 -> {
+                val model = CalculationModel.from(data)
+                CalculationEditor(editorRoot, model, calculations.getOrPut(model.key) { CalculationDraft() }, help)
+            }
+            7 -> {
+                val model = DocumentModel.from(data)
+                DocumentEditor(editorRoot, model, documents.getOrPut(model.posting.key) { DocumentDraft() }, help)
             }
             else -> error("Unsupported exercise type")
         }

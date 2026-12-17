@@ -47,7 +47,7 @@ internal class SitePages(private val reader: AuthoringReader, private val templa
         ))
         if (practice.isNotEmpty()) {
             if (!preview && lesson.exercises.any {
-                it["тип"] in setOf("проведення", "пов’язані проведення", "повний цикл", "класифікація") ||
+                it["тип"] in setOf("проведення", "пов’язані проведення", "повний цикл", "класифікація", "аналіз документа") ||
                     (it["тип"] == "розрахунок" && "posting" in it)
             }) {
                 definitions.requirePublishedAccounts()

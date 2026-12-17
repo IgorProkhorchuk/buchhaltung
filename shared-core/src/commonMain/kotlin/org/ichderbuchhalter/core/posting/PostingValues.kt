@@ -7,7 +7,10 @@ internal data class PostingValues(val accountId: String?, val side: PostingSide,
     val complete: Boolean get() = accountId != null && amount != null
 
     companion object {
+        private val decimalAmount = Regex("-?[0-9]+(?:\\.[0-9]+)?")
+
         fun from(row: PostingRow): PostingValues =
-            PostingValues(row.accountId, row.side, row.amount?.let(BigDecimal::parseString))
+            PostingValues(row.accountId, row.side,
+                row.amount?.takeIf { decimalAmount.matches(it) }?.let(BigDecimal::parseString))
     }
 }
