@@ -5,8 +5,10 @@ import com.ionspin.kotlin.bignum.decimal.BigDecimal
 internal data class PreparedPosting(val rows: List<PostingValues>, val feedbackCodes: Set<String>) {
     companion object {
         fun from(answer: List<PostingRow>, policy: DuplicatePolicy): PreparedPosting {
-            val rows = answer.map(PostingValues::from).filterNot { it.empty }
+            val values = answer.map(PostingValues::from)
+            val rows = values.filterNot { it.empty }
             val codes = mutableSetOf<String>()
+            if (answer.indices.any { answer[it].amount != null && values[it].amount == null }) codes += "invalid_amount"
             if (rows.any { !it.complete }) codes += "incomplete"
             if (rows.all { it.amount != null } && !balanced(rows)) codes += "unbalanced"
             val prepared = when (policy) {
