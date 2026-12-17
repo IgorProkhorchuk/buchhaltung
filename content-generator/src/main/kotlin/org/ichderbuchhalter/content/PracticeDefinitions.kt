@@ -12,6 +12,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
     private val linkedPostings = LinkedPostingSpecificationData(specifications)
     private val fullCycles = FullCycleSpecificationData(accounts, specifications)
     private val calculations = CalculationSpecificationData(accounts, specifications)
+    private val documents = DocumentSpecificationData(accounts, specifications)
 
     fun validate(lesson: SiteLesson) = located(lesson.practicePath) {
         lesson.exercises.forEachIndexed { index, data ->
@@ -29,6 +30,10 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                     "повний цикл" -> {
                         data.text("умова")
                         fullCycles.from(data, course.language)
+                    }
+                    "аналіз документа" -> {
+                        data.text("умова")
+                        documents.from(data, course.language)
                     }
                     "розрахунок" -> {
                         data.text("умова")
@@ -66,6 +71,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                 "пов’язані проведення" -> linkedPostings.from(data)
                 "повний цикл" -> fullCycles.from(data, course.language)
                 "розрахунок" -> calculations.from(data, course.language)
+                "аналіз документа" -> documents.from(data, course.language)
                 "тест" -> ChoiceSpecificationData.from(data, course.language)
                 "класифікація" -> ClassificationSpecificationData.from(data, accounts.data, course.language)
                 "зміна балансу" -> BalanceChangeSpecificationData.from(data)
@@ -73,7 +79,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                 else -> return@mapIndexedNotNull null
             }
             val posting = type == "проведення"
-            val usesAccounts = posting || type in setOf("пов’язані проведення", "повний цикл") ||
+            val usesAccounts = posting || type in setOf("пов’язані проведення", "повний цикл", "аналіз документа") ||
                 (type == "розрахунок" && "posting" in data)
             val prompt = data.text(if (type == "тест") "питання" else "умова")
             val exercise = buildJsonObject {
@@ -85,6 +91,7 @@ internal class PracticeDefinitions(private val course: SiteCourse, private val r
                     "пов’язані проведення" -> 4
                     "повний цикл" -> 5
                     "розрахунок" -> 6
+                    "аналіз документа" -> 7
                     "зміна балансу" -> 2
                     else -> 1
                 })

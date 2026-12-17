@@ -82,6 +82,7 @@ internal class LearningSiteGenerator(private val root: Path) {
         "пов’язані проведення" -> listOf(data["chronology"], data["follow_through"], data["steps"])
         "повний цикл" -> FullCycleSpecificationData.reference(data)
         "розрахунок" -> CalculationSpecificationData.reference(data)
+        "аналіз документа" -> DocumentSpecificationData.reference(data)
         "зіставлення" -> listOf(data["еталон"], data["повторювати_праві"] in setOf(true, "так"),
             mapping(data["ліві"]).keys, mapping(data["праві"]).keys)
         else -> data["еталон"]
