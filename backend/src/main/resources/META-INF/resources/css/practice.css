@@ -48,6 +48,17 @@
 .cycle-turnovers { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink);margin-bottom:12px; }
 .cycle-turnovers>.cycle-field { padding:10px 6px;margin:0;min-width:0; }
 .cycle-turnovers>.cycle-field+.cycle-field { border-left:1px solid var(--ink); }
+.calculation-values { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-bottom:24px; }
+.calculation-field { min-width:0;font-size:14px;overflow-wrap:anywhere; }
+.calculation-field label { display:grid;gap:8px; }
+.calculation-field input { width:100%;min-width:0;padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit; }
+.calculation-field input:focus-visible { outline:2px solid var(--ink);outline-offset:2px; }
+.calculation-field input[aria-invalid="true"] { border:2px solid #a13226; }
+.calculation-hint { color:var(--muted);font-size:12px;line-height:1.6;margin:8px 0; }
+.calculation-feedback { font-size:13px;line-height:1.7;margin:8px 0 0; }
+.calculation-feedback:empty { display:none; }
+.calculation-posting { min-width:0;border:1px solid var(--line);padding:12px;margin:0 0 24px; }
+.calculation-posting>legend { padding:0 6px;font-size:16px;font-weight:700; }
 
 .account-directory {
   width:min(640px,calc(100vw - 32px));
