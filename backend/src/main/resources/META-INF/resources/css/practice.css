@@ -60,6 +60,24 @@
 .calculation-posting { min-width:0;border:1px solid var(--line);padding:12px;margin:0 0 24px; }
 .calculation-posting>legend { padding:0 6px;font-size:16px;font-weight:700; }
 
+.training-document { min-width:0;margin-bottom:28px;padding:20px;border:2px solid var(--ink);background:var(--paper);overflow-wrap:anywhere; }
+.training-document-notice { margin:0 0 16px;font-size:16px;line-height:1.6;border-bottom:1px solid var(--line);padding-bottom:12px; }
+.training-document-fields { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0; }
+.training-document-bank_statement .training-document-fields { grid-template-columns:1fr; }
+.training-document-cash_receipt,.training-document-cash_payment { border-style:dashed; }
+.training-document-field { min-width:0;padding:12px;border:1px solid var(--line); }
+.training-document-field dt { font-size:12px;color:var(--muted);margin-bottom:6px; }
+.training-document-field dd { margin:0;font-size:14px;line-height:1.7;white-space:pre-wrap; }
+.document-field-error { border:2px solid #a13226; }
+.document-question { min-width:0;margin:0 0 24px;padding:16px;border:1px solid var(--line); }
+.document-question>legend { padding:0 6px;font-size:16px;font-weight:700;overflow-wrap:anywhere; }
+.document-question[aria-invalid="true"] { border:2px solid #a13226; }
+.document-selection-hint { font-size:13px;color:var(--muted);line-height:1.6;margin:0; }
+.document-question-feedback { font-size:13px;line-height:1.7;overflow-wrap:anywhere; }
+.document-question-feedback:empty { display:none; }
+.document-posting { min-width:0;margin:0 0 24px;padding:12px;border:1px solid var(--line); }
+.document-posting>legend { padding:0 6px;font-size:16px;font-weight:700; }
+
 .account-directory {
   width:min(640px,calc(100vw - 32px));
   max-height:80dvh;
