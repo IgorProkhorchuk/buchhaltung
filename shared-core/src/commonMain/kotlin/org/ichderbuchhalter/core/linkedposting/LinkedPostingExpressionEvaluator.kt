@@ -1,8 +1,7 @@
 package org.ichderbuchhalter.core.linkedposting
 
 import com.ionspin.kotlin.bignum.decimal.BigDecimal
-import com.ionspin.kotlin.bignum.decimal.RoundingMode
-import com.ionspin.kotlin.bignum.integer.BigInteger
+import org.ichderbuchhalter.core.arithmetic.DecimalArithmetic
 
 internal sealed interface LinkedExpressionValue {
     data class Amount(val value: BigDecimal) : LinkedExpressionValue
@@ -24,12 +23,11 @@ internal class LinkedPostingExpressionEvaluator(private val amounts: Map<String,
         }
         is LinkedPostingExpression.Divide -> binary(expression.dividend, expression.divisor) { left, right ->
             if (right.isZero()) LinkedExpressionValue.Failure("dependency_division_by_zero")
-            else LinkedExpressionValue.Amount(divide(left, right, expression.scale))
+            else LinkedExpressionValue.Amount(DecimalArithmetic.divide(left, right, expression.scale))
         }
         is LinkedPostingExpression.Round -> when (val input = evaluate(expression.value)) {
             is LinkedExpressionValue.Failure -> input
-            is LinkedExpressionValue.Amount -> LinkedExpressionValue.Amount(input.value
-                .roundToDigitPositionAfterDecimalPoint(expression.scale.toLong(), RoundingMode.ROUND_HALF_AWAY_FROM_ZERO))
+            is LinkedExpressionValue.Amount -> LinkedExpressionValue.Amount(DecimalArithmetic.round(input.value, expression.scale))
         }
     }
 
@@ -43,17 +41,5 @@ internal class LinkedPostingExpressionEvaluator(private val amounts: Map<String,
         val second = evaluate(right)
         if (second is LinkedExpressionValue.Failure) return second
         return operation((first as LinkedExpressionValue.Amount).value, (second as LinkedExpressionValue.Amount).value)
-    }
-
-    private fun divide(left: BigDecimal, right: BigDecimal, scale: Int): BigDecimal {
-        // Divide integer significands at the requested decimal scale, with one exact HALF_UP rounding.
-        // DecimalMode's significant-digit precision is not a count of fractional digits.
-        val power = left.exponent - left.precision - right.exponent + right.precision + scale
-        val numerator = left.significand.abs() * BigInteger.TEN.pow(maxOf(power, 0))
-        val denominator = right.significand.abs() * BigInteger.TEN.pow(maxOf(-power, 0))
-        val (quotient, remainder) = numerator.divideAndRemainder(denominator)
-        val magnitude = if (remainder * BigInteger.TWO >= denominator) quotient + BigInteger.ONE else quotient
-        val signed = if ((left < BigDecimal.ZERO) != (right < BigDecimal.ZERO)) -magnitude else magnitude
-        return BigDecimal.fromBigInteger(signed).moveDecimalPoint(-scale)
     }
 }
