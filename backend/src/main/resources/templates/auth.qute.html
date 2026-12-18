@@ -75,7 +75,11 @@
       <p>{email}</p>
       <form method="post" action="/auth/logout" data-logout data-language="{copy.language}">
         <button type="submit">{copy.logout}</button>
-        <p role="alert" data-error hidden>{copy.unavailable}</p>
+        <p role="alert" data-error hidden>{copy.logoutError}</p>
+      </form>
+      <form method="post" action="/auth/logout-all" data-logout data-language="{copy.language}">
+        <button type="submit">{copy.logoutAll}</button>
+        <p role="alert" data-error hidden>{copy.logoutError}</p>
       </form>
     {#else}
       <h1>{title}</h1>

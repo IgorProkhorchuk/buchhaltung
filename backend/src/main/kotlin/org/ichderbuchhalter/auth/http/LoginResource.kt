@@ -51,6 +51,18 @@ class LoginResource(
     @Authenticated
     fun logout(): Response {
         sessions.revoke(cookies.read(context)!!)
+        return signedOut()
+    }
+
+    @POST
+    @Path("/logout-all")
+    @Authenticated
+    fun logoutAll(): Response {
+        sessions.revokeAll(identity.principal.name)
+        return signedOut()
+    }
+
+    private fun signedOut(): Response {
         cookies.clear(context)
         return Response.noContent().header("Cache-Control", "no-store").build()
     }

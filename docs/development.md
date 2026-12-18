@@ -45,6 +45,9 @@ Only its SHA-256 hash is stored in SQLite. The cookie is host-scoped, HttpOnly, 
 Sign out deletes that session on the server and clears the browser cookie, invalidating any copies of the same token.
 Other browsers remain signed in. Signing in again replaces the presented session with a fresh token;
 a failed sign-in leaves the existing session unchanged.
+The account page also offers “Sign out on all devices” (`POST /auth/logout-all`). It deletes every session
+for the authenticated account, including the current one, and clears the browser cookie. Other accounts
+are unaffected. The password and pending password-reset links remain valid; a fresh sign-in is possible immediately.
 Sessions expire after 30 minutes without authenticated activity, or after 8 hours regardless of activity.
 Configure these limits with `app.auth.session-idle-timeout` and `app.auth.session-absolute-timeout`.
 Expired rows are removed on subsequent sign-ins. Sessions persist across application restarts.

@@ -20,4 +20,7 @@ interface Sessions {
     /** Extend only a live session; never recreate a revoked or expired row. */
     fun authenticate(tokenHash: String, now: Instant, idleExpiresAt: Instant): SessionAccount?
     fun revoke(tokenHash: String)
+
+    /** Revoke every session with this authenticated account subject atomically. */
+    fun revokeAll(subject: String)
 }

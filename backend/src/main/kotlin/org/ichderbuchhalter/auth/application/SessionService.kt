@@ -32,4 +32,6 @@ class SessionService(
     }
 
     fun revoke(token: String) = sessions.revoke(tokens.hash(token))
+
+    fun revokeAll(subject: String) = sessions.revokeAll(subject)
 }

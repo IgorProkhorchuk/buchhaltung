@@ -74,6 +74,10 @@ class SqliteSessions(datasource: DataSource) : Sessions {
         transaction(database) { SessionsTable.deleteWhere { SessionsTable.tokenHash eq tokenHash } }
     }
 
+    override fun revokeAll(subject: String) {
+        transaction(database) { SessionsTable.deleteWhere { SessionsTable.subject eq subject } }
+    }
+
     @PreDestroy
     fun unregisterDatabase() {
         TransactionManager.closeAndUnregister(database)
