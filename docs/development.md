@@ -40,13 +40,20 @@ Both email transactions hold the SQLite write lock during SMTP delivery to seria
 roll back on rejection. SMTP and database commit are not a distributed transaction;
 delivery accepted by SMTP followed by a database commit failure requires a later resend.
 Limiting registration/sign-in requests and saved learning progress are separate follow-ups.
-Sign out clears this browser's authentication cookie; it does not revoke a copied cookie on another device.
-Password reset atomically changes the password and the account's cookie subject, invalidating all its older cookies.
-V3 migration preserves accounts and confirmation links but requires one new sign-in for cookies issued before V3.
+Each successful sign-in creates a separate server session with a random 256-bit opaque cookie.
+Only its SHA-256 hash is stored in SQLite. The cookie is host-scoped, HttpOnly, SameSite=Lax and Secure over HTTPS.
+Sign out deletes that session on the server and clears the browser cookie, invalidating any copies of the same token.
+Other browsers remain signed in. Signing in again replaces the presented session with a fresh token;
+a failed sign-in leaves the existing session unchanged.
+Sessions expire after 30 minutes without authenticated activity, or after 8 hours regardless of activity.
+Configure these limits with `app.auth.session-idle-timeout` and `app.auth.session-absolute-timeout`.
+Expired rows are removed on subsequent sign-ins. Sessions persist across application restarts.
+Password reset atomically changes the password and the account's session subject, invalidating all its older sessions.
+V4 migration preserves accounts and confirmation links but requires a new sign-in for previous encrypted cookies.
 Authentication is requested only for protected endpoints, so a revoked cookie does not block public learning or sign-in forms.
 
 Production requires `APP_DATABASE_PATH` (an absolute SQLite path on persistent local storage), `APP_PUBLIC_BASE_URL`
-(the public HTTPS origin), `AUTH_COOKIE_KEY` (a secret of at least 16 characters, stable across restarts), and `MAIL_FROM`.
+(the public HTTPS origin), and `MAIL_FROM`.
 Set the standard `QUARKUS_MAILER_*` SMTP options for the provider selected before deployment.
 If TLS terminates at a reverse proxy, configure Quarkus to trust forwarded HTTPS information only from that proxy
 so authentication cookies receive the Secure flag. Production mail delivery and deployment configuration need separate verification.

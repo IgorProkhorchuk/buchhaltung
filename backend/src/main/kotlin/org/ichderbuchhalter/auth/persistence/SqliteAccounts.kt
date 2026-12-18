@@ -6,7 +6,6 @@ import org.ichderbuchhalter.auth.application.Accounts
 import org.ichderbuchhalter.auth.application.ConfirmationReplacement
 import org.ichderbuchhalter.auth.application.PasswordResetReplacement
 import org.ichderbuchhalter.auth.application.PendingAccount
-import org.ichderbuchhalter.auth.application.SessionAccount
 import org.jetbrains.exposed.v1.core.DatabaseConfig
 import org.jetbrains.exposed.v1.core.Op
 import org.jetbrains.exposed.v1.core.and
@@ -119,12 +118,6 @@ class SqliteAccounts(datasource: DataSource) : Accounts {
     private fun validPasswordReset(tokenHash: String, now: Instant) =
         (AccountsTable.passwordResetHash eq tokenHash) and AccountsTable.verifiedAt.isNotNull() and
             (AccountsTable.passwordResetExpiresAt greater now.toEpochMilli())
-
-    override fun findSession(subject: String): SessionAccount? = transaction(database) {
-        AccountsTable.selectAll().where {
-            (AccountsTable.sessionSubject eq subject) and AccountsTable.verifiedAt.isNotNull()
-        }.singleOrNull()?.let { SessionAccount(it[AccountsTable.sessionSubject], it[AccountsTable.email]) }
-    }
 
     @PreDestroy
     fun unregisterDatabase() {

@@ -2,7 +2,7 @@ package org.ichderbuchhalter.auth.http
 
 import io.quarkus.security.Authenticated
 import io.quarkus.security.identity.SecurityIdentity
-import io.quarkus.vertx.http.runtime.security.FormAuthenticationMechanism
+import io.vertx.ext.web.RoutingContext
 import jakarta.ws.rs.DefaultValue
 import jakarta.ws.rs.GET
 import jakarta.ws.rs.POST
@@ -12,13 +12,21 @@ import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import kotlinx.serialization.Serializable
+import org.ichderbuchhalter.auth.application.SessionService
 import org.ichderbuchhalter.auth.security.AccountPrincipal
+import org.ichderbuchhalter.auth.security.SessionCookies
 
 @Serializable
 data class AccountIdentity(val email: String)
 
 @Path("/auth")
-class LoginResource(private val identity: SecurityIdentity, private val pages: AuthenticationPages) {
+class LoginResource(
+    private val identity: SecurityIdentity,
+    private val pages: AuthenticationPages,
+    private val sessions: SessionService,
+    private val cookies: SessionCookies,
+    private val context: RoutingContext,
+) {
     @GET
     @Path("/login")
     @Produces(MediaType.TEXT_HTML)
@@ -42,7 +50,8 @@ class LoginResource(private val identity: SecurityIdentity, private val pages: A
     @Path("/logout")
     @Authenticated
     fun logout(): Response {
-        FormAuthenticationMechanism.logout(identity)
+        sessions.revoke(cookies.read(context)!!)
+        cookies.clear(context)
         return Response.noContent().header("Cache-Control", "no-store").build()
     }
 }
