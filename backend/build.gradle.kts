@@ -16,16 +16,17 @@ dependencies {
     implementation("io.quarkus:quarkus-rest-kotlin-serialization")
     implementation("io.quarkus:quarkus-arc")
     implementation("io.quarkus:quarkus-rest")
+    implementation("io.quarkus:quarkus-agroal")
+    implementation("io.quarkus:quarkus-flyway")
+    implementation("io.quarkus:quarkus-mailer")
+    implementation("io.quarkus:quarkus-elytron-security-jdbc")
+    runtimeOnly(libs.sqlite.jdbc)
     implementation(kotlin("stdlib-jdk8"))
 
     testImplementation("io.quarkus:quarkus-junit")
     testImplementation(libs.rest.assured)
     testImplementation(libs.assertj.core)
     testImplementation(project(":content-generator"))
-    testImplementation("io.quarkus:quarkus-agroal")
-    testImplementation("io.quarkus:quarkus-flyway")
-    testImplementation("io.quarkus:quarkus-mailer")
-    testRuntimeOnly(libs.sqlite.jdbc)
 }
 
 kotlin {

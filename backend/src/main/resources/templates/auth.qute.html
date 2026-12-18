@@ -1,0 +1,63 @@
+{@org.ichderbuchhalter.auth.localization.AuthCopy copy}
+{@java.lang.String mode}
+<!doctype html>
+<html lang="{copy.language}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{#when mode}{#is 'register'}{copy.registerTitle}{#is 'verify'}{copy.verifyTitle}{#is 'account'}{copy.accountTitle}{#else}{copy.loginTitle}{/when} · Ich, der Buchhalter</title>
+  <link rel="stylesheet" href="/css/auth.css">
+  <script src="/js/auth.js" type="module"></script>
+</head>
+<body>
+  <header><a href="/" lang="de">Ich, der Buchhalter</a></header>
+  <main>
+    {#when mode}
+    {#is 'register'}
+      <h1>{copy.registerTitle}</h1>
+      <form method="post" action="/auth/register">
+        <input type="hidden" name="language" value="{copy.language}">
+        <label for="email">{copy.email}</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="password">{copy.password}</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="15" aria-describedby="password-help" required>
+        <p id="password-help">{copy.passwordHelp}</p>
+        <button type="submit">{copy.register}</button>
+      </form>
+    {#is 'login'}
+      <h1>{copy.loginTitle}</h1>
+      <form method="post" action="/j_security_check" data-login data-language="{copy.language}">
+        <label for="email">{copy.email}</label>
+        <input id="email" name="j_username" type="email" autocomplete="username" required>
+        <label for="password">{copy.password}</label>
+        <input id="password" name="j_password" type="password" autocomplete="current-password" required>
+        <button type="submit">{copy.login}</button>
+        <p role="alert" data-error hidden>{copy.loginError}</p>
+      </form>
+    {#is 'verify'}
+      <h1>{copy.verifyTitle}</h1>
+      <form method="post" action="/auth/verify">
+        <input type="hidden" name="language" value="{copy.language}">
+        <input type="hidden" name="token" value="{token}">
+        <button type="submit">{copy.verify}</button>
+      </form>
+    {#is 'account'}
+      <h1>{copy.accountTitle}</h1>
+      <p>{email}</p>
+      <form method="post" action="/auth/logout" data-logout data-language="{copy.language}">
+        <button type="submit">{copy.logout}</button>
+        <p role="alert" data-error hidden>{copy.unavailable}</p>
+      </form>
+    {#else}
+      <h1>{copy.verifyTitle}</h1>
+      <p role="status">{message}</p>
+    {/when}
+    <nav aria-label="{copy.accountTitle}">
+      <a href="/auth/login?language={copy.language}">{copy.login}</a>
+      <a href="/auth/register?language={copy.language}">{copy.register}</a>
+      <a href="/">{copy.home}</a>
+    </nav>
+  </main>
+</body>
+</html>

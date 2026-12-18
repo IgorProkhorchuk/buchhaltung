@@ -17,6 +17,7 @@ internal class AuthenticationRequests(private val mailbox: MockMailbox) {
 
     fun request(origin: String = "http://localhost:8081"): RequestSpecification = given()
         .redirects().follow(false)
+        .contentType("application/x-www-form-urlencoded; charset=UTF-8")
         .header("Origin", origin)
 
     fun register(address: String = email, secret: String = password, language: String = "uk"): Response = request()

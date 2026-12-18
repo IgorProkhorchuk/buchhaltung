@@ -78,3 +78,36 @@ Ich, der Buchhalter — безкоштовний навчальний вебпр
 - Вправи пристосовані для роботи зі смартфона та комп’ютера, зокрема з клавіатури.
 
 **Важливо!** Проєкт призначений для навчання. Матеріали не є індивідуальними бухгалтерськими, податковими чи юридичними консультаціями; навчальні документи та кейси — вигадані.
+
+---
+
+## Local development: accounts and email
+
+Requires JDK 25 and Docker Compose. From the repository root, start the local email catcher:
+
+```bash
+docker compose -f compose.mailpit.yaml up -d
+./gradlew :backend:quarkusDev
+```
+
+Open [registration](http://localhost:8080/auth/register?language=uk) or [sign in](http://localhost:8080/auth/login?language=uk).
+Captured confirmation emails appear in [Mailpit](http://localhost:8025); they are not delivered to real addresses.
+Opening the emailed link displays a confirmation form; submitting it activates the account. Confirmation links expire after 24 hours.
+Passwords require at least 15 Unicode code points and at most 72 UTF-8 bytes. Accounts persist in the local `accounts.sqlite` file
+in the backend's working directory; this file is ignored by Git and is not a build output.
+
+```bash
+./gradlew :backend:test
+docker compose -f compose.mailpit.yaml down
+```
+
+Tests use MockMailbox and temporary SQLite databases, without a running SMTP service.
+The first account slice includes registration, confirmation, sign in and browser sign out; password recovery,
+resending expired/lost confirmations, rate limiting, and saved learning progress are separate follow-ups.
+Sign out clears this browser's authentication cookie; it does not revoke a copied cookie on another device.
+
+Production requires `APP_DATABASE_PATH` (an absolute SQLite path on persistent local storage), `APP_PUBLIC_BASE_URL`
+(the public HTTPS origin), `AUTH_COOKIE_KEY` (a secret of at least 16 characters, stable across restarts), and `MAIL_FROM`.
+Set the standard `QUARKUS_MAILER_*` SMTP options for the provider selected before deployment.
+If TLS terminates at a reverse proxy, configure Quarkus to trust forwarded HTTPS information only from that proxy
+so authentication cookies receive the Secure flag. Production mail delivery and deployment configuration need separate verification.

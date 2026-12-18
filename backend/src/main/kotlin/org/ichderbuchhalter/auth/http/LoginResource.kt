@@ -1,0 +1,47 @@
+package org.ichderbuchhalter.auth.http
+
+import io.quarkus.security.Authenticated
+import io.quarkus.security.identity.SecurityIdentity
+import io.quarkus.vertx.http.runtime.security.FormAuthenticationMechanism
+import jakarta.ws.rs.DefaultValue
+import jakarta.ws.rs.GET
+import jakarta.ws.rs.POST
+import jakarta.ws.rs.Path
+import jakarta.ws.rs.Produces
+import jakarta.ws.rs.QueryParam
+import jakarta.ws.rs.core.MediaType
+import jakarta.ws.rs.core.Response
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class AccountIdentity(val email: String)
+
+@Path("/auth")
+class LoginResource(private val identity: SecurityIdentity, private val pages: AuthenticationPages) {
+    @GET
+    @Path("/login")
+    @Produces(MediaType.TEXT_HTML)
+    fun login(@QueryParam("language") @DefaultValue("uk") language: String): Response = pages.form("login", language)
+
+    @GET
+    @Path("/account")
+    @Authenticated
+    @Produces(MediaType.TEXT_HTML)
+    fun account(@QueryParam("language") @DefaultValue("uk") language: String): Response =
+        pages.form("account", language, email = identity.principal.name)
+
+    @GET
+    @Path("/me")
+    @Authenticated
+    @Produces(MediaType.APPLICATION_JSON)
+    fun me(): Response = Response.ok(AccountIdentity(identity.principal.name))
+        .header("Cache-Control", "no-store").build()
+
+    @POST
+    @Path("/logout")
+    @Authenticated
+    fun logout(): Response {
+        FormAuthenticationMechanism.logout(identity)
+        return Response.noContent().header("Cache-Control", "no-store").build()
+    }
+}
