@@ -17,11 +17,14 @@ tasks.matching { it.name == "prepareWebpackBundleForKotlinJsTests" }.configureEa
         tasks.named("jsTestTestDevelopmentExecutableCompileSync").get().outputs.files
     })
     val mocha = rootProject.layout.buildDirectory.dir("js/node_modules/mocha")
+    val authenticationScript = project(":backend").layout.projectDirectory.file("src/main/resources/META-INF/resources/js/auth.js")
+    inputs.file(authenticationScript)
     inputs.files(mocha.map { listOf(it.file("mocha.js"), it.file("mocha.css")) })
     doLast {
         val output = layout.buildDirectory.dir("kotlinJsTest/dist").get().asFile
         copy {
             from(mocha) { include("mocha.js", "mocha.css") }
+            from(authenticationScript)
             into(output)
         }
         val html = output.resolve("test.html")

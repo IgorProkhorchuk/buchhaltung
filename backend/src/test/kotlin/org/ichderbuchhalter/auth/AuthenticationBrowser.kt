@@ -21,6 +21,7 @@ internal class AuthenticationBrowser : AutoCloseable {
     fun post(
         path: String, fields: Map<String, String>, origin: String = "http://localhost:8081",
         forwardedFor: String? = null, forwardedHost: String? = null,
+        cookies: Map<String, String> = emptyMap(),
     ): HttpResponse<String> {
         val body = fields.entries.joinToString("&") { "${it.key}=${URLEncoder.encode(it.value, UTF_8)}" }
         val request = HttpRequest.newBuilder(URI("${RestAssured.baseURI}:${RestAssured.port}$path"))
@@ -29,6 +30,7 @@ internal class AuthenticationBrowser : AutoCloseable {
             .header("Origin", origin)
         forwardedFor?.let { request.header("X-Forwarded-For", it) }
         forwardedHost?.let { request.header("X-Forwarded-Host", it) }
+        if (cookies.isNotEmpty()) request.header("Cookie", cookies.entries.joinToString("; ") { "${it.key}=${it.value}" })
         return http.send(request.POST(HttpRequest.BodyPublishers.ofString(body, UTF_8)).build(), HttpResponse.BodyHandlers.ofString(UTF_8))
     }
 
