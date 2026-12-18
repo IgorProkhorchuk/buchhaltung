@@ -26,6 +26,14 @@ data class AuthCopy(
     val resend: String,
     val invalidEmail: String,
     val tooManyRequests: String,
+    val recoveryTitle: String,
+    val requestReset: String,
+    val resetTitle: String,
+    val savePassword: String,
+    val recoveryAccepted: String,
+    val recoveryMail: String,
+    val ignoreRecoveryMail: String,
+    val resetSucceeded: String,
 ) {
     companion object {
         fun forLanguage(language: String): AuthCopy = when (language) {
@@ -50,6 +58,12 @@ data class AuthCopy(
             resendTitle = "Повторне підтвердження email", resend = "Надіслати підтвердження ще раз",
             invalidEmail = "Перевірте адресу email.",
             tooManyRequests = "Забагато запитів. Спробуйте пізніше.",
+            recoveryTitle = "Відновлення пароля", requestReset = "Надіслати посилання для відновлення",
+            resetTitle = "Новий пароль", savePassword = "Зберегти новий пароль",
+            recoveryAccepted = "Якщо для цієї адреси доступне відновлення, ми надіслали лист із посиланням.",
+            recoveryMail = "Щоб змінити пароль Ich, der Buchhalter, відкрийте посилання нижче. Це одноразове посилання з обмеженим строком дії.",
+            ignoreRecoveryMail = "Якщо ви не запитували зміну пароля, проігноруйте лист. Ваш пароль залишиться чинним.",
+            resetSucceeded = "Пароль змінено, попередні входи відкликано. Увійдіть із новим паролем.",
         )
         private val german = AuthCopy(
             language = "de", registerTitle = "Konto erstellen", loginTitle = "Anmeldung",
@@ -67,6 +81,12 @@ data class AuthCopy(
             resendTitle = "E-Mail-Bestätigung erneut senden", resend = "Bestätigung erneut senden",
             invalidEmail = "Prüfen Sie die E-Mail-Adresse.",
             tooManyRequests = "Zu viele Anfragen. Versuchen Sie es später erneut.",
+            recoveryTitle = "Passwort zurücksetzen", requestReset = "Link zum Zurücksetzen senden",
+            resetTitle = "Neues Passwort", savePassword = "Neues Passwort speichern",
+            recoveryAccepted = "Falls für diese Adresse eine Wiederherstellung möglich ist, haben wir einen Link gesendet.",
+            recoveryMail = "Öffnen Sie den folgenden Link, um Ihr Passwort für Ich, der Buchhalter zu ändern. Er ist zeitlich begrenzt und nur einmal verwendbar.",
+            ignoreRecoveryMail = "Wenn Sie dies nicht angefordert haben, ignorieren Sie die Nachricht. Ihr Passwort bleibt gültig.",
+            resetSucceeded = "Ihr Passwort wurde geändert und bisherige Sitzungen beendet. Melden Sie sich mit dem neuen Passwort an.",
         )
         private val english = AuthCopy(
             language = "en", registerTitle = "Create an account", loginTitle = "Sign in",
@@ -84,6 +104,12 @@ data class AuthCopy(
             resendTitle = "Resend email confirmation", resend = "Resend confirmation",
             invalidEmail = "Check your email address.",
             tooManyRequests = "Too many requests. Please try again later.",
+            recoveryTitle = "Reset your password", requestReset = "Send a password reset link",
+            resetTitle = "New password", savePassword = "Save new password",
+            recoveryAccepted = "If recovery is available for this address, we have sent an email with a link.",
+            recoveryMail = "To change your Ich, der Buchhalter password, open the link below. This link expires and can only be used once.",
+            ignoreRecoveryMail = "If you did not request this change, ignore this email. Your password will remain valid.",
+            resetSucceeded = "Your password was changed and previous sessions revoked. Sign in with your new password.",
         )
     }
 }

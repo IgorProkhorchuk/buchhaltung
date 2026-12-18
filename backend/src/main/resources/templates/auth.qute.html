@@ -1,12 +1,13 @@
 {@org.ichderbuchhalter.auth.localization.AuthCopy copy}
 {@java.lang.String mode}
+{@java.lang.String title}
 <!doctype html>
 <html lang="{copy.language}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>{#when mode}{#is 'register'}{copy.registerTitle}{#is 'resend'}{copy.resendTitle}{#is 'verify'}{copy.verifyTitle}{#is 'account'}{copy.accountTitle}{#else}{copy.loginTitle}{/when} · Ich, der Buchhalter</title>
+  <title>{#when mode}{#is 'register'}{copy.registerTitle}{#is 'resend'}{copy.resendTitle}{#is 'forgot'}{copy.recoveryTitle}{#is 'reset'}{copy.resetTitle}{#is 'verify'}{copy.verifyTitle}{#is 'account'}{copy.accountTitle}{#is 'message'}{title}{#else}{copy.loginTitle}{/when} · Ich, der Buchhalter</title>
   <link rel="stylesheet" href="/css/auth.css">
   <script src="/js/auth.js" type="module"></script>
 </head>
@@ -43,6 +44,25 @@
         <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
         <button type="submit">{copy.resend}</button>
       </form>
+    {#is 'forgot'}
+      <h1>{copy.recoveryTitle}</h1>
+      <form method="post" action="/auth/forgot-password">
+        <input type="hidden" name="language" value="{copy.language}">
+        <label for="email">{copy.email}</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <button type="submit">{copy.requestReset}</button>
+      </form>
+    {#is 'reset'}
+      <h1>{copy.resetTitle}</h1>
+      <form method="post" action="/auth/reset-password">
+        <input type="hidden" name="language" value="{copy.language}">
+        <input type="hidden" name="token" value="{token}">
+        <label for="password">{copy.password}</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="15" aria-describedby="password-help" required>
+        <p id="password-help">{copy.passwordHelp}</p>
+        {#if message}<p role="alert">{message}</p>{/if}
+        <button type="submit">{copy.savePassword}</button>
+      </form>
     {#is 'verify'}
       <h1>{copy.verifyTitle}</h1>
       <form method="post" action="/auth/verify">
@@ -58,13 +78,14 @@
         <p role="alert" data-error hidden>{copy.unavailable}</p>
       </form>
     {#else}
-      <h1>{copy.verifyTitle}</h1>
+      <h1>{title}</h1>
       <p role="status">{message}</p>
     {/when}
     <nav aria-label="{copy.accountTitle}">
       <a href="/auth/login?language={copy.language}">{copy.login}</a>
       <a href="/auth/register?language={copy.language}">{copy.register}</a>
       <a href="/auth/resend-verification?language={copy.language}">{copy.resend}</a>
+      <a href="/auth/forgot-password?language={copy.language}">{copy.recoveryTitle}</a>
       <a href="/">{copy.home}</a>
     </nav>
   </main>

@@ -7,12 +7,6 @@ import org.jboss.logging.Logger
 import java.time.Clock
 import java.time.Duration
 
-sealed interface ResendOutcome {
-    data object Accepted : ResendOutcome
-    data object InvalidEmail : ResendOutcome
-    data class Limited(val retryAfter: Duration) : ResendOutcome
-}
-
 @ApplicationScoped
 class ResendConfirmationService(
     private val accounts: Accounts,
@@ -25,9 +19,9 @@ class ResendConfirmationService(
 ) {
     private val log = Logger.getLogger(ResendConfirmationService::class.java)
 
-    fun resend(email: String, sourceIp: String, language: String): ResendOutcome {
-        val normalized = EmailAddress.parse(email) ?: return ResendOutcome.InvalidEmail
-        limiter.reserve(normalized, sourceIp)?.let { return ResendOutcome.Limited(it) }
+    fun resend(email: String, sourceIp: String, language: String): EmailRequestOutcome {
+        val normalized = EmailAddress.parse(email) ?: return EmailRequestOutcome.InvalidEmail
+        limiter.reserve(normalized, sourceIp)?.let { return EmailRequestOutcome.Limited(it) }
         val now = clock.instant()
         val token = tokens.create()
         val replacement = ConfirmationReplacement(
@@ -38,7 +32,7 @@ class ResendConfirmationService(
         } catch (_: DeliveryRejected) {
             log.warn("Confirmation resend rejected by mail delivery; previous token retained")
         }
-        return ResendOutcome.Accepted
+        return EmailRequestOutcome.Accepted
     }
 
     private fun deliver(email: String, token: String, language: String) {

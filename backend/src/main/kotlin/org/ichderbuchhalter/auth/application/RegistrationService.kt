@@ -20,7 +20,7 @@ class RegistrationService(
 ) {
     fun register(email: String, password: String, language: String): RegistrationOutcome {
         val normalized = EmailAddress.parse(email) ?: return RegistrationOutcome.INVALID_INPUT
-        if (!validPassword(password)) return RegistrationOutcome.INVALID_INPUT
+        if (!Passwords.valid(password)) return RegistrationOutcome.INVALID_INPUT
         val token = tokens.create()
         val now = clock.instant()
         val account = PendingAccount(
@@ -43,8 +43,4 @@ class RegistrationService(
         }
         return RegistrationOutcome.ACCEPTED
     }
-
-    private fun validPassword(password: String): Boolean =
-        password.codePointCount(0, password.length) >= 15 && password.toByteArray(Charsets.UTF_8).size <= 72 &&
-            '\u0000' !in password
 }

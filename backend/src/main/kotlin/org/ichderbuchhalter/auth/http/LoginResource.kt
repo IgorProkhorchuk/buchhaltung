@@ -12,6 +12,7 @@ import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import kotlinx.serialization.Serializable
+import org.ichderbuchhalter.auth.security.AccountPrincipal
 
 @Serializable
 data class AccountIdentity(val email: String)
@@ -28,13 +29,13 @@ class LoginResource(private val identity: SecurityIdentity, private val pages: A
     @Authenticated
     @Produces(MediaType.TEXT_HTML)
     fun account(@QueryParam("language") @DefaultValue("uk") language: String): Response =
-        pages.form("account", language, email = identity.principal.name)
+        pages.form("account", language, email = (identity.principal as AccountPrincipal).email)
 
     @GET
     @Path("/me")
     @Authenticated
     @Produces(MediaType.APPLICATION_JSON)
-    fun me(): Response = Response.ok(AccountIdentity(identity.principal.name))
+    fun me(): Response = Response.ok(AccountIdentity((identity.principal as AccountPrincipal).email))
         .header("Cache-Control", "no-store").build()
 
     @POST
