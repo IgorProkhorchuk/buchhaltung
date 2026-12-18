@@ -39,7 +39,19 @@ tokens and delivery timestamps persist in SQLite. The two email flows have indep
 Both email transactions hold the SQLite write lock during SMTP delivery to serialize token replacement and
 roll back on rejection. SMTP and database commit are not a distributed transaction;
 delivery accepted by SMTP followed by a database commit failure requires a later resend.
-Limiting registration/sign-in requests and saved learning progress are separate follow-ups.
+Registration allows 5 requests per normalized email and 20 per client IP in a rolling hour.
+Configure these values with `app.auth.registration-email-limit`, `app.auth.registration-ip-limit`,
+and `app.auth.registration-window`. A valid email reserves a slot before password validation, BCrypt or delivery;
+duplicate accounts and rejected SMTP deliveries consume slots as well.
+Sign-in allows 10 attempts per normalized email and 50 per IP in a rolling 15-minute window, configured with
+`app.auth.login-email-limit`, `app.auth.login-ip-limit`, and `app.auth.login-window`. Both successful and failed
+attempts consume slots before password verification; malformed or missing usernames consume only the IP budget.
+These flows have independent quotas, separate from confirmation resends and password recovery.
+All quotas use in-memory state per instance and reset on restart. Rejected requests do not reserve slots or extend
+the window. HTTP 429 includes `Retry-After`, rounded up until both email and IP quotas allow a request, and
+`Cache-Control: no-store`; it does not issue or clear a credential cookie or modify accounts or tokens.
+The sign-in form submits its language and displays the localized rate-limit message inline without navigating away.
+Saved learning progress remains a separate follow-up.
 Each successful sign-in creates a separate server session with a random 256-bit opaque cookie.
 Only its SHA-256 hash is stored in SQLite. The cookie is host-scoped, HttpOnly, SameSite=Lax and Secure over HTTPS.
 Sign out deletes that session on the server and clears the browser cookie, invalidating any copies of the same token.
@@ -47,7 +59,8 @@ Other browsers remain signed in. Signing in again replaces the presented session
 a failed sign-in leaves the existing session unchanged.
 The account page also offers “Sign out on all devices” (`POST /auth/logout-all`). It deletes every session
 for the authenticated account, including the current one, and clears the browser cookie. Other accounts
-are unaffected. The password and pending password-reset links remain valid; a fresh sign-in is possible immediately.
+are unaffected. The password and pending password-reset links remain valid; a fresh sign-in uses the same password
+and is subject to the sign-in quota.
 Sessions expire after 30 minutes without authenticated activity, or after 8 hours regardless of activity.
 Configure these limits with `app.auth.session-idle-timeout` and `app.auth.session-absolute-timeout`.
 Expired rows are removed on subsequent sign-ins. Sessions persist across application restarts.

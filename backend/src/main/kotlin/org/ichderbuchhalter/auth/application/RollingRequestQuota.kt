@@ -15,15 +15,17 @@ internal class RollingRequestQuota(
     private val emails = mutableMapOf<String, ArrayDeque<Instant>>()
     private val addresses = mutableMapOf<String, ArrayDeque<Instant>>()
 
-    /** Returns the wait until both quotas allow a request, or null after reserving both slots. */
-    fun reserve(email: String, sourceIp: String): Duration? = synchronized(lock) {
+    /** Atomically reserve IP and optional email slots, or return the wait until both quotas permit a request. */
+    fun reserve(email: String?, sourceIp: String): Duration? = synchronized(lock) {
         val now = clock.instant()
         expire(emails, now)
         expire(addresses, now)
-        val waits = listOfNotNull(waitFor(emails[email], emailLimit, now), waitFor(addresses[sourceIp], ipLimit, now))
+        val waits = listOfNotNull(
+            email?.let { waitFor(emails[it], emailLimit, now) }, waitFor(addresses[sourceIp], ipLimit, now),
+        )
         if (waits.isNotEmpty()) return@synchronized waits.max()
         val expiresAt = now.plus(window)
-        emails.getOrPut(email) { ArrayDeque() }.addLast(expiresAt)
+        if (email != null) emails.getOrPut(email) { ArrayDeque() }.addLast(expiresAt)
         addresses.getOrPut(sourceIp) { ArrayDeque() }.addLast(expiresAt)
         null
     }
