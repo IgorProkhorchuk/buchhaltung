@@ -9,6 +9,7 @@ internal object AccountsTable : Table("accounts") {
     val verifiedAt = long("verified_at").nullable()
     val verificationHash = text("verification_hash").nullable().uniqueIndex()
     val verificationExpiresAt = long("verification_expires_at").nullable()
+    val verificationSentAt = long("verification_sent_at").nullable()
 
     override val primaryKey = PrimaryKey(id)
 }

@@ -22,6 +22,10 @@ data class AuthCopy(
     val loginError: String,
     val confirmMail: String,
     val ignoreMail: String,
+    val resendTitle: String,
+    val resend: String,
+    val invalidEmail: String,
+    val tooManyRequests: String,
 ) {
     companion object {
         fun forLanguage(language: String): AuthCopy = when (language) {
@@ -43,6 +47,9 @@ data class AuthCopy(
             loginError = "Не вдалося увійти. Перевірте email, пароль і підтвердження адреси.",
             confirmMail = "Підтвердьте email для Ich, der Buchhalter за посиланням нижче.",
             ignoreMail = "Якщо ви не реєструвалися, проігноруйте цей лист.",
+            resendTitle = "Повторне підтвердження email", resend = "Надіслати підтвердження ще раз",
+            invalidEmail = "Перевірте адресу email.",
+            tooManyRequests = "Забагато запитів. Спробуйте пізніше.",
         )
         private val german = AuthCopy(
             language = "de", registerTitle = "Konto erstellen", loginTitle = "Anmeldung",
@@ -57,6 +64,9 @@ data class AuthCopy(
             loginError = "Anmeldung fehlgeschlagen. Prüfen Sie E-Mail, Passwort und die Bestätigung Ihrer Adresse.",
             confirmMail = "Bestätigen Sie Ihre E-Mail-Adresse für Ich, der Buchhalter über den folgenden Link.",
             ignoreMail = "Wenn Sie sich nicht registriert haben, ignorieren Sie diese Nachricht.",
+            resendTitle = "E-Mail-Bestätigung erneut senden", resend = "Bestätigung erneut senden",
+            invalidEmail = "Prüfen Sie die E-Mail-Adresse.",
+            tooManyRequests = "Zu viele Anfragen. Versuchen Sie es später erneut.",
         )
         private val english = AuthCopy(
             language = "en", registerTitle = "Create an account", loginTitle = "Sign in",
@@ -71,6 +81,9 @@ data class AuthCopy(
             loginError = "Sign-in failed. Check your email, password and email confirmation.",
             confirmMail = "Confirm your email for Ich, der Buchhalter using the link below.",
             ignoreMail = "If you did not register, ignore this email.",
+            resendTitle = "Resend email confirmation", resend = "Resend confirmation",
+            invalidEmail = "Check your email address.",
+            tooManyRequests = "Too many requests. Please try again later.",
         )
     }
 }

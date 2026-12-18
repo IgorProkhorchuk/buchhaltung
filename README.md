@@ -93,6 +93,10 @@ docker compose -f compose.mailpit.yaml up -d
 Open [registration](http://localhost:8080/auth/register?language=uk) or [sign in](http://localhost:8080/auth/login?language=uk).
 Captured confirmation emails appear in [Mailpit](http://localhost:8025); they are not delivered to real addresses.
 Opening the emailed link displays a confirmation form; submitting it activates the account. Confirmation links expire after 24 hours.
+The sign-in page links to [resending confirmation](http://localhost:8080/auth/resend-verification?language=uk).
+A replacement invalidates the previous link and starts a fresh 24-hour lifetime. Sending is suppressed for 60 seconds
+after the previous email; a delivery rejection preserves the previous token and permits an immediate retry.
+Valid resend requests receive the same response for pending, confirmed and unknown addresses.
 Passwords require at least 15 Unicode code points and at most 72 UTF-8 bytes. Accounts persist in the local `accounts.sqlite` file
 in the backend's working directory; this file is ignored by Git and is not a build output.
 
@@ -102,8 +106,15 @@ docker compose -f compose.mailpit.yaml down
 ```
 
 Tests use MockMailbox and temporary SQLite databases, without a running SMTP service.
-The first account slice includes registration, confirmation, sign in and browser sign out; password recovery,
-resending expired/lost confirmations, rate limiting, and saved learning progress are separate follow-ups.
+Resend requests are limited to 5 per normalized email and 20 per client IP in a rolling hour, including requests
+for unknown addresses and requests during the sending cooldown. Exceeding either limit returns HTTP 429 with
+`Retry-After`. Configure these defaults with `app.auth.resend-email-limit`, `app.auth.resend-ip-limit`,
+`app.auth.resend-window` and `app.auth.resend-cooldown`. Quotas are held in memory per application instance
+and reset on restart; confirmation tokens and delivery timestamps persist in SQLite.
+The resend transaction holds the SQLite write lock during SMTP delivery to serialize token replacement with
+confirmation and roll back on rejection. SMTP and database commit are not a distributed transaction;
+delivery accepted by SMTP followed by a database commit failure requires a later resend.
+Password recovery, limiting registration/sign-in requests, and saved learning progress are separate follow-ups.
 Sign out clears this browser's authentication cookie; it does not revoke a copied cookie on another device.
 
 Production requires `APP_DATABASE_PATH` (an absolute SQLite path on persistent local storage), `APP_PUBLIC_BASE_URL`

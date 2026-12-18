@@ -1,5 +1,6 @@
 package org.ichderbuchhalter.auth
 
+import io.quarkus.mailer.Mail
 import io.quarkus.mailer.MockMailbox
 import io.restassured.RestAssured.given
 import io.restassured.response.Response
@@ -29,7 +30,10 @@ internal class AuthenticationRequests(private val mailbox: MockMailbox) {
     fun verificationLink(): URI {
         val messages = mailbox.getMailsSentTo(email)
         assertThat(messages).hasSize(1)
-        val mail = messages.single()
+        return verificationLink(messages.single())
+    }
+
+    fun verificationLink(mail: Mail): URI {
         assertThat(mail.subject).isNotBlank()
         assertThat(mail.text).doesNotContain(password)
         val links = Regex("https?://[^\\s<>\"']+").findAll(mail.text).map { URI(it.value) }.toList()

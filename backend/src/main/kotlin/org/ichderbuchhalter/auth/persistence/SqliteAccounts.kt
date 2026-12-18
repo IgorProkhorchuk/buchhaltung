@@ -3,6 +3,7 @@ package org.ichderbuchhalter.auth.persistence
 import jakarta.annotation.PreDestroy
 import jakarta.enterprise.context.ApplicationScoped
 import org.ichderbuchhalter.auth.application.Accounts
+import org.ichderbuchhalter.auth.application.ConfirmationReplacement
 import org.ichderbuchhalter.auth.application.PendingAccount
 import org.jetbrains.exposed.v1.core.DatabaseConfig
 import org.jetbrains.exposed.v1.core.Op
@@ -10,6 +11,8 @@ import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.greater
 import org.jetbrains.exposed.v1.core.isNull
+import org.jetbrains.exposed.v1.core.lessEq
+import org.jetbrains.exposed.v1.core.or
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.deleteWhere
 import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
@@ -38,6 +41,7 @@ class SqliteAccounts(datasource: DataSource) : Accounts {
             it[passwordHash] = account.passwordHash
             it[verificationHash] = account.verificationHash
             it[verificationExpiresAt] = account.expiresAt.toEpochMilli()
+            it[verificationSentAt] = account.sentAt.toEpochMilli()
         }.insertedCount == 1
     }
 
@@ -55,6 +59,23 @@ class SqliteAccounts(datasource: DataSource) : Accounts {
     override fun removePending(id: String) {
         transaction(database) {
             AccountsTable.deleteWhere { (AccountsTable.id eq id) and verifiedAt.isNull() }
+        }
+    }
+
+    override fun replaceConfirmation(replacement: ConfirmationReplacement, deliver: () -> Unit) {
+        transaction(database) {
+            // Never replay an external delivery if a database operation fails after sending.
+            maxAttempts = 1
+            val replaced = AccountsTable.update({
+                (AccountsTable.email eq replacement.email) and AccountsTable.verifiedAt.isNull() and
+                    (AccountsTable.verificationSentAt.isNull() or
+                        (AccountsTable.verificationSentAt lessEq replacement.previousSendDeadline.toEpochMilli()))
+            }) {
+                it[verificationHash] = replacement.verificationHash
+                it[verificationExpiresAt] = replacement.expiresAt.toEpochMilli()
+                it[verificationSentAt] = replacement.sentAt.toEpochMilli()
+            }
+            if (replaced == 1) deliver()
         }
     }
 
