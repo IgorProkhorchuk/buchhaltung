@@ -1,8 +1,15 @@
+async function rateLimitMessage(response) {
+  const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+  return page.querySelector('[role="status"]').textContent;
+}
+
 for (const form of document.querySelectorAll('[data-login], [data-logout]')) {
+  const error = form.querySelector('[data-error]');
+  const defaultError = error.textContent;
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const button = form.querySelector('button');
-    const error = form.querySelector('[data-error]');
+    error.textContent = defaultError;
     button.disabled = true;
     error.hidden = true;
     try {
@@ -12,7 +19,11 @@ for (const form of document.querySelectorAll('[data-login], [data-logout]')) {
         credentials: 'same-origin',
         redirect: 'error',
       });
-      if (!response.ok) throw new Error('Authentication request failed');
+      if (!response.ok) {
+        if (response.status === 429) error.textContent = await rateLimitMessage(response);
+        error.hidden = false;
+        return;
+      }
       const destination = form.hasAttribute('data-login') ? 'account' : 'login';
       location.assign(`/auth/${destination}?language=${encodeURIComponent(form.dataset.language)}`);
     } catch {

@@ -27,8 +27,6 @@ data class PasswordResetReplacement(
     val previousSendDeadline: Instant,
 )
 
-data class SessionAccount(val subject: String, val email: String)
-
 interface Accounts {
     fun createPending(account: PendingAccount): Boolean
     fun confirm(verificationHash: String, now: Instant): Boolean
@@ -41,7 +39,6 @@ interface Accounts {
     fun replacePasswordReset(replacement: PasswordResetReplacement, deliver: () -> Unit)
     fun hasPasswordReset(tokenHash: String, now: Instant): Boolean
 
-    /** Consume a valid token, change the password and revoke old cookie subjects in one atomic operation. */
+    /** Consume a valid token, change the password and revoke existing sessions in one atomic operation. */
     fun resetPassword(tokenHash: String, passwordHash: String, sessionSubject: String, now: Instant): Boolean
-    fun findSession(subject: String): SessionAccount?
 }

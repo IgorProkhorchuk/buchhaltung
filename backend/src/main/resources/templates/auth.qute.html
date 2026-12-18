@@ -29,6 +29,7 @@
     {#is 'login'}
       <h1>{copy.loginTitle}</h1>
       <form method="post" action="/j_security_check" data-login data-language="{copy.language}">
+        <input type="hidden" name="language" value="{copy.language}">
         <label for="email">{copy.email}</label>
         <input id="email" name="j_username" type="email" autocomplete="username" required>
         <label for="password">{copy.password}</label>
@@ -75,7 +76,11 @@
       <p>{email}</p>
       <form method="post" action="/auth/logout" data-logout data-language="{copy.language}">
         <button type="submit">{copy.logout}</button>
-        <p role="alert" data-error hidden>{copy.unavailable}</p>
+        <p role="alert" data-error hidden>{copy.logoutError}</p>
+      </form>
+      <form method="post" action="/auth/logout-all" data-logout data-language="{copy.language}">
+        <button type="submit">{copy.logoutAll}</button>
+        <p role="alert" data-error hidden>{copy.logoutError}</p>
       </form>
     {#else}
       <h1>{title}</h1>

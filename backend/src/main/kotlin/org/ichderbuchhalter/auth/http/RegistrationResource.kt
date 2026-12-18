@@ -1,5 +1,6 @@
 package org.ichderbuchhalter.auth.http
 
+import io.vertx.ext.web.RoutingContext
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.DefaultValue
 import jakarta.ws.rs.FormParam
@@ -16,7 +17,11 @@ import org.ichderbuchhalter.auth.localization.AuthCopy
 
 @Path("/auth")
 @Produces(MediaType.TEXT_HTML)
-class RegistrationResource(private val service: RegistrationService, private val pages: AuthenticationPages) {
+class RegistrationResource(
+    private val service: RegistrationService,
+    private val pages: AuthenticationPages,
+    private val context: RoutingContext,
+) {
     @GET
     @Path("/register")
     fun registration(@QueryParam("language") @DefaultValue("uk") language: String): Response =
@@ -31,10 +36,11 @@ class RegistrationResource(private val service: RegistrationService, private val
         @FormParam("language") @DefaultValue("uk") language: String,
     ): Response {
         val copy = AuthCopy.forLanguage(language)
-        return when (service.register(email, password, language)) {
-            RegistrationOutcome.ACCEPTED -> pages.message(copy, copy.accepted, 202)
-            RegistrationOutcome.INVALID_INPUT -> pages.message(copy, copy.invalid, 400)
-            RegistrationOutcome.MAIL_UNAVAILABLE -> pages.message(copy, copy.unavailable, 503)
+        return when (val outcome = service.register(email, password, context.request().remoteAddress().host(), language)) {
+            RegistrationOutcome.Accepted -> pages.message(copy, copy.accepted, 202)
+            RegistrationOutcome.InvalidInput -> pages.message(copy, copy.invalid, 400)
+            RegistrationOutcome.MailUnavailable -> pages.message(copy, copy.unavailable, 503)
+            is RegistrationOutcome.Limited -> pages.limited(copy, outcome.retryAfter, copy.registerTitle)
         }
     }
 

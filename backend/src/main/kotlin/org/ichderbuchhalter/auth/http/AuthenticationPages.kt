@@ -6,6 +6,7 @@ import jakarta.enterprise.context.ApplicationScoped
 import jakarta.ws.rs.core.Response
 import org.ichderbuchhalter.auth.application.EmailRequestOutcome
 import org.ichderbuchhalter.auth.localization.AuthCopy
+import java.time.Duration
 
 @ApplicationScoped
 class AuthenticationPages(@Location("auth.qute.html") private val template: Template) {
@@ -23,9 +24,12 @@ class AuthenticationPages(@Location("auth.qute.html") private val template: Temp
     ): Response = when (outcome) {
         EmailRequestOutcome.Accepted -> message(copy, accepted, 202, title)
         EmailRequestOutcome.InvalidEmail -> message(copy, copy.invalidEmail, 400, title)
-        is EmailRequestOutcome.Limited -> Response.fromResponse(message(copy, copy.tooManyRequests, 429, title))
-            .header("Retry-After", outcome.retryAfter.toSeconds() + if (outcome.retryAfter.nano > 0) 1 else 0).build()
+        is EmailRequestOutcome.Limited -> limited(copy, outcome.retryAfter, title)
     }
+
+    fun limited(copy: AuthCopy, retryAfter: Duration, title: String): Response =
+        Response.fromResponse(message(copy, copy.tooManyRequests, 429, title))
+            .header("Retry-After", retryAfter.toSeconds() + if (retryAfter.nano > 0) 1 else 0).build()
 
     private fun render(
         mode: String, copy: AuthCopy, message: String, status: Int, token: String = "", email: String = "",
