@@ -1,6 +1,7 @@
 package org.ichderbuchhalter.auth.resend
 
 import org.ichderbuchhalter.auth.AuthenticationProfile
+import org.ichderbuchhalter.auth.AuthenticationTestClock
 
 open class ResendProfile : AuthenticationProfile() {
     override fun getConfigOverrides(): Map<String, String> = super.getConfigOverrides() + mapOf(
@@ -10,7 +11,7 @@ open class ResendProfile : AuthenticationProfile() {
         "app.auth.resend-window" to "1h",
     )
 
-    override fun getEnabledAlternatives(): Set<Class<*>> = setOf(ResendClock::class.java)
+    override fun getEnabledAlternatives(): Set<Class<*>> = setOf(AuthenticationTestClock::class.java)
 }
 
 class ResendDeliveryFailureProfile : ResendProfile() {

@@ -4,6 +4,7 @@ import io.quarkus.mailer.MockMailbox
 import jakarta.inject.Inject
 import org.assertj.core.api.Assertions.assertThat
 import org.ichderbuchhalter.auth.AuthenticationRequests
+import org.ichderbuchhalter.auth.AuthenticationTestClock
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import java.net.http.HttpResponse
@@ -13,7 +14,7 @@ abstract class ResendTestSupport {
     @Inject
     lateinit var mailbox: MockMailbox
     @Inject
-    lateinit var clock: ResendClock
+    lateinit var clock: AuthenticationTestClock
     internal lateinit var account: AuthenticationRequests
     internal lateinit var browser: ResendRequests
 
