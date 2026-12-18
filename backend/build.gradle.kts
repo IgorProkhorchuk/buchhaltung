@@ -20,6 +20,8 @@ dependencies {
     implementation("io.quarkus:quarkus-flyway")
     implementation("io.quarkus:quarkus-mailer")
     implementation("io.quarkus:quarkus-elytron-security-jdbc")
+    implementation(libs.exposed.core)
+    implementation(libs.exposed.jdbc)
     runtimeOnly(libs.sqlite.jdbc)
     implementation(kotlin("stdlib-jdk8"))
 

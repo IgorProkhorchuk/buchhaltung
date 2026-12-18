@@ -1,45 +1,65 @@
 package org.ichderbuchhalter.auth.persistence
 
+import jakarta.annotation.PreDestroy
 import jakarta.enterprise.context.ApplicationScoped
 import org.ichderbuchhalter.auth.application.Accounts
 import org.ichderbuchhalter.auth.application.PendingAccount
+import org.jetbrains.exposed.v1.core.DatabaseConfig
+import org.jetbrains.exposed.v1.core.Op
+import org.jetbrains.exposed.v1.core.and
+import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.greater
+import org.jetbrains.exposed.v1.core.isNull
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.deleteWhere
+import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import org.jetbrains.exposed.v1.jdbc.update
+import org.jetbrains.exposed.v1.jdbc.upsert
+import java.sql.Connection
 import java.time.Instant
 import javax.sql.DataSource
 
 @ApplicationScoped
-class SqliteAccounts(private val datasource: DataSource) : Accounts {
-    override fun createPending(account: PendingAccount): Boolean = datasource.connection.use { connection ->
-        connection.prepareStatement(
-            """INSERT INTO accounts (id, email, password_hash, verification_hash, verification_expires_at)
-                VALUES (?, ?, ?, ?, ?) ON CONFLICT(email) DO NOTHING""",
-        ).use { statement ->
-            statement.setString(1, account.id)
-            statement.setString(2, account.email)
-            statement.setString(3, account.passwordHash)
-            statement.setString(4, account.verificationHash)
-            statement.setLong(5, account.expiresAt.toEpochMilli())
-            statement.executeUpdate() == 1
-        }
+class SqliteAccounts(datasource: DataSource) : Accounts {
+    private val database = Database.connect(datasource, databaseConfig = DatabaseConfig {
+        defaultIsolationLevel = Connection.TRANSACTION_SERIALIZABLE
+    })
+
+    override fun createPending(account: PendingAccount): Boolean = transaction(database) {
+        // A false update predicate ignores only email conflicts, without suppressing other constraints.
+        AccountsTable.upsert(
+            AccountsTable.email,
+            onUpdate = { it[AccountsTable.email] = AccountsTable.email },
+            where = { Op.FALSE },
+        ) {
+            it[id] = account.id
+            it[email] = account.email
+            it[passwordHash] = account.passwordHash
+            it[verificationHash] = account.verificationHash
+            it[verificationExpiresAt] = account.expiresAt.toEpochMilli()
+        }.insertedCount == 1
     }
 
-    override fun confirm(verificationHash: String, now: Instant): Boolean = datasource.connection.use { connection ->
-        connection.prepareStatement(
-            """UPDATE accounts SET verified_at=?, verification_hash=NULL, verification_expires_at=NULL
-                WHERE verification_hash=? AND verification_expires_at>? AND verified_at IS NULL""",
-        ).use { statement ->
-            statement.setLong(1, now.toEpochMilli())
-            statement.setString(2, verificationHash)
-            statement.setLong(3, now.toEpochMilli())
-            statement.executeUpdate() == 1
-        }
+    override fun confirm(verificationHash: String, now: Instant): Boolean = transaction(database) {
+        AccountsTable.update({
+            (AccountsTable.verificationHash eq verificationHash) and
+                (AccountsTable.verificationExpiresAt greater now.toEpochMilli()) and AccountsTable.verifiedAt.isNull()
+        }) {
+            it[verifiedAt] = now.toEpochMilli()
+            it[AccountsTable.verificationHash] = null
+            it[verificationExpiresAt] = null
+        } == 1
     }
 
     override fun removePending(id: String) {
-        datasource.connection.use { connection ->
-            connection.prepareStatement("DELETE FROM accounts WHERE id=? AND verified_at IS NULL").use { statement ->
-                statement.setString(1, id)
-                statement.executeUpdate()
-            }
+        transaction(database) {
+            AccountsTable.deleteWhere { (AccountsTable.id eq id) and verifiedAt.isNull() }
         }
+    }
+
+    @PreDestroy
+    fun unregisterDatabase() {
+        TransactionManager.closeAndUnregister(database)
     }
 }
