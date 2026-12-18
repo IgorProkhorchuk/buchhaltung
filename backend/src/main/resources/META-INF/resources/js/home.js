@@ -21,6 +21,7 @@ function translatePage() {
     element.setAttribute('aria-label', copy[element.dataset.i18nAria]);
   });
   document.title = copy.title;
+  document.querySelector('[data-auth-login]').href = `/auth/login?language=${language}`;
   document.querySelector('meta[name="description"]').content = copy.description;
   const germanCourseAction = document.querySelector('[data-course="de"] .course-action');
   germanCourseAction.textContent = language === 'en' ? copy.chooseCourseLanguage : copy.program;
