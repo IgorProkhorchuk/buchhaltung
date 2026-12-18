@@ -24,6 +24,7 @@ dependencies {
     testImplementation(project(":content-generator"))
     testImplementation("io.quarkus:quarkus-agroal")
     testImplementation("io.quarkus:quarkus-flyway")
+    testImplementation("io.quarkus:quarkus-mailer")
     testRuntimeOnly(libs.sqlite.jdbc)
 }
 
